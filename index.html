@@ -348,7 +348,7 @@ const ORG={dgt:['DGT o Guardia Civil','Jefatura de Tráfico, radares de carreter
 const FASE={den:['Me han denunciado','Primera carta: «notificación de denuncia». Aún puedes pagar la mitad.'],res:['Ya me han sancionado','Pone «resolución sancionadora».'],id:['Me piden quién conducía','«Requerimiento de identificación del conductor».']};
 const TIPO={vel:['Velocidad','Radar fijo, móvil o de tramo'],ora:['Aparcamiento u ORA','Zona azul, verde, mal aparcado'],zbe:['Zona de bajas emisiones','Entrar sin etiqueta o sin permiso'],sem:['Semáforo o stop','Saltarse un rojo o un stop'],mov:['Móvil, cinturón o casco','Te vio un agente o una cámara'],otra:['Otra cosa','Cualquier otra infracción']};
 const RAD={fijo:['Fijo o en trípode','Margen ±5 km/h o 5 %',[5,.05]],movil:['Dentro de un coche','Margen ±7 km/h o 7 %',[7,.07]],tramo:['De tramo','Velocidad media; ±3 km/h o 3 %',[3,.03]],nose:['No lo sé','Usamos el margen más bajo, por prudencia',[3,.03]]};
-const DIR={dgt:'JEFATURA PROVINCIAL DE TRÁFICO DE [PROVINCIA] (o Centro de Tratamiento de Denuncias Automatizadas, si la multa es de radar)',ayto:'ALCALDÍA-PRESIDENCIA DEL AYUNTAMIENTO DE [MUNICIPIO]',ccaa:'[ÓRGANO QUE FIRMA LA DENUNCIA]'};
+const DIR={dgt:'JEFATURA PROVINCIAL DE TRÁFICO DE [PROVINCIA]',ayto:'ALCALDÍA-PRESIDENCIA DEL AYUNTAMIENTO DE [MUNICIPIO]',ccaa:'[ÓRGANO QUE FIRMA LA DENUNCIA]'};
 const GRAV={leve:'Leve',grave:'Grave',mgrave:'Muy grave'};
 const gravOf=s=>(+s.imp>=500)?'mgrave':(+s.imp>100||+s.pts>0)?'grave':'leve';
 
@@ -597,19 +597,67 @@ const paperHtml=t=>esc(t).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`);
 let DLS=null;(async()=>{try{DLS=await window.claude?.use?.('downloads')}catch(e){}})();
 function saveCase(){const i=cases.findIndex(x=>x.id===S.id);if(i>-1){const o=calc();cases[i]={...S,dl:o.dl?iso(o.dl):''};persist()}}
 async function pdfLibLoad(){if(window.PDFLib)return PDFLib;try{await loadJS('vendor/pdf-lib.min.js')}catch(e){try{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js')}catch(e2){throw{code:'offline'}}}return PDFLib}
-async function buildPdf(){const L=await pdfLibLoad(),{PDFDocument,StandardFonts,rgb}=L,doc=await PDFDocument.create();
- doc.setTitle('Escrito '+(S.exp||'multa'));doc.setAuthor(S.nom||'');doc.setCreator('Desmulta');
- const F=await doc.embedFont(StandardFonts.TimesRoman),B=await doc.embedFont(StandardFonts.TimesRomanBold),W=595.28,H=841.89,M=72,SZ=11.5,LH=16.5,MW=W-2*M;
- const okc=new Map(),clean=t=>[...t].map(ch=>{if(ch==='\n')return ch;if(!okc.has(ch)){try{F.encodeText(ch);okc.set(ch,true)}catch(e){okc.set(ch,false)}}return okc.get(ch)?ch:'-'}).join('');
- const txt=clean(escritoF(calc()));let pg=doc.addPage([W,H]),y=H-M;
- const wrap=(p,f)=>{const out=[];let line='';for(const w of p.split(/\s+/)){const t=line?line+' '+w:w;if(f.widthOfTextAtSize(t,SZ)>MW&&line){out.push(line);line=w}else line=t}out.push(line);return out};
- for(const para of txt.split('\n')){if(!para.trim()){y-=LH*.55;continue}const bold=para===para.toUpperCase()&&/[A-ZÁÉÍÓÚ]/.test(para)&&para.length<90,f=bold?B:F;
-  for(const l of wrap(para,f)){if(y<M+20){pg=doc.addPage([W,H]);y=H-M}pg.drawText(l,{x:M,y,size:SZ,font:f,color:rgb(.08,.07,.06)});y-=LH}}
+async function buildPdf(){const L=await pdfLibLoad(),{PDFDocument,StandardFonts,rgb}=L,doc=await PDFDocument.create(),o=calc();
+ doc.setTitle(({den:'Escrito de alegaciones',res:'Recurso de reposición',id:'Identificación del conductor'})[S.fase]+(S.exp?' · '+S.exp:''));doc.setAuthor(S.nom||'');doc.setCreator('Desmulta');
+ const F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold),I=await doc.embedFont(StandardFonts.HelveticaOblique);
+ const W=595.28,H=841.89,M=56,MW=W-2*M,INK=rgb(.13,.13,.13),NAVY=rgb(.12,.23,.37),BLUE=rgb(.05,.27,.56),GREY=rgb(.45,.45,.45),LINE=rgb(.82,.84,.88);
+ const okc=new Map(),cl=t=>[...String(t??'')].map(ch=>{if(ch==='\n')return ch;if(!okc.has(ch)){try{F.encodeText(ch);okc.set(ch,true)}catch(e){okc.set(ch,false)}}return okc.get(ch)?ch:'-'}).join('');
+ const fill=t=>{let r=String(t??'');for(const[k,v]of Object.entries(S.fill||{}))if(v)r=r.split(k).join(v);return r};
+ let pg,y;const newPage=()=>{pg=doc.addPage([W,H]);y=H-M};const need=h=>{if(y-h<M+30)newPage()};
+ const dash=(x1,x2,yy,c=rgb(.55,.66,.85))=>{for(let x=x1;x<x2;x+=4)pg.drawLine({start:{x,y:yy},end:{x:Math.min(x+2,x2),y:yy},thickness:.7,color:c})};
+ // párrafo con varias fuentes, justificado; los huecos [..] salen como línea para rellenar a mano
+ const runs=(t,f=F,c=INK)=>cl(fill(t)).split(/(\[[^\]]+\])/).filter(Boolean).map(s=>/^\[.*\]$/.test(s)?{t:'\u0000',f,c,gap:true}:{t:s,f,c});
+ function para(rs,{size=10.5,lh=15.5,justify=true,x=M,width=MW,bullet=false,after=7}={}){
+  const words=[];for(const r of rs){if(r.gap){words.push({...r,w:70,sp:false});continue}for(const w of r.t.split(/(\s+)/)){if(!w)continue;if(/^\s+$/.test(w)){if(words.length)words[words.length-1].sp=true;continue}words.push({...r,t:w,w:[...w].reduce((a,c)=>a+r.f.widthOfTextAtSize(c,size),0),sp:false})}}
+  const sw=F.widthOfTextAtSize(' ',size),bx=bullet?12:0,lines=[];let cur=[],cw=0;
+  for(const w of words){const pv=cur[cur.length-1],add=(pv&&pv.sp?pv.f.widthOfTextAtSize(' ',size)*1.15:0)+w.w;if(cw+add>width-bx&&cur.length){lines.push(cur);cur=[w];cw=w.w}else{cur.push(w);cw+=add}}if(cur.length)lines.push(cur);
+  lines.forEach((ln,li)=>{need(lh);const n=ln.slice(0,-1).filter(w=>w.sp).length,base=ln.reduce((a,w)=>a+w.w,0),last=li===lines.length-1;const g=justify&&!last&&n?(width-bx-base)/n:null;
+   if(bullet&&!li)pg.drawText('•',{x,y,size,font:B,color:NAVY});let xx=x+bx;
+   for(const w of ln){if(w.gap){dash(xx,xx+w.w,y-2)}else pg.drawText(w.t,{x:xx,y,size,font:w.f,color:w.c});xx+=w.w+(w.sp?(g??w.f.widthOfTextAtSize(' ',size)*1.15):0)}y-=lh});y-=after}
+ const heading=t=>{need(40);y-=6;pg.drawRectangle({x:M,y:y-3,width:3,height:15,color:NAVY});pg.drawText(cl(t),{x:M+10,y,size:12,font:B,color:NAVY});y-=24};
+ newPage();
+ // cabecera: interesado y expediente
+ const v=k=>cl(fill(S[k]||'')),top=y;
+ pg.drawText('DATOS DEL INTERESADO / TITULAR:',{x:M,y,size:9.5,font:B,color:INK});let ly=y-20;
+ for(const [lab,val] of [['Nombre y apellidos:',v('nom').toUpperCase()],['DNI / NIE:',v('dni').toUpperCase()],['Domicilio:',v('dom').toUpperCase()],['Localidad:',v('loc').toUpperCase()],['Teléfono / email:','']]){
+  pg.drawText(cl(lab),{x:M,y:ly,size:9.5,font:F,color:INK});const lx=M+F.widthOfTextAtSize(cl(lab),9.5)+5,maxw=262-(lx-M);let t=val;while(t&&B.widthOfTextAtSize(t,9.5)>maxw)t=t.slice(0,-1);
+  if(t){pg.drawText(t,{x:lx,y:ly,size:9.5,font:B,color:BLUE});dash(lx-2,lx+B.widthOfTextAtSize(t,9.5)+2,ly-3)}else dash(lx,lx+120,ly-3,rgb(.7,.72,.76));ly-=16}
+ const bx=M+282,bw=W-M-bx,rows=[['N.º expediente:',v('exp')],['Fecha infracción:',S.fInf?pd(S.fInf).toLocaleDateString('es-ES'):''],['Notificada:',S.fNot?pd(S.fNot).toLocaleDateString('es-ES'):''],['Matrícula:',v('mat').toUpperCase()],S.fase!=='id'&&+S.imp?['Importe:',nf(S.imp)+' €']:null,S.pre?['Precepto:',v('pre')]:null].filter(Boolean),bh=34+rows.length*15;
+ pg.drawRectangle({x:bx,y:top-bh+12,width:bw,height:bh,color:rgb(.965,.965,.97),borderColor:LINE,borderWidth:.8});
+ pg.drawText('DATOS DEL EXPEDIENTE:',{x:bx+10,y:top-6,size:9.5,font:B,color:INK});rows.forEach(([a,b],i)=>{const yy=top-26-i*15;pg.drawText(cl(a),{x:bx+10,y:yy,size:9.5,font:B,color:INK});const ax=bx+14+B.widthOfTextAtSize(cl(a),9.5);if(b)pg.drawText(cl(b).slice(0,32),{x:ax,y:yy,size:9.5,font:F,color:INK});else dash(ax,bx+bw-10,yy-3,rgb(.7,.72,.76))});
+ y=Math.min(ly,top-bh)-22;
+ // título
+ const T=({den:'ESCRITO DE ALEGACIONES',res:'RECURSO POTESTATIVO DE REPOSICIÓN',id:'IDENTIFICACIÓN DEL CONDUCTOR'})[S.fase]||'ESCRITO DE ALEGACIONES';
+ pg.drawText(cl(T),{x:(W-B.widthOfTextAtSize(cl(T),16))/2,y,size:16,font:B,color:NAVY});y-=12;pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:1.6,color:NAVY});y-=26;
+ const dest='A LA '+DIR[S.org||'dgt'].replace(/\[(PROVINCIA|MUNICIPIO)\]/,m=>S.ciudad||m).toUpperCase();
+ para(runs(dest,B),{justify:false,size:10.5,after:10});
+ const f2=d=>d?fmtS(pd(d)):'[FECHA]';
+ const intro=[...runs('D./Dña. '),...runs(S.nom?S.nom.toUpperCase():'[NOMBRE]',B),...runs(`, con DNI/NIE ${S.dni||'[DNI]'}, en su condición de titular del vehículo con matrícula ${S.mat||'[MATRÍCULA]'}, en relación con el expediente sancionador n.º ${S.exp||'[EXPEDIENTE]'}, por la presunta infracción ${S.pre?'del '+S.pre+' ':''}cometida el ${f2(S.fInf)} en ${S.lug||'[LUGAR]'}, ${S.fase==='res'?'cuya resolución sancionadora le fue notificada el '+f2(S.fRes):'notificada el '+f2(S.fNot)}, comparece dentro del plazo legal y, ${({den:'al amparo del artículo 95 del Real Decreto Legislativo 6/2015, expone las siguientes:',res:'al amparo del artículo 96 del Real Decreto Legislativo 6/2015 y de los artículos 123 y 124 de la Ley 39/2015, interpone RECURSO POTESTATIVO DE REPOSICIÓN con base en los siguientes:',id:'en atención al requerimiento recibido, expone lo siguiente:'})[S.fase]}`)];
+ para(intro,{after:10});
+ const act=active(o),ord=['PRIMERO','SEGUNDO','TERCERO','CUARTO','QUINTO','SEXTO','SÉPTIMO','OCTAVO','NOVENO','DÉCIMO','UNDÉCIMO','DUODÉCIMO'];
+ heading(({den:'ALEGACIONES',res:'MOTIVOS',id:'IDENTIFICACIÓN DEL CONDUCTOR'})[S.fase]);
+ const al=act.map(m=>({t:m.t||'',x:m.x(o)})).filter(a=>a.x);
+ if(!al.length)para([...runs('PRIMERO.- ',B),...runs('[EXPLICA AQUÍ POR QUÉ NO ESTÁS DE ACUERDO]')],{bullet:true});
+ al.forEach((a,i)=>para([...runs(`${ord[i]}.- ${a.t?a.t+'. ':''}`,B),...runs(a.x)],{bullet:true}));
+ const pr=act.map(m=>m.p).filter(Boolean),dd=cur===S.id?docs:[];
+ if(pr.length){heading('PRUEBA');para(runs('Se solicita la práctica de la siguiente prueba y que se dé traslado de su resultado a este interesado:'),{after:6});pr.forEach(p=>para(runs(p),{bullet:true,after:4}));y-=4}
+ if(dd.length){heading('DOCUMENTOS QUE SE ACOMPAÑAN');dd.forEach((d,i)=>para([...runs(`Documento ${i+1}: `,B),...runs(d.name)],{bullet:true,after:3,justify:false}));y-=4}
+ y-=4;para(runs('Por todo ello,'),{justify:false});
+ const sol=S.fase==='id'?runs('Que se tenga por cumplido el requerimiento de identificación y se dirija el procedimiento contra el conductor identificado.'):S.fase==='res'?[...runs('Que se estime el presente recurso, se anule la resolución sancionadora y se acuerde el '),...runs('ARCHIVO',B),...runs(' del expediente sin imposición de sanción alguna.')]:[...runs('Que se admita este escrito junto con las pruebas propuestas y los documentos adjuntos, y se acuerde el '),...runs('ARCHIVO definitivo',B),...runs(' del presente expediente sancionador, sin imposición de sanción.')];
+ para([...runs('SOLICITO: ',B),...sol],{after:16});
+ para(runs(`En ${S.loc||'[LOCALIDAD]'}, a ${fmtS(today())}.`),{justify:false,after:52});
+ need(70);const sx=W/2-90;pg.drawLine({start:{x:sx,y},end:{x:sx+180,y},thickness:.7,color:GREY});y-=14;
+ const fn=cl('Firma del titular / interesado');pg.drawText(fn,{x:(W-F.widthOfTextAtSize(fn,9))/2,y,size:9,font:F,color:GREY});y-=13;
+ if(S.nom){const n=cl(S.nom.toUpperCase());pg.drawText(n,{x:(W-B.widthOfTextAtSize(n,9.5))/2,y,size:9.5,font:B,color:INK});y-=12}
+ y-=18;need(40);pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:.6,color:LINE});y-=16;
+ const od=cl('ÓRGANO DESTINATARIO: '+DIR[S.org||'dgt'].replace(/\[(PROVINCIA|MUNICIPIO)\]/,m=>S.ciudad||m).toUpperCase());
+ let odt=od;while(B.widthOfTextAtSize(odt,9)>MW)odt=odt.slice(0,-1);pg.drawText(odt,{x:(W-B.widthOfTextAtSize(odt,9))/2,y,size:9,font:B,color:NAVY});
  const nEsc=doc.getPageCount();
- for(const [i,d] of docs.entries()){const tag=`Documento ${i+1}: ${clean(d.name)}`;
-  try{if(d.type==='application/pdf'){const src=await PDFDocument.load(await d.blob.arrayBuffer(),{ignoreEncryption:true}),cp=await doc.copyPages(src,src.getPageIndices());cp.forEach((p,j)=>{doc.addPage(p);if(!j)p.drawText(tag,{x:24,y:p.getHeight()-20,size:9,font:B,color:rgb(.4,.4,.4)})})}
-   else{const img=await doc.embedJpg(await d.blob.arrayBuffer()),p=doc.addPage([W,H]);p.drawText(tag,{x:M,y:H-M+20,size:11,font:B});const k=Math.min(MW/img.width,(H-2*M-20)/img.height);p.drawImage(img,{x:(W-img.width*k)/2,y:H-M-img.height*k,width:img.width*k,height:img.height*k})}}catch(e){}}
- const tot=doc.getPageCount();doc.getPages().forEach((p,i)=>{if(i<nEsc){const t=`Página ${i+1} de ${nEsc}`;p.drawText(t,{x:(W-F.widthOfTextAtSize(t,9))/2,y:36,size:9,font:F,color:rgb(.45,.45,.45)})}});
+ // anexos
+ for(const [i,d] of dd.entries()){const tag=cl(`ANEXO · Documento ${i+1}: ${d.name}`);
+  try{if(d.type==='application/pdf'){const src=await PDFDocument.load(await d.blob.arrayBuffer(),{ignoreEncryption:true}),cp=await doc.copyPages(src,src.getPageIndices());cp.forEach((p,j)=>{doc.addPage(p);if(!j){const ph=p.getHeight();p.drawRectangle({x:0,y:ph-22,width:p.getWidth(),height:22,color:NAVY});p.drawText(tag,{x:14,y:ph-15,size:9,font:B,color:rgb(1,1,1)})}})}
+   else{const img=await doc.embedJpg(await d.blob.arrayBuffer()),p=doc.addPage([W,H]);p.drawRectangle({x:0,y:H-34,width:W,height:34,color:NAVY});p.drawText(tag,{x:M,y:H-22,size:10.5,font:B,color:rgb(1,1,1)});const k=Math.min(MW/img.width,(H-2*M-40)/img.height);p.drawImage(img,{x:(W-img.width*k)/2,y:H-M-30-img.height*k,width:img.width*k,height:img.height*k})}}catch(e){}}
+ doc.getPages().forEach((p,i)=>{if(i<nEsc){const t=`Página ${i+1} de ${nEsc}`;p.drawText(t,{x:(W-F.widthOfTextAtSize(t,8))/2,y:26,size:8,font:F,color:GREY})}});
  return doc.save()}
 async function savePdf(bytes,name){const C=window.Capacitor;
  if(C?.isNativePlatform?.()&&C.Plugins?.Filesystem&&C.Plugins?.Share){let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
