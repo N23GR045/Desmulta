@@ -79,6 +79,8 @@ jobs:
           name: Desmulta ${{ env.VERSION_NAME }}
           files: Desmulta-*.apk
           body: |
+            ${{ github.event.head_commit.message }}
+
             APK de Desmulta ${{ env.VERSION_NAME }} (${{ steps.firma.outputs.tipo == 'release' && 'firmada' || 'de prueba' }}).
 
             Cómo instalarla: descarga el archivo .apk desde el móvil, ábrelo y permite «Instalar apps desconocidas» para tu navegador si te lo pide.

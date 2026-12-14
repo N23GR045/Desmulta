@@ -92,6 +92,7 @@ label{display:block;font-weight:600;margin-bottom:.45rem;font-size:16px}
  <div class="nb"><span style="display:flex;align-items:center;gap:8px"><svg class="logo " width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg>Desmulta</span></div>
  <div class="hello"><div><p id="hoy"></p><h1 class="lt" style="margin:0">Tus multas</h1></div><svg class="logo hl" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
  <div id="homeTop" style="margin-top:16px"></div>
+ <div id="updBox"></div>
  <button class="npill" data-tab="help" id="npill"></button>
  <p class="sec">Atajos</p>
  <div style="display:grid;gap:10px">
@@ -140,7 +141,7 @@ details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 1
 <section class="view" id="v-help" hidden aria-label="Ayuda">
  <div class="nb"><span>Ayuda</span></div>
  <h1 class="lt">Ayuda</h1>
- <div class="about"><svg class="logo " width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg><div><h2>Desmulta</h2><p>Rompe la multa que no toca</p><small>Versión 1.0 · gratis y sin anuncios</small></div></div>
+ <div class="about"><svg class="logo " width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg><div><h2>Desmulta</h2><p>Rompe la multa que no toca</p><small id="verTxt">Versión 1.0 · gratis y sin anuncios</small></div></div>
  <p class="sec">Preguntas rápidas</p>
  <div class="grp">
   <details><summary>¿Cuánto tiempo tengo?</summary><p>20 días naturales desde el día siguiente a recibir la denuncia para recurrir gratis o pagar la mitad. Si ya te han sancionado, un mes para el recurso de reposición y, después, dos meses para el juzgado (agosto no cuenta).</p></details>
@@ -151,6 +152,8 @@ details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 1
   <details><summary>Multas del ayuntamiento</summary><p>Siguen la Ley de Tráfico y la ordenanza municipal. Algunas dan solo 15 días para alegar: fíate del plazo que pone tu carta.</p></details>
   <details><summary>¿Cuándo necesito abogado?</summary><p>Si te quitan muchos puntos, te retiran el carné, puede ser delito o vas al juzgado. Los colegios de abogados tienen orientación jurídica gratuita.</p></details>
  </div>
+ <p class="sec">Actualizaciones</p>
+ <div class="grp" id="updHelp"></div>
  <p class="sec">Normativa al día</p>
  <div class="grp" id="normBox"></div>
  <p class="sec">Webs oficiales</p>
@@ -358,6 +361,13 @@ details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 1
 .chk2{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}.chk2 li::marker{color:var(--acc)}
 .pasos{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:8px}.pasos li{counter-increment:p;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:14px}.pasos li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:13px}
 .lnorm{display:flex;gap:10px;align-items:flex-start;color:var(--ok)}.lnorm b{color:var(--ink);font-size:14px}.lnorm p{font-size:12.5px;color:var(--mut)}
+</style>
+<style>
+.upd{margin-top:14px;background:var(--sf);border-radius:22px;padding:16px;display:grid;gap:12px;box-shadow:inset 0 0 0 2px var(--yel);animation:up .5s var(--e) both}
+.uh2{display:flex;gap:12px;align-items:center}.uh2 .tile{background:var(--yel);color:#06315a}.uh2 b{font-size:17px}.uh2 p{font-size:14px;color:var(--mut)}
+.uacts{display:flex;gap:10px}.uacts .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:48px}.uacts .btn:not(.pri){background:var(--sf2);flex:none}
+.chlog{padding:0 16px 10px}.chlog summary{font-weight:600;cursor:pointer;min-height:40px;padding-top:8px}
+.chv{padding:10px 0;border-top:.5px solid var(--line)}.chv b{font-size:15px}.chv span{margin-left:8px;font-size:12px;color:var(--mut)}.chv ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--mut);display:grid;gap:3px}
 </style>
 <div class="viewer" id="viewer" role="dialog" aria-label="Documento"></div>
 <div class="toast" id="toast" role="status"></div>
@@ -897,6 +907,9 @@ document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);l
  if(c('#dBack')){closeDet();return}
  if(x=c('#bDel')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Toca otra vez para borrarla';setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent='Borrar esta multa'}},3000);return}
   DB.clear(cur).catch(()=>{});cases=cases.filter(v=>v.id!==cur);persist();closeDet();toast('Multa borrada');return}
+ if(c('#bUpd')){checkUpd(true);return}
+ if(c('[data-updskip]')){try{localStorage.setItem('dm-upd-skip',UPD?.v||'')}catch(e){}updUI();toast('Te lo recordaremos en la siguiente versión');return}
+ if(c('[data-updgo]')){toast('Descargando la actualización…')}
  if(x=c('#bPdf')){if(x.dataset.busy)return;x.dataset.busy=1;const lbl=x.innerHTML;x.innerHTML='Creando el PDF…';
   try{const h=(escritoF(calc()).match(/\[[^\]]+\]/g)||[]).length;const bytes=await buildPdf();const r=await savePdf(bytes,`Escrito-${(S.exp||'multa').replace(/[^\w.-]+/g,'-')}.pdf`);toast(r==='share'?'Elige dónde guardarlo o enviarlo':h?`PDF listo (con ${h} huecos sin rellenar)`:'PDF descargado')}
   catch(e){toast(e?.code==='offline'?'Necesito internet para crear el PDF':'No se ha podido crear el PDF')}finally{delete x.dataset.busy;x.innerHTML=lbl}return}
@@ -915,6 +928,32 @@ if(!S)S=NEW();dgrid();home();
 function normUI(){const n=NORM,rel=(n.novedades||[]).length;const p=$('#npill');if(p)p.innerHTML=`<span class="dot"></span>Normativa al día · revisada el ${esc(fmtC(pd(n.actualizado)))}${rel?` · ${rel} novedades`:''}`;
  const b=$('#normBox');if(b)b.innerHTML=`<div class="li"><span class="d ok"></span><div><b>Revisada el ${esc(fmtS(pd(n.actualizado)))}</b><p>Cada día se revisan el BOE y la DGT. Los plazos y márgenes de la app se actualizan solos.</p></div></div>${(n.novedades||[]).slice(0,8).map(x=>`<div class="li"><span class="d"></span><div><b>${esc(x.titulo||'')}</b><p>${esc(x.fecha||'')} · ${esc(x.resumen||'')}${x.enlace&&/^https:\/\//.test(x.enlace)?` <a href="${esc(x.enlace)}" target="_blank" rel="noopener">Fuente</a>`:''}</p></div></div>`).join('')||'<div class="li"><span class="d"></span><div><b>Sin cambios recientes</b><p>No hay novedades del BOE ni de la DGT que cambien cómo recurrir.</p></div></div>'}`}
 normUI();syncNorma();
+/* actualizaciones de la app */
+const APPV='__APP_VERSION__',REL='https://api.github.com/repos/N23GR045/Desmulta/releases';
+const native=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const vnum=v=>String(v||'').replace(/^v/,'').split('.').map(n=>parseInt(n)||0);
+const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+let UPD=null,UPDLOG=[],updState='';
+const notas=t=>String(t||'').split('\n').map(l=>l.trim()).filter(l=>/^[-•*]\s+/.test(l)).map(l=>l.replace(/^[-•*]\s+/,'')).slice(0,6);
+function updUI(){const cur=APPV.startsWith('__')?'web':APPV,vt=$('#verTxt');if(vt)vt.textContent=`Versión ${cur==='web'?'web':cur} · gratis y sin anuncios`;
+ let dis='';try{dis=localStorage.getItem('dm-upd-skip')||''}catch(e){}
+ const box=$('#updBox');if(box)box.innerHTML=UPD&&UPD.v!==dis?`<div class="upd"><div class="uh2"><span class="tile">${sv('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',22)}</span><div><b>Nueva versión ${esc(UPD.v)}</b><p>${notas(UPD.notas).length?esc(notas(UPD.notas)[0]):'Mejoras y correcciones'}</p></div></div><div class="uacts"><a class="btn pri" href="${esc(UPD.url)}" target="_blank" rel="noopener" data-updgo="1">Actualizar</a><button class="btn" data-updskip="1">Más tarde</button></div></div>`:'';
+ const h=$('#updHelp');if(!h)return;
+ h.innerHTML=`<div class="li"><span class="d ${UPD?'':'ok'}"></span><div><b>${cur==='web'?'Versión web: siempre al día':`Tienes la versión ${esc(cur)}`}</b><p>${cur==='web'?'Dentro de Claude y en la web la app se actualiza sola al abrirla.':UPD?`Hay una versión nueva: ${esc(UPD.v)}.`:updState==='ok'?'Es la última versión.':updState==='err'?'No se ha podido comprobar (sin conexión).':'Se comprueba sola cada día al abrir la app.'}</p></div></div>
+ ${UPD?`<div style="padding:0 16px 12px"><a class="btn pri" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(UPD.url)}" target="_blank" rel="noopener" data-updgo="1">Descargar la versión ${esc(UPD.v)}</a><p class="dhint" style="padding:8px 0 0">Ábrela al terminar la descarga y pulsa «Actualizar». Tus multas y documentos se conservan.</p></div>`:''}
+ ${native()?`<div style="padding:0 16px 12px"><button class="btn" style="width:100%" id="bUpd">${updState==='busy'?'Buscando…':'Buscar actualizaciones'}</button></div>`:''}
+ ${UPDLOG.length?`<details class="chlog"><summary>Novedades de la app</summary>${UPDLOG.map(r=>`<div class="chv"><b>${esc(r.v)}</b><span>${esc(r.f)}</span><ul>${(notas(r.n).length?notas(r.n):['Mejoras y correcciones']).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</details>`:''}`}
+async function checkUpd(manual){if(!native()){updUI();if(manual)toast('Esta versión se actualiza sola');return}
+ if(!manual){try{const t=+localStorage.getItem('dm-upd-t')||0;if(Date.now()-t<6*36e5&&!UPD){const c=JSON.parse(localStorage.getItem('dm-upd-c')||'null');if(c){UPD=c.u;UPDLOG=c.l||[];updUI();return}}}catch(e){}}
+ updState='busy';updUI();
+ try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(REL+'?per_page=6',{signal:c.signal,cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw 0;const list=(await r.json()).filter(x=>!x.draft&&!x.prerelease);
+  UPDLOG=list.map(x=>({v:String(x.tag_name).replace(/^v/,''),f:x.published_at?new Date(x.published_at).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'',n:x.body||''}));
+  const last=list[0];UPD=null;if(last&&newer(last.tag_name,APPV)){const apk=(last.assets||[]).find(a=>/\.apk$/i.test(a.name));UPD={v:String(last.tag_name).replace(/^v/,''),url:apk?apk.browser_download_url:last.html_url,notas:last.body||''}}
+  updState='ok';try{localStorage.setItem('dm-upd-t',Date.now());localStorage.setItem('dm-upd-c',JSON.stringify({u:UPD,l:UPDLOG}))}catch(e){}
+  if(manual)toast(UPD?`Hay una versión nueva: ${UPD.v}`:'Tienes la última versión')}
+ catch(e){updState='err';if(manual)toast('Sin conexión para buscar actualizaciones')}
+ updUI()}
+updUI();setTimeout(()=>checkUpd(false),1500);
 if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){e.preventDefault();setTimeout(()=>{location.href=a.href},60)}},true);
 {const sp=$('#splash');let seen=0;try{seen=sessionStorage.getItem('dm-splash')}catch(e){}
  if(seen||still.matches)sp.remove();else{try{sessionStorage.setItem('dm-splash','1')}catch(e){}setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),750)},1500)}}
