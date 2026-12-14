@@ -83,7 +83,8 @@ Y si no tienes nada a tu favor, te lo dice: a veces pagar la mitad es lo más li
 
 ## Todo lo que hace
 
-- 📷 **Lectura de la carta con foto o PDF** (como el de la DEV), también sin internet dentro de la APK.
+- 📷 **Escaneo en un toque** con foto o PDF, y una sola pantalla para revisar lo que ha leído.
+- 🔎 **Lectura de la carta con foto o PDF** (como el de la DEV), también sin internet dentro de la APK.
 - 📎 **Pruebas y documentos en cada multa**: fotos de la señal, tiques, contratos o PDF, que se citan solos en tu escrito.
 - 🧭 **Asistente paso a paso** con tarjetas grandes y opciones táctiles.
 - 🗓️ **Plazos exactos**: alegaciones, pago con descuento, reposición y contencioso.
@@ -91,6 +92,8 @@ Y si no tienes nada a tu favor, te lo dice: a veces pagar la mitad es lo más li
 - 📡 **Calculadora del radar**: fijo, móvil o de tramo, con su margen de error.
 - 🗣️ **13 motivos de defensa**: 3 que detecta sola y 10 que te pregunta con un sí o un no: conducía otro, matrícula clonada, señal tapada, urgencia, tique de la ORA, etiqueta ZBE, coche vendido…
 - 📝 **Tres tipos de escrito**: alegaciones, recurso de reposición e identificación del conductor.
+- 📄 **Escrito en PDF** listo para presentar, con tus fotos y documentos como anexo. En el móvil se guarda o se envía desde el menú de compartir.
+- ✍️ **Tus datos se rellenan solos**: nombre, DNI, domicilio y localidad se recuerdan para la siguiente multa.
 - 💶 **Pagar o recurrir, en euros**: compara lo que pagas en cada caso.
 - 🏛️ **Accesos directos a la sede de la DGT**: presentar, pagar, identificar, Tablón Edictal, DEV y puntos. Al tocar, copia tu escrito o tu expediente.
 - 🗂️ **Mis multas**: guarda varias, con su cuenta atrás.

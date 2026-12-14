@@ -309,6 +309,16 @@ details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 1
 .vdel{color:#ff8a8a;font-weight:600;min-height:44px;padding:0 6px}
 .vbody{display:grid;place-items:center;align-content:center;gap:12px;padding:16px;overflow:auto}.vbody img{max-width:100%;max-height:100%;border-radius:12px;transform:scale(.96);transition:transform .35s var(--e)}.viewer.on .vbody img{transform:none}
 </style>
+<style>
+.box.need{box-shadow:inset 0 0 0 2px var(--yel);background:color-mix(in srgb,var(--yel) 10%,var(--sf))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cthumb{width:84px;height:110px;object-fit:cover;border-radius:12px;justify-self:start;box-shadow:0 8px 20px -10px #0006;transform:rotate(-3deg)}
+.more summary{font-weight:600;cursor:pointer;min-height:24px}.box.more{padding:14px 16px}
+.cerr{color:var(--bad);font-weight:600;font-size:15px;text-align:center}
+.drop b{font-size:18px}
+.hue{margin-bottom:12px}.hhead{display:flex;justify-content:space-between;align-items:center}.hhead span{font-size:13px;font-weight:700;color:var(--warn)}
+.copy{display:flex;gap:10px}.copy .btn.pri{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+</style>
 <div class="viewer" id="viewer" role="dialog" aria-label="Documento"></div>
 <div class="toast" id="toast" role="status"></div>
 </div>
@@ -342,7 +352,9 @@ const DIR={dgt:'JEFATURA PROVINCIAL DE TRÁFICO DE [PROVINCIA] (o Centro de Trat
 const GRAV={leve:'Leve',grave:'Grave',mgrave:'Muy grave'};
 const gravOf=s=>(+s.imp>=500)?'mgrave':(+s.imp>100||+s.pts>0)?'grave':'leve';
 
-const NEW=()=>({ciudad:'',pre:'',org:'',fase:'',tipo:'',fInf:'',fNot:'',fRes:'',imp:'',pts:'0',grav:'',lim:'',med:'',radar:'',yes:[],nom:'',dni:'',dom:'',exp:'',mat:'',lug:'',cond:''});
+const perfil=()=>{try{return JSON.parse(localStorage.getItem('dm-perfil'))||{}}catch(e){return{}}};
+const savePerfil=()=>{const p=perfil();for(const k of ['nom','dni','dom','loc'])if(S[k])p[k]=S[k];try{localStorage.setItem('dm-perfil',JSON.stringify(p))}catch(e){}};
+const NEW=()=>({loc:'',fill:{},ciudad:'',pre:'',org:'',fase:'',tipo:'',fInf:'',fNot:'',fRes:'',imp:'',pts:'0',grav:'',lim:'',med:'',radar:'',yes:[],nom:'',dni:'',dom:'',exp:'',mat:'',lug:'',cond:'',...perfil()});
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let adv=0;const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 let S=ld('rm-draft-v3',null),cases=ld('rm-casos-v2',[]),idx=0,dir=1,cur=null,flt='act',dsel='res';
@@ -390,6 +402,7 @@ const MOT=[
 const active=o=>MOT.filter(m=>(m.auto&&m.auto(o))||(m.fixed&&m.fixed())||(m.q&&m.ok()&&S.yes.includes(m.id))||(S.fase==='id'&&m.id==='cond'));
 const score=o=>Math.min(3,Math.max(0,...active(o).map(m=>m.w)));
 
+function escritoF(o){let t=escrito(o);for(const[k,v]of Object.entries(S.fill||{}))if(v)t=t.split(k).join(v);return t}
 function escrito(o){
  const tit={den:'ALEGACIONES',res:'MOTIVOS',id:'IDENTIFICACIÓN DEL CONDUCTOR'}[S.fase];
  const base={den:'conforme al artículo 95 del Real Decreto Legislativo 6/2015, formulo las siguientes',res:'conforme al artículo 96 del Real Decreto Legislativo 6/2015 y los artículos 123 y 124 de la Ley 39/2015, interpongo RECURSO POTESTATIVO DE REPOSICIÓN con base en los siguientes',id:'atendiendo al requerimiento recibido, formulo la siguiente'}[S.fase];
@@ -418,7 +431,7 @@ Por lo expuesto,
 
 SOLICITO que se tenga por presentado este escrito, se ${S.fase==='id'?'tenga por cumplido el requerimiento de identificación y se dirija el procedimiento contra el conductor identificado':S.fase==='res'?'estime el recurso, se anule la resolución sancionadora y se archive el expediente sin imposición de sanción':'admitan las alegaciones y la prueba propuesta y se acuerde el archivo del expediente sin imposición de sanción'}.
 
-En [LOCALIDAD], a ${fmtS(today())}.
+En ${S.loc||'[LOCALIDAD]'}, a ${fmtS(today())}.
 
 Fdo.: ${v(S.nom,'[NOMBRE Y APELLIDOS]')}`}
 
@@ -451,7 +464,7 @@ const R={
   qs.map(m=>{const y=S.yes.includes(m.id);return`<div class="y ${y?'si':''}"><p>${m.q}<small>${m.h}</small></p><div class="chips"><button class="chip" data-yn="${m.id}" data-v="1" aria-pressed="${y}">Sí</button><button class="chip" data-yn="${m.id}" data-v="0" aria-pressed="${!y}">No</button></div></div>`}).join('')},
  datos:n=>head(n,'Tus datos para el escrito','Se quedan solo en este dispositivo. Puedes saltarlo y rellenarlo después.')+
   `<div class="box">${fld('nom','Nombre y apellidos','text','autocomplete="name"')}${fld('dni','DNI o NIE')}${fld('dom','Dirección para notificaciones','text','autocomplete="street-address"')}</div>
-  <div class="box">${fld('exp','N.º de expediente')}${fld('mat','Matrícula')}${fld('lug','Lugar de la multa')}${fld('ciudad',S.org==='ayto'?'Municipio':'Provincia')}${(S.fase==='id'||S.yes.includes('cond'))?fld('cond','Nombre de quien conducía'):''}</div>`};
+  <div class="box">${fld('exp','N.º de expediente')}${fld('mat','Matrícula')}${fld('lug','Lugar de la multa')}${fld('loc','Tu localidad (para la firma)')}${fld('ciudad',S.org==='ayto'?'Municipio':'Provincia')}${(S.fase==='id'||S.yes.includes('cond'))?fld('cond','Nombre de quien conducía'):''}</div>`};
 const ready=()=>{const k=vis()[idx]?.k;if(['org','fase','tipo'].includes(k))return!!S[k];if(k==='fechas')return!!S.fNot&&(S.fase!=='res'||!!S.fRes);if(k==='radar')return!!S.lim&&!!S.med&&!!S.radar;return true};
 function wRender(){$('#wiz').classList.remove('scan');const st=vis();idx=Math.max(0,Math.min(idx,st.length-1));const k=st[idx].k;
  $('#wBody').innerHTML=`<div class="scr${dir<0?' back':''}">${R[k](idx)}</div>`;$('#wBody').scrollTop=0;
@@ -468,7 +481,7 @@ function live(){const o=calc();$('#bNext').disabled=!ready();
   ga.innerHTML=`<div class="box"><p class="help" style="font-size:14px">Velocidad que cuenta tras restar ${nf(r.mg)} km/h</p><p class="res num" style="color:${r.ok?'var(--ok)':'var(--ink)'}">${nf(r.comp)} km/h</p><div class="track"><div class="mk" style="left:${pos(lim)}%"><span>Límite ${lim}</span></div><div class="mk you" style="left:${pos(r.comp)}%"><span>Tú</span></div></div><p style="font-size:15px">${r.ok?'<b>No superas el límite.</b> Lo pondremos en tu escrito.':`Superas el límite en ${nf(r.exc)} km/h. Mira si la carta usa ${nf(r.comp)} o la velocidad medida (${S.med}): si usa la medida, la multa puede estar mal.`}</p></div>`}}
 const openWiz=(i=0)=>{adv=0;idx=i;dir=1;wRender();$('#wiz').classList.add('on');$('#app').classList.add('modal')};
 const closeWiz=()=>{$('#wiz').classList.remove('on');$('#app').classList.remove('modal');if(S&&S.id){const c=cases.find(x=>x.id===S.id);if(c){S={...c};if($('#det').classList.contains('on'))detRender()}}home()};
-function finish(){if(!S.id){S.id=Date.now();try{localStorage.removeItem('rm-draft-v3')}catch(e){}}if(pending.length){const pd2=pending;pending=[];addDocs(S.id,pd2).then(()=>{if(cur===S.id)loadDocs(S.id).then(()=>detRender())})}const o=calc(),c={...S,dl:o.dl?iso(o.dl):''},i=cases.findIndex(x=>x.id===S.id);if(i>-1)cases[i]=c;else cases.unshift(c);
+function finish(){savePerfil();if(!S.id){S.id=Date.now();try{localStorage.removeItem('rm-draft-v3')}catch(e){}}if(pending.length){const pd2=pending;pending=[];addDocs(S.id,pd2).then(()=>{if(cur===S.id)loadDocs(S.id).then(()=>detRender())})}const o=calc(),c={...S,dl:o.dl?iso(o.dl):''},i=cases.findIndex(x=>x.id===S.id);if(i>-1)cases[i]=c;else cases.unshift(c);
  persist();$('#wiz').classList.remove('on');$('#app').classList.remove('modal');openDet(S.id,'res');toast(i>-1?'Cambios guardados':'Multa guardada');home();list()}
 
 /* foto */
@@ -495,12 +508,11 @@ function clean(j){const o={},en={org:ORG,fase:FASE,tipo:TIPO,radar:RAD},t=iso(to
   o[k]=String(v).trim().slice(0,140)}
  return o}
 function scan(st,extra){const W=$('#wBody');$('#wiz').classList.add('scan');$('#pill').hidden=true;$('#progI').style.width='0%';
- if(st==='pick')W.innerHTML=`<div class="scr"><p class="step">Con foto o PDF</p><h1 class="q">Enséñame la carta</h1><p class="help">La leo, relleno todo lo que encuentre y tú solo revisas.</p>
-  <label class="drop"><input type="file" id="ph" accept="image/*" capture="environment"><span class="cam">${CAM}</span><b>Hacer una foto</b><span>Con la cámara, a la carta en papel</span></label>
-  <label class="drop alt"><input type="file" id="ph2" accept="image/*,application/pdf,.pdf" multiple><span class="cam">${FILEI}</span><b>Elegir foto o PDF</b><span>De la galería o de tus archivos, como el PDF de la DEV. Hasta 3.</span></label>
-  <div class="tips"><p>Con buena luz y sin sombras</p><p>Que se vea la carta entera y se lea bien</p><p>Incluye la parte con fechas e importe</p></div>
-  <p class="priv">${SMP?"La carta se envía a Claude solo para leerla.":"La carta se lee en tu propio móvil, sin enviarla a ningún sitio."} La guardamos en los documentos de tu multa, solo en este dispositivo.</p>
-  <button class="link" data-manual="1">Prefiero rellenarlo a mano</button></div>`;
+ if(st==='pick')W.innerHTML=`<div class="scr"><h1 class="q">Escanea tu multa</h1><p class="help">Hazle una foto o súbela, y relleno los datos por ti.</p>
+  <label class="drop"><input type="file" id="ph" accept="image/*" capture="environment"><span class="cam">${CAM}</span><b>Hacer foto a la carta</b></label>
+  <label class="drop alt"><input type="file" id="ph2" accept="image/*,application/pdf,.pdf" multiple><span class="cam">${FILEI}</span><b>Subir foto o PDF</b></label>
+  <p class="priv" style="text-align:center">${SMP?'La lee Claude':'Se lee en tu móvil, sin enviarla'} y se guarda solo en este dispositivo.</p>
+  <button class="link" data-manual="1">Rellenar a mano</button></div>`;
  if(st==='loading')W.innerHTML=`<div class="scr"><div class="scanbox" style="display:grid;place-items:center"><span class="cam" style="color:#fff">${FILEI}</span></div><p class="stat"><span>Abriendo la carta…</span></p></div>`;
  if(st==='read'){const u=shots[0]?URL.createObjectURL(shots[0]):'';W.innerHTML=`<div class="scr"><div class="scanbox">${u?`<img src="${u}" alt="Tu carta">`:""}<span class="scanline"></span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div><p class="stat" id="stat"><span>Leyendo la carta…</span></p>${shots.length>1?`<div class="thumbs" style="justify-content:center">${shots.map(b=>`<img src="${URL.createObjectURL(b)}" alt="">`).join('')}</div>`:''}<button class="link" data-cancelscan="1">Cancelar</button></div>`;
   const ms=[SMP?'Leyendo la carta…':'Leyendo la carta en tu móvil…','Buscando quién la pone…','Buscando las fechas…','Buscando el importe…','Casi está…'];let i=0;clearInterval(scan.t);scan.t=setInterval(()=>{const e=$('#stat');if(!e)return clearInterval(scan.t);i=Math.min(i+1,ms.length-1);e.innerHTML=`<span>${ms[i]}</span>`},1700)}
@@ -509,6 +521,18 @@ function scan(st,extra){const W=$('#wBody');$('#wiz').classList.add('scan');$('#
   <div class="grp">${ks.map(k=>`<div class="kv"><span>${LAB[k][0]}</span><b>${esc(LAB[k][1](extra[k]))}</b></div>`).join('')}</div>
   ${miss.length?`<div class="note warn"><p>No he encontrado: ${miss.map(k=>LAB[k][0].toLowerCase()).join(', ')}. Te lo pregunto ahora.</p></div>`:''}
   <button class="btn pri" data-okscan="1">Todo bien, seguir</button>${pending.length?`<p class="priv" style="text-align:center">La carta se guardará en los documentos de esta multa.</p>`:''}<button class="link" data-scan="1">Repetir</button></div>`}
+ if(st==='check'){const need=k=>!S[k]?' need':'',n=(S.leido||[]).length;
+  W.innerHTML=`<div class="scr"><p class="step">${n?`He rellenado ${n} datos`:'Completa los datos'}</p><h1 class="q">Revisa y completa</h1><p class="help">Toca lo que no esté bien. Lo marcado en amarillo falta.</p>${pending[0]?.thumb?`<img class="cthumb" src="${pending[0].thumb}" alt="Tu carta">`:''}
+  <div class="box${need('org')}"><label>Quién la pone</label>${chips('org',Object.keys(ORG),v=>ORG[v][0])}</div>
+  <div class="box${need('fase')}"><label>Qué carta es</label>${chips('fase',Object.keys(FASE),v=>FASE[v][0])}</div>
+  <div class="box${need('tipo')}"><label>Por qué</label>${chips('tipo',Object.keys(TIPO),v=>TIPO[v][0])}</div>
+  <div class="box${need('fNot')}">${fld('fNot','Día que te llegó la carta','date',`max="${iso(today())}"`)}${qd('fNot')}</div>
+  ${S.fase==='res'?`<div class="box${need('fRes')}">${fld('fRes','Día que te llegó la sanción','date',`max="${iso(today())}"`)}${qd('fRes')}</div>`:''}
+  <div class="box"><div class="two">${fld('fInf','Día de la infracción','date',`max="${iso(today())}"`)}${S.fase!=='id'?fld('imp','Importe (€)','number','inputmode="decimal" min="0"'):''}</div>${S.fase!=='id'?`<label>Puntos</label>${chips('pts',[0,2,3,4,6],v=>v==0?'Ninguno':v)}`:''}</div>
+  ${S.tipo==='vel'&&S.fase!=='id'?`<div class="box"><div class="two">${fld('lim','Límite (km/h)','number','inputmode="numeric"')}${fld('med','Velocidad medida','number','inputmode="numeric"')}</div><label>Radar</label>${chips('radar',Object.keys(RAD),v=>RAD[v][0])}</div>`:''}
+  <details class="box more"><summary>Más datos de la carta</summary><div style="display:grid;gap:10px;padding-bottom:6px">${fld('exp','N.º de expediente')}${fld('mat','Matrícula')}${fld('lug','Lugar')}${fld('ciudad',S.org==='ayto'?'Municipio':'Provincia')}${fld('pre','Artículo infringido')}</div></details>
+  <p class="cerr" id="cerr" hidden></p>
+  <button class="btn pri" data-okcheck="1">Continuar</button><button class="link" data-scan="1">Escanear otra vez</button></div>`}
  if(st==='err')W.innerHTML=`<div class="scr"><h1 class="q">${esc(extra.t)}</h1><p class="help">${esc(extra.d)}</p><button class="btn pri" data-scan="1">Probar otra foto</button><button class="link" data-manual="1">Rellenar a mano</button></div>`;
  W.scrollTop=0}
 async function read(files){shots=[];pending=[];let txt='';
@@ -524,7 +548,7 @@ async function read(files){shots=[];pending=[];let txt='';
   clearInterval(scan.t);
   if(j&&j.noMulta)return scan('err',{t:'Esto no parece una multa',d:'Haz la foto a la carta de la multa, entera y con buena luz.'});
   const x=clean(j);if(Object.keys(x).length<2)return scan('err',{t:'No he podido leerla bien',d:'Prueba con más luz, más cerca y con la carta recta, o sube el PDF si lo tienes.'});
-  S={...NEW(),...x,foto:true};if(x.imp||x.pts)S.grav='';scan('review',x)}
+  S={...NEW(),...Object.fromEntries(Object.entries(x).filter(([k,v])=>v!==''&&v!=null)),foto:true,leido:Object.keys(x)};if(x.imp||x.pts)S.grav='';scan('check')}
  catch(e){clearInterval(scan.t);if(e?.name==='AbortError')return scan('pick');if(e?.code==='offline')return scan('err',{t:'Necesito internet una vez',d:'La primera lectura de fotos descarga el lector. Conéctate y vuelve a probar, o sube el PDF.'});
   scan('err',e?.code==='not_granted'?{t:'Sin permiso para leer la foto',d:'Puedes rellenarlo a mano en dos minutos.'}:e?.code==='rate_limited'?{t:'Demasiadas fotos seguidas',d:'Espera un momento y vuelve a probar.'}:{t:'No he podido leerla',d:'Prueba otra vez o rellénalo a mano.'})}}
 /* lectura sin Claude */
@@ -566,6 +590,34 @@ function parseCarta(raw){const t=raw.replace(/[|]/g,'I').replace(/[ \t]+/g,' '),
  o.pre=near(/((?:art(?:[ií]culo|\.)\s*\d+[\.\d]*\s*(?:,?\s*(?:apartado|ap\.?)\s*\d+)?\s*(?:del?\s*)?(?:RGC|RGCir|Reglamento General de Circulaci[oó]n|LSV|TRLTSV|Ley de Tr[aá]fico|Ordenanza)))/i);
  o.lug=near(/(?:lugar(?: de la (?:infracci[oó]n|denuncia))?|v[ií]a)\s*:?\s*([^\n]{4,60})/i);if(o.lug)o.lug=o.lug.replace(/\s+(?:fecha|hora|matr[ií]cula).*$/i,'').trim();
  return o}
+/* PDF del escrito */
+const PHMAP={'[NOMBRE Y APELLIDOS]':'nom','[DNI]':'dni','[DOMICILIO]':'dom','[N.º EXPEDIENTE]':'exp','[MATRÍCULA]':'mat','[LUGAR]':'lug','[PROVINCIA]':'ciudad','[MUNICIPIO]':'ciudad','[LOCALIDAD]':'loc','[NOMBRE DEL CONDUCTOR]':'cond'};
+const PHLAB={'[N.º EXPEDIENTE]':'N.º de expediente','[LOCALIDAD]':'Tu localidad (para la firma)','[DOMICILIO]':'Tu domicilio','[DNI]':'Tu DNI o NIE','[NOMBRE Y APELLIDOS]':'Tu nombre y apellidos','[DNI DEL CONDUCTOR]':'DNI de quien conducía','[N.º PERMISO]':'N.º de permiso de quien conducía','[DOMICILIO DEL CONDUCTOR]':'Domicilio de quien conducía','[NOMBRE DEL CONDUCTOR]':'Nombre de quien conducía','[DESCRIBE LA URGENCIA]':'Describe la urgencia','[EXPLICA AQUÍ POR QUÉ NO ESTÁS DE ACUERDO]':'Por qué no estás de acuerdo','[ÓRGANO QUE FIRMA LA DENUNCIA]':'Organismo que firma la multa'};
+const paperHtml=t=>esc(t).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`);
+let DLS=null;(async()=>{try{DLS=await window.claude?.use?.('downloads')}catch(e){}})();
+function saveCase(){const i=cases.findIndex(x=>x.id===S.id);if(i>-1){const o=calc();cases[i]={...S,dl:o.dl?iso(o.dl):''};persist()}}
+async function pdfLibLoad(){if(window.PDFLib)return PDFLib;try{await loadJS('vendor/pdf-lib.min.js')}catch(e){try{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js')}catch(e2){throw{code:'offline'}}}return PDFLib}
+async function buildPdf(){const L=await pdfLibLoad(),{PDFDocument,StandardFonts,rgb}=L,doc=await PDFDocument.create();
+ doc.setTitle('Escrito '+(S.exp||'multa'));doc.setAuthor(S.nom||'');doc.setCreator('Desmulta');
+ const F=await doc.embedFont(StandardFonts.TimesRoman),B=await doc.embedFont(StandardFonts.TimesRomanBold),W=595.28,H=841.89,M=72,SZ=11.5,LH=16.5,MW=W-2*M;
+ const okc=new Map(),clean=t=>[...t].map(ch=>{if(ch==='\n')return ch;if(!okc.has(ch)){try{F.encodeText(ch);okc.set(ch,true)}catch(e){okc.set(ch,false)}}return okc.get(ch)?ch:'-'}).join('');
+ const txt=clean(escritoF(calc()));let pg=doc.addPage([W,H]),y=H-M;
+ const wrap=(p,f)=>{const out=[];let line='';for(const w of p.split(/\s+/)){const t=line?line+' '+w:w;if(f.widthOfTextAtSize(t,SZ)>MW&&line){out.push(line);line=w}else line=t}out.push(line);return out};
+ for(const para of txt.split('\n')){if(!para.trim()){y-=LH*.55;continue}const bold=para===para.toUpperCase()&&/[A-ZÁÉÍÓÚ]/.test(para)&&para.length<90,f=bold?B:F;
+  for(const l of wrap(para,f)){if(y<M+20){pg=doc.addPage([W,H]);y=H-M}pg.drawText(l,{x:M,y,size:SZ,font:f,color:rgb(.08,.07,.06)});y-=LH}}
+ const nEsc=doc.getPageCount();
+ for(const [i,d] of docs.entries()){const tag=`Documento ${i+1}: ${clean(d.name)}`;
+  try{if(d.type==='application/pdf'){const src=await PDFDocument.load(await d.blob.arrayBuffer(),{ignoreEncryption:true}),cp=await doc.copyPages(src,src.getPageIndices());cp.forEach((p,j)=>{doc.addPage(p);if(!j)p.drawText(tag,{x:24,y:p.getHeight()-20,size:9,font:B,color:rgb(.4,.4,.4)})})}
+   else{const img=await doc.embedJpg(await d.blob.arrayBuffer()),p=doc.addPage([W,H]);p.drawText(tag,{x:M,y:H-M+20,size:11,font:B});const k=Math.min(MW/img.width,(H-2*M-20)/img.height);p.drawImage(img,{x:(W-img.width*k)/2,y:H-M-img.height*k,width:img.width*k,height:img.height*k})}}catch(e){}}
+ const tot=doc.getPageCount();doc.getPages().forEach((p,i)=>{if(i<nEsc){const t=`Página ${i+1} de ${nEsc}`;p.drawText(t,{x:(W-F.widthOfTextAtSize(t,9))/2,y:36,size:9,font:F,color:rgb(.45,.45,.45)})}});
+ return doc.save()}
+async function savePdf(bytes,name){const C=window.Capacitor;
+ if(C?.isNativePlatform?.()&&C.Plugins?.Filesystem&&C.Plugins?.Share){let bin='';for(let i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));
+  const r=await C.Plugins.Filesystem.writeFile({path:name,data:btoa(bin),directory:'CACHE'});try{await C.Plugins.Share.share({title:name,dialogTitle:'Guardar o enviar tu escrito',files:[r.uri]})}catch(e){}return 'share'}
+ const blob=new Blob([bytes],{type:'application/pdf'});
+ if(DLS){await DLS.save({filename:name,data:blob});return 'ok'}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return 'ok'}
+
 /* documentos de cada multa */
 const DB=(()=>{let p;const open=()=>p||(p=new Promise((ok,ko)=>{try{const r=indexedDB.open('desmulta',1);r.onupgradeneeded=()=>{const st=r.result.createObjectStore('docs',{keyPath:'id'});st.createIndex('caso','caso')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}}));
  const go=async(m,f)=>{const db=await open();return new Promise((ok,ko)=>{const t=db.transaction('docs',m),q=f(t.objectStore('docs'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)})};
@@ -595,7 +647,7 @@ function dgtBlock(o){const ex=S.exp||'',den=S.fase==='den',res=S.fase==='res',id
  if(S.org!=='dgt')return head.replace('Hazlo en la DGT','Servicios de la DGT')+`<div class="grp">${dl('teu','Buscar la multa en el Tablón Edictal','Por si la publicaron sin llegarte a casa')}${dl('dev','Darme de alta en la DEV','Recibe las multas en el móvil y no te pillen tarde')}${dl('pts','Consultar mis puntos','Saldo del carné')}</div><p class="fine" style="padding-top:8px">Esta multa es de ${esc(ORG[S.org]?.[0]?.toLowerCase()||'otro organismo')}: el escrito se presenta en su sede, no en la de la DGT.</p>`;
  const L=[];
  if(idf)L.push(dl('idc','Identificar al conductor','Con Cl@ve o certificado'+(ex?' · copia el expediente':''),ex,1),dl('idn','Identificar sin certificado','Con los datos de la carta',ex));
- if(den||res)L.push(dl('ale',res?'Presentar el recurso':'Presentar las alegaciones','Copia tu escrito y lo pegas en el formulario',escrito(o),!idf));
+ if(den||res)L.push(dl('ale',res?'Presentar el recurso':'Presentar las alegaciones','Copia tu escrito y lo pegas en el formulario',escritoF(o),!idf));
  if(den||res)L.push(dl('pago',den?'Pagar con el 50 %':'Pagar la multa',(den?`${nf((+S.imp||0)/2)} € hasta el ${o.dl?fmtC(o.dl):'fin del plazo'}`:'Sin descuento')+(ex?' · copia el expediente':''),ex));
  L.push(dl('teu','Comprobar en el Tablón Edictal','Mira si hay otras multas a tu nombre'),dl('dev','Buzón DEV','Notificaciones de la DGT en el móvil'),dl('pts','Mis puntos','Cuántos te quedan'));
  return head+`<div class="grp">${L.join('')}</div>`}
@@ -623,10 +675,11 @@ function detRender(full){const o=calc(),sc=score(o),imp=+S.imp||0,n=o.dl?days(o.
   <p class="sec">Fechas</p><div class="grp">${[['Infracción',fmtC(pd(S.fInf))],['Denuncia recibida',fmtC(pd(S.fNot))],S.fase==='res'?['Sanción recibida',fmtC(pd(S.fRes))]:null,o.dl?['Fin del plazo',fmtC(o.dl)]:null,o.pay?['Pagar sin recargo, hasta',fmtC(o.pay)]:null,o.cont?['Juzgado, hasta (sin agosto)',fmtC(o.cont)]:null].filter(Boolean).map(([a,c])=>`<div class="kv"><span>${a}</span><b class="num">${c}</b></div>`).join('')}</div>
   <p class="sec">Corregir</p><div class="grp"><div class="edit">${vis().map((s,i)=>`<button class="chip" data-jump="${i}">${NAMES[s.k]}</button>`).join('')}</div></div>
   <button class="del" id="bDel">Borrar esta multa</button>`}
- if(dsel==='esc'){const txt=escrito(o),h=(txt.match(/\[[^\]]+\]/g)||[]).length;
-  b=`${h?`<div class="note warn" style="margin-bottom:12px"><p>Rellena los <b>${h} huecos</b> resaltados antes de presentarlo.</p></div>`:''}<div class="paper" id="paper">${esc(txt).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`)}</div><div class="copy"><button class="btn pri" style="width:100%" id="bCopy">Copiar escrito</button></div>`}
+ if(dsel==='esc'){const txt=escritoF(o),h=(txt.match(/\[[^\]]+\]/g)||[]).length;
+  const raw=escrito(o),phs=[...new Set([...(raw.match(/\[[^\]]+\]/g)||[]),...Object.keys(S.fill||{})])];
+  b=`${phs.length?`<div class="box hue"><div class="hhead"><b>Completa tu escrito</b><span id="hcount">${h?`Faltan ${h}`:'Completo'}</span></div>${phs.map(p=>{const f=PHMAP[p];return`<div><label for="ph-${esc(p)}">${esc(PHLAB[p]||p.slice(1,-1).toLowerCase().replace(/^./,c=>c.toUpperCase()))}</label><input id="ph-${esc(p)}" data-ph="${esc(p)}" value="${esc(f?S[f]:(S.fill||{})[p]||'')}"></div>`}).join('')}</div>`:''}<div class="paper" id="paper">${paperHtml(txt)}</div><div class="copy"><button class="btn pri" id="bPdf">${sv('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',20)}Descargar PDF</button><button class="btn" id="bCopy">Copiar</button></div>${docs.length?`<p class="dhint" style="padding:8px 4px 0">El PDF incluye al final ${docs.length===1?'tu documento':'tus '+docs.length+' documentos'} como anexo.</p>`:''}`}
  if(dsel==='pre'){const W=S.org==='dgt'?['En la sede electrónica de la DGT, con Cl@ve o certificado; en una Jefatura de Tráfico; o por Correos, como envío administrativo certificado.','https://sede.dgt.gob.es/es/multas/presentacion-de-alegacion-o-recurso-a-una-multa/','Abrir la sede de la DGT']:['En la sede electrónica del ayuntamiento, en el Registro Electrónico General o en el registro municipal. También por Correos, como administrativo certificado.','https://rec.redsara.es/','Abrir el Registro Electrónico'];
-  b=`<div class="todo"><div><span><strong>Copia el escrito</strong><p>En la pestaña «Escrito», ya redactado con los artículos.</p></span></div>
+  b=`<div class="todo"><div><span><strong>Descarga el escrito en PDF</strong><p>En la pestaña «Escrito», con tus documentos como anexo. También puedes copiarlo.</p></span></div>
   <div><span><strong>Rellena los huecos</strong><p>Los textos entre corchetes: provincia, localidad y lo que falte.</p></span></div>
   <div><span><strong>Preséntalo${o.dl&&n>=0?' antes del '+fmtS(o.dl):''}</strong><p>${W[0]}</p><p style="margin-top:8px"><a href="${W[1]}">${W[2]}</a></p></span></div>
   <div><span><strong>Adjunta las pruebas</strong><p>Fotos, tiques, contrato de venta o lo que pida tu escrito en «Prueba».</p></span></div>
@@ -660,6 +713,8 @@ document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);l
  if(c('[data-scan]')){openScan();return}
  if(c('[data-manual]')){S=NEW();openWiz(0);return}
  if(c('[data-cancelscan]')){scanCtl?.abort();return}
+ if(c('[data-okcheck]')){const miss=['org','fase','tipo','fNot'].concat(S.fase==='res'?['fRes']:[]).filter(k=>!S[k]);if(miss.length){const e=$('#cerr');e.hidden=false;e.textContent='Falta: '+miss.map(k=>({org:'quién la pone',fase:'qué carta es',tipo:'por qué',fNot:'el día que te llegó',fRes:'el día de la sanción'})[k]).join(', ');scan('check');$('#cerr').hidden=false;$('#cerr').textContent=e.textContent;$('#wBody .need')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const st=vis(),k=S.fase==='id'?'datos':(S.tipo==='vel'&&!(S.lim&&S.med&&S.radar)?'radar':'mot');openWiz(Math.max(0,st.findIndex(x=>x.k===k)));return}
  if(c('[data-okscan]')){let f=0;const st=vis();for(let i=0;i<st.length;i++){idx=i;f=i;if(!ready())break}openWiz(f);return}
  if(c('[data-new]')){S=NEW();openWiz(0);return}
  if(c('#goDraft')){S=ld('rm-draft-v3',NEW());let f=0;const st=vis();for(let i=0;i<st.length;i++){idx=i;f=i;if(!ready())break}openWiz(f);return}
@@ -667,7 +722,7 @@ document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);l
  if(x=c('[data-doc]')){viewDoc(x.dataset.doc);return}
  if(c('[data-vclose]')||t.id==='viewer'){$('#viewer').classList.remove('on');return}
  if(x=c('[data-vdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='¿Seguro?';return}await DB.del(+x.dataset.vdel);$('#viewer').classList.remove('on');await loadDocs(cur);detRender();toast('Documento quitado');return}
- if(x=c('[data-pick]')){const k=x.dataset.pick;S[k]=x.dataset.v;if(k==='imp'||k==='pts')S.grav='';x.parentNode.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===x));const inp=$('#f-'+k);if(inp)inp.value=S[k];live();persist();buzz();if(!x.dataset.stay&&ready()&&!adv){adv=1;setTimeout(()=>{adv=0;dir=1;idx++;wRender()},280)}return}
+ if(x=c('[data-pick]')){const k=x.dataset.pick;S[k]=x.dataset.v;if(k==='imp'||k==='pts')S.grav='';x.parentNode.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===x));const inp=$('#f-'+k);if(inp)inp.value=S[k];live();persist();buzz();if($('#wiz').classList.contains('scan')&&['fase','tipo','org'].includes(k)){const y=$('#wBody').scrollTop;scan('check');$('#wBody').scrollTop=y;return}if(!x.dataset.stay&&ready()&&!adv){adv=1;setTimeout(()=>{adv=0;dir=1;idx++;wRender()},280)}return}
  if(x=c('[data-yn]')){const id=x.dataset.yn,y=x.dataset.v==='1';S.yes=y?[...new Set([...S.yes,id])]:S.yes.filter(v=>v!==id);const b=x.closest('.y');b.classList.toggle('si',y);b.querySelectorAll('[data-yn]').forEach(v=>v.setAttribute('aria-pressed',v===x));persist();return}
  if(x=c('[data-inc]')){S.med=String(Math.max(0,(+S.med||+S.lim||50)+(+x.dataset.inc)));$('#f-med').value=S.med;live();persist();return}
  if(x=c('[data-dt]')){if(x.dataset.dt===dsel)return;buzz();dsel=x.dataset.dt;detRender();$('#dBody').scrollTo({top:0,behavior:still.matches?'auto':'smooth'});return}
@@ -679,11 +734,15 @@ document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);l
  if(c('#dBack')){closeDet();return}
  if(x=c('#bDel')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Toca otra vez para borrarla';setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent='Borrar esta multa'}},3000);return}
   DB.clear(cur).catch(()=>{});cases=cases.filter(v=>v.id!==cur);persist();closeDet();toast('Multa borrada');return}
+ if(x=c('#bPdf')){if(x.dataset.busy)return;x.dataset.busy=1;const lbl=x.innerHTML;x.innerHTML='Creando el PDF…';
+  try{const h=(escritoF(calc()).match(/\[[^\]]+\]/g)||[]).length;const bytes=await buildPdf();const r=await savePdf(bytes,`Escrito-${(S.exp||'multa').replace(/[^\w.-]+/g,'-')}.pdf`);toast(r==='share'?'Elige dónde guardarlo o enviarlo':h?`PDF listo (con ${h} huecos sin rellenar)`:'PDF descargado')}
+  catch(e){toast(e?.code==='offline'?'Necesito internet para crear el PDF':'No se ha podido crear el PDF')}finally{delete x.dataset.busy;x.innerHTML=lbl}return}
  if(c('#bCopy')){const txt=$('#paper').textContent;try{await navigator.clipboard.writeText(txt);toast('Escrito copiado')}catch(err){const r=document.createRange();r.selectNodeContents($('#paper'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Seleccionado: mantén pulsado y copia')}return}
 });
 document.addEventListener('change',async e=>{const t=e.target;if((t.id==='ph'||t.id==='ph2')&&t.files.length){read(t.files);return}
  if(t.dataset.adddoc&&t.files.length){const caso=cur;toast('Añadiendo…');const l=await fromFiles(t.files);const n=await addDocs(caso,l);t.value='';await loadDocs(caso);if(cur===caso)detRender();toast(n?(n===1?'Documento añadido':n+' documentos añadidos'):'No se ha podido añadir')}});
-document.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;S[k]=e.target.value;if(k==='imp')S.grav='';
+document.addEventListener('input',e=>{if(e.target.dataset.ph!==undefined){const p=e.target.dataset.ph,f=PHMAP[p];if(f)S[f]=e.target.value;else{S.fill=S.fill||{};S.fill[p]=e.target.value}saveCase();if(['nom','dni','dom','loc'].includes(f))savePerfil();const t=escritoF(calc()),h=(t.match(/\[[^\]]+\]/g)||[]).length;$('#paper').innerHTML=paperHtml(t);$('#hcount').textContent=h?`Faltan ${h}`:'Completo';return}
+const k=e.target.dataset.f;if(!k)return;S[k]=e.target.value;if(k==='imp')S.grav='';
  e.target.closest('.box')?.querySelectorAll(`[data-pick="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));live();persist()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#wiz').classList.contains('on'))closeWiz();else if($('#det').classList.contains('on'))closeDet()}
  if(e.key==='Enter'&&e.target.matches('#wiz input')&&ready()){e.preventDefault();$('#bNext').click()}});
