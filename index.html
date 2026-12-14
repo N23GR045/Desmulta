@@ -539,7 +539,7 @@ async function pdfRead(f){const L=await pdfLib(),doc=await L.getDocument({data:n
  const img=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return{text,img,pages:doc.numPages}}
 async function ocr(blobs){let T=window.Tesseract,opt={};const local=await fetch('vendor/tess/worker.min.js',{method:'HEAD'}).then(r=>r.ok).catch(()=>false);
  if(!T){try{await loadJS(local?'vendor/tess/tesseract.min.js':'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');T=window.Tesseract}catch(e){throw{code:'offline'}}}
- if(local)opt={workerPath:'vendor/tess/worker.min.js',corePath:'vendor/tess/core',langPath:'vendor/tess/lang',gzip:true};
+ if(local)opt={workerPath:'vendor/tess/worker.min.js',corePath:'vendor/tess/core',langPath:'vendor/tess/lang',gzip:false};
  const st=$('#stat');opt.logger=m=>{if(m.status==='recognizing text'&&$('#stat'))$('#stat').innerHTML=`<span>Leyendo el texto… ${Math.round(m.progress*100)} %</span>`};
  clearInterval(scan.t);if(st)st.innerHTML='<span>Preparando el lector…</span>';
  let w;try{w=await T.createWorker('spa',1,opt)}catch(e){throw{code:'offline'}}

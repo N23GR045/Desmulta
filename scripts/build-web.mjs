@@ -1,4 +1,5 @@
-import { rmSync, mkdirSync, cpSync, readdirSync } from 'node:fs';
+import { rmSync, mkdirSync, cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 const nm = 'node_modules/';
 rmSync('www', { recursive: true, force: true });
 mkdirSync('www');
@@ -10,5 +11,6 @@ mkdirSync('www/vendor/tess/core', { recursive: true });
 mkdirSync('www/vendor/tess/lang', { recursive: true });
 for (const f of ['tesseract.min.js', 'worker.min.js']) cpSync(`${nm}tesseract.js/dist/${f}`, `www/vendor/tess/${f}`);
 for (const f of readdirSync(`${nm}tesseract.js-core`)) if (/lstm\.wasm\.js$/.test(f)) cpSync(`${nm}tesseract.js-core/${f}`, `www/vendor/tess/core/${f}`);
-cpSync(`${nm}@tesseract.js-data/spa/4.0.0_best_int/spa.traineddata.gz`, 'www/vendor/tess/lang/spa.traineddata.gz');
+// Android quita la extensión .gz de los assets: se guarda descomprimido
+writeFileSync('www/vendor/tess/lang/spa.traineddata', gunzipSync(readFileSync(`${nm}@tesseract.js-data/spa/4.0.0_best_int/spa.traineddata.gz`)));
 console.log('Web y lectores copiados a www/');
