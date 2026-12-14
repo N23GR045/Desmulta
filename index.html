@@ -600,6 +600,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;S[
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#wiz').classList.contains('on'))closeWiz();else if($('#det').classList.contains('on'))closeDet()}
  if(e.key==='Enter'&&e.target.matches('#wiz input')&&ready()){e.preventDefault();$('#bNext').click()}});
 if(!S)S=NEW();dgrid();home();
+if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a){e.preventDefault();setTimeout(()=>{location.href=a.href},60)}},true);
 {const sp=$('#splash');let seen=0;try{seen=sessionStorage.getItem('dm-splash')}catch(e){}
  if(seen||still.matches)sp.remove();else{try{sessionStorage.setItem('dm-splash','1')}catch(e){}setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),750)},1500)}}
 }

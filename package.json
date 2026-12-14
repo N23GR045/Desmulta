@@ -1,0 +1,19 @@
+{
+  "name": "desmulta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desmulta: recurre multas de tráfico y municipales en España",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "assets": "capacitor-assets generate --android --iconBackgroundColor '#0b4f8f' --iconBackgroundColorDark '#0b4f8f' --splashBackgroundColor '#0b4f8f' --splashBackgroundColorDark '#0b4f8f'",
+    "sync": "npm run build:web && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "8.7.1"
+  }
+}
