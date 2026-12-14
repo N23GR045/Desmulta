@@ -92,6 +92,7 @@ Y si no tienes nada a tu favor, te lo dice: a veces pagar la mitad es lo más li
 - 📡 **Calculadora del radar**: fijo, móvil o de tramo, con su margen de error.
 - 🗣️ **13 motivos de defensa**: 3 que detecta sola y 10 que te pregunta con un sí o un no: conducía otro, matrícula clonada, señal tapada, urgencia, tique de la ORA, etiqueta ZBE, coche vendido…
 - 📝 **Tres tipos de escrito**: alegaciones, recurso de reposición e identificación del conductor.
+- ⚖️ **Comprobación legal con la normativa al día**: una tarea diaria revisa el BOE y la DGT y actualiza [`normativa.json`](normativa.json); la app usa esos plazos y márgenes y te avisa de las novedades que afectan a tu multa. Dentro de Claude, además, un análisis jurídico propone motivos nuevos para tu escrito.
 - 📄 **Escrito en PDF** listo para presentar, con tus fotos y documentos como anexo. En el móvil se guarda o se envía desde el menú de compartir.
 - ✍️ **Tus datos se rellenan solos**: nombre, DNI, domicilio y localidad se recuerdan para la siguiente multa.
 - 💶 **Pagar o recurrir, en euros**: compara lo que pagas en cada caso.

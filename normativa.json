@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-14",
+  "revisado_por": "Vigía de leyes de tráfico (BOE y DGT)",
+  "fuentes": [
+    {"nombre": "Ley de Tráfico (RDL 6/2015), versión consolidada", "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722"},
+    {"nombre": "Ley 39/2015 de Procedimiento Administrativo Común", "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"},
+    {"nombre": "Sede electrónica de la DGT · alegaciones y recursos", "enlace": "https://sede.dgt.gob.es/es/multas/presentacion-de-alegacion-o-recurso-a-una-multa/"}
+  ],
+  "plazos": {
+    "alegaciones_dias": 20,
+    "reposicion_meses": 1,
+    "contencioso_meses": 2,
+    "pago_sin_recargo_dias": 15,
+    "prescripcion_leve_meses": 3,
+    "prescripcion_grave_meses": 6,
+    "caducidad_meses": 12
+  },
+  "articulos": {
+    "pago_descuento": "Art. 94 RDL 6/2015",
+    "alegaciones": "Art. 95 RDL 6/2015",
+    "reposicion": "Art. 96 RDL 6/2015",
+    "prescripcion": "Art. 112.1 RDL 6/2015",
+    "caducidad": "Art. 112.3 RDL 6/2015",
+    "notificacion": "Arts. 89 a 92 RDL 6/2015"
+  },
+  "margenes": {
+    "fijo": [5, 0.05],
+    "movil": [7, 0.07],
+    "tramo": [3, 0.03],
+    "nose": [3, 0.03]
+  },
+  "novedades": []
+}

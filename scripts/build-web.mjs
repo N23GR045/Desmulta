@@ -3,7 +3,7 @@ import { gunzipSync } from 'node:zlib';
 const nm = 'node_modules/';
 rmSync('www', { recursive: true, force: true });
 mkdirSync('www');
-for (const f of ['index.html', 'manifest.webmanifest', 'icons']) cpSync(f, `www/${f}`, { recursive: true });
+for (const f of ['index.html', 'manifest.webmanifest', 'icons', 'normativa.json']) cpSync(f, `www/${f}`, { recursive: true });
 // Lectores que funcionan sin conexión dentro de la app: PDF (pdf.js) y fotos (Tesseract, español)
 mkdirSync('www/vendor/pdf', { recursive: true });
 for (const f of ['pdf.min.js', 'pdf.worker.min.js']) cpSync(`${nm}pdfjs-dist/build/${f}`, `www/vendor/pdf/${f}`);
