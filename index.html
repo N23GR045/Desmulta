@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b4f8f">
+<title>Desmulta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230b4f8f%22/%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22/%3E%3Cg%20transform%3D%22translate%284.8%206%29%20scale%28.85%29%22%3E%3Cg%20transform%3D%22translate%28-2%201%29%20rotate%28-7%2026%2032%29%22%3E%3Cpolygon%20points%3D%2218%2C14%2034%2C14%2031%2C20%2036%2C26%2030%2C32%2035%2C38%2030%2C44%2033%2C50%2018%2C50%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M22%2022h7M22%2028h9M22%2034h6%22%20stroke%3D%22%230b4f8f%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%282%20-1%29%20rotate%287%2040%2032%29%22%3E%3Cpolygon%20points%3D%2234%2C14%2046%2C14%2046%2C50%2033%2C50%2030%2C44%2035%2C38%2030%2C32%2036%2C26%2031%2C20%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M38%2040h4%22%20stroke%3D%22%230b4f8f%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3Cpath%20d%3D%22M33%206v4M39%208l-2%203M27%208l2%203%22%20stroke%3D%22%23f7b500%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Desmulta, app móvil para recurrir multas de tráfico y municipales en España, con barra de pestañas, lista de multas y asistente paso a paso. Calcula plazos, prescripción, caducidad y margen del radar, dice si conviene recurrir o pagar la mitad y genera el escrito de alegaciones o recurso listo para copiar. Estilo app iOS en blanco con acento azul ultramar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f3f6,#060b12);--sf:light-dark(#fff,#0f1722);--sf2:light-dark(#eef1f5,#18222f);--ink:light-dark(#14110f,#eceaf3);--mut:light-dark(#62667a,#9da1b5);--line:light-dark(#e2e4eb,#262a3d);--acc:light-dark(#0b4f8f,#5aa7ec);--accSoft:light-dark(#e3eef8,#0f2a44);--yel:#f7b500;--navy:#06315a;--on:light-dark(#fff,#0b0c16);--warn:light-dark(#c2410c,#ff9a5c);--bad:light-dark(#cc0605,#ff6b6b);--ok:light-dark(#0f7b4a,#4fd69a);--e:cubic-bezier(.23,1,.32,1);--dr:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}.num{font-variant-numeric:tabular-nums}a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input{font:inherit;font-size:17px;width:100%;min-height:50px;padding:.6em .85em;border:1.5px solid var(--line);border-radius:14px;background:var(--sf);color:var(--ink)}
+input:focus{border-color:var(--acc);outline:0;box-shadow:0 0 0 4px var(--accSoft)}
+[hidden]{display:none!important}.view[hidden]{display:block!important}
+label{display:block;font-weight:600;margin-bottom:.45rem;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.app{position:relative;height:100dvh;width:100%;max-width:460px;margin-inline:auto;background:var(--bg);overflow:hidden;isolation:isolate}
+@media(min-width:620px){body{display:grid;place-items:center;background:light-dark(#dfe2ea,#020308)}.app{height:min(100dvh - 40px,900px);border-radius:38px;box-shadow:0 40px 80px -30px #0006,0 0 0 1px var(--line)}}
+.view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(110px + env(safe-area-inset-bottom));transform-origin:50% 0}
+.view[hidden]{display:block;opacity:0;transform:translateY(6px);pointer-events:none;visibility:hidden}
+.nb{position:sticky;top:calc(-8px - env(safe-area-inset-top));margin:calc(-8px - env(safe-area-inset-top)) -16px 0;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;z-index:3;display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:600;transition:background .2s,border-color .2s;border-bottom:.5px solid transparent}
+.nb span{opacity:0;transition:opacity .2s}.view.sc .nb{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border-color:var(--line)}.view.sc .nb span{opacity:1}
+.lt{font-size:36px;margin:2px 0 14px}.sub{color:var(--mut);margin:-8px 0 16px}
+.grp{background:var(--sf);border-radius:18px;overflow:hidden}
+.sec{font-size:13px;font-weight:600;color:var(--mut);margin:22px 4px 8px}
+</style>
+
+<style>
+/* barra de pestañas */
+.tabbar{position:absolute;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 84px 1fr;align-items:end;padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--sf) 86%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-top:.5px solid var(--line)}
+.tb{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);min-height:50px;padding-top:4px;transition:color .2s}
+.tb[aria-selected=true]{color:var(--acc)}.tb{position:relative}.tb[aria-selected=true]::after{content:"";position:absolute;top:-6px;width:22px;height:3px;border-radius:2px;background:var(--yel)}.tb svg{transition:transform .25s var(--e)}.tb:active svg{transform:scale(.86)}
+.fab{justify-self:center;width:62px;height:62px;border-radius:22px;background:var(--yel);color:#06315a;display:grid;place-items:center;margin-top:-26px;box-shadow:0 12px 24px -8px color-mix(in srgb,var(--yel) 80%,transparent),inset 0 0 0 2px #06315a1f;transition:transform .15s var(--e)}
+.fab:active{transform:scale(.92)}
+.toast{position:absolute;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:var(--bg);padding:.65em 1.15em;border-radius:999px;font-size:15px;font-weight:500;opacity:0;transform:translateY(12px) scale(.96);transition:opacity .2s var(--e),transform .3s var(--e);pointer-events:none;z-index:60;white-space:nowrap}
+.toast.on{opacity:1;transform:none}
+</style>
+
+<style>
+.logo{flex:none;display:block}.hl{border-radius:13px;box-shadow:0 6px 16px -8px #0b4f8f}
+.about{display:flex;gap:16px;align-items:center;background:var(--sf);border-radius:22px;padding:18px;margin-bottom:4px}
+.about h2{font-size:28px}.about p{color:var(--mut)}.about small{font-size:13px;color:var(--mut)}
+.splash{position:absolute;inset:0;z-index:100;background:#0b4f8f;color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;clip-path:inset(0 0 0 0);transition:clip-path .7s var(--dr)}
+.splash.out{clip-path:inset(0 0 100% 0)}
+.splash .logo{width:112px;height:112px;filter:drop-shadow(0 18px 30px #0004)}.splash .logo rect:first-child{fill:#0a457d}
+.splash h1{font-size:50px;color:#fff;animation:up .6s var(--e) .55s both}.splash p{opacity:.85;animation:up .6s var(--e) .7s both}
+.splash .lh,.splash .rh{transform-box:fill-box;transform-origin:center;animation:tear .7s cubic-bezier(.34,1.56,.64,1) .45s both}.splash .rh{animation-name:tear2}.splash .sp{animation:spark .5s var(--e) .7s both}
+@keyframes tear{from{transform:translate(2px,-1px) rotate(7deg)}}@keyframes tear2{from{transform:translate(-2px,1px) rotate(-7deg)}}@keyframes spark{from{opacity:0;transform:translateY(4px)}}
+.splash .stripe{position:absolute;left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:14px}.splash .stripe i{width:28px;height:6px;border-radius:3px;background:#f7b500;opacity:.9;animation:up .5s var(--e) both}
+.splash .stripe i:nth-child(2){animation-delay:.1s}.splash .stripe i:nth-child(3){animation-delay:.2s}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes hd{from{transform:scale(0) translateY(-6px)}}
+.view:not([hidden]) .hl .lh,.view:not([hidden]) .hl .rh{transform-box:fill-box;transform-origin:center;animation:tear .7s cubic-bezier(.34,1.56,.64,1) .2s both}.view:not([hidden]) .hl .rh{animation-name:tear2}
+</style>
+<div class="app" id="app">
+<div class="splash" id="splash" aria-hidden="true"><svg class="logo " width="112" height="112" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg><h1>Desmulta</h1><p>Rompe la multa que no toca</p><div class="stripe"><i></i><i></i><i></i></div></div>
+
+<style>
+/* inicio */
+.hello{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.hello p{color:var(--mut);font-size:15px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center}
+.urg{background:var(--acc);color:#fff;border-radius:26px;padding:20px;display:grid;gap:14px;position:relative;overflow:hidden;text-align:left;width:100%;transition:transform .15s var(--e)}
+.urg:active{transform:scale(.98)}
+.urg{box-shadow:inset 0 -5px 0 var(--yel);background:#0b4f8f}.urg.w,.urg.b{box-shadow:inset 0 -5px 0 #fff6}.ring div span{color:#fff!important;opacity:.85}.urg::after{content:"";position:absolute;right:-60px;bottom:-80px;width:230px;height:230px;border-radius:50%;border:30px solid #ffffff17}
+.urg.w{background:var(--warn)}.urg.b{background:var(--bad)}
+.urg .r{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+.urg small{font-size:13px;opacity:.85;display:block}.urg h2{font-size:28px}
+.ring{width:92px;height:92px;flex:none;position:relative}.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}.ring .b{stroke:#ffffff33}.ring .f{stroke:var(--yel);stroke-linecap:round;transition:stroke-dashoffset 1s var(--e)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1}.ring strong{font-family:Spectral,Georgia,serif;font-size:30px;display:block;color:#fff}.ring span{font-size:11px;color:#fff;opacity:.85}
+.go{display:flex;align-items:center;gap:14px;background:var(--sf);border-radius:20px;padding:16px;width:100%;text-align:left;transition:transform .15s var(--e)}
+.go:active{transform:scale(.98)}.go b{display:block;font-size:17px}.go span{font-size:14px;color:var(--mut)}
+.tile{width:46px;height:46px;flex:none;border-radius:14px;background:var(--accSoft);color:var(--acc);display:grid;place-items:center}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.tip{scroll-snap-align:start;background:var(--sf);border-radius:20px;padding:18px;display:grid;gap:8px;align-content:start;min-height:170px}
+.tip .big{font-family:Spectral,Georgia,serif;font-size:34px;color:var(--acc);line-height:1}.tip p{font-size:15px;color:var(--mut)}
+.emptyart{background:var(--sf);border-radius:26px;padding:26px 20px;display:grid;justify-items:center;gap:12px;text-align:center}
+.emptyart p{color:var(--mut);font-size:15px;max-width:30ch}
+</style>
+<section class="view" id="v-home" aria-label="Inicio">
+ <div class="nb"><span style="display:flex;align-items:center;gap:8px"><svg class="logo " width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg>Desmulta</span></div>
+ <div class="hello"><div><p id="hoy"></p><h1 class="lt" style="margin:0">Tus multas</h1></div><svg class="logo hl" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
+ <div id="homeTop" style="margin-top:16px"></div>
+ <p class="sec">Atajos</p>
+ <div style="display:grid;gap:10px">
+  <button class="camcard" data-scan="1" hidden><span class="tile CAMI"></span><span><b>Hazle una foto a la carta</b><span>Lo relleno yo y tú solo revisas</span></span></button>
+  <button class="go" data-new="1"><span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Rellenar a mano</b><span>Unas preguntas y tienes el escrito</span></span></button>
+  <button class="go" id="goDraft" hidden><span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><b>Seguir con la que dejaste</b><span id="draftTxt"></span></span></button>
+ </div>
+ <p class="sec">Tu DGT</p>
+ <div class="dgrid" id="dgrid"></div>
+ <p class="sec">Lo que conviene saber</p>
+ <div class="cards">
+  <div class="tip"><span class="big">20 días</span><b>Para recurrir o pagar la mitad</b><p>Naturales, desde el día siguiente a recibir la denuncia.</p></div>
+  <div class="tip"><span class="big">50 %</span><b>Pagar pronto tiene trampa</b><p>Se cierra el expediente: ya no puedes alegar y los puntos se pierden igual.</p></div>
+  <div class="tip"><span class="big">3 · 6 meses</span><b>Prescripción</b><p>Lo que tienen para notificarte una leve o una grave desde el día de los hechos.</p></div>
+  <div class="tip"><span class="big">±5 %</span><b>Margen del radar</b><p>Fijos ±5 km/h o 5 %; en coche ±7; los nuevos y de tramo, 3 %.</p></div>
+ </div>
+</section>
+
+<style>
+.row{display:flex;align-items:center;gap:14px;padding:14px 16px;width:100%;text-align:left;position:relative;transition:background .15s}
+.row:active{background:var(--sf2)}.row+.row::before{content:"";position:absolute;top:0;left:76px;right:0;border-top:.5px solid var(--line)}
+.row b{display:block;font-size:17px;font-weight:600}.row span.s{font-size:14px;color:var(--mut)}.row .t{flex:1}
+.badge{font-size:13px;font-weight:700;padding:.35em .7em;border-radius:999px;background:var(--accSoft);color:var(--acc);white-space:nowrap}
+.badge.w{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}.badge.b{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}.badge.g{background:var(--sf2);color:var(--mut)}
+.chev{color:var(--mut);flex:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--sf2);border-radius:12px;padding:3px;position:relative;margin-bottom:16px}
+.seg button{min-height:38px;border-radius:9px;font-size:15px;font-weight:600;color:var(--mut);position:relative;z-index:1;transition:color .2s}
+.seg button[aria-selected=true]{color:var(--ink)}
+.seg i{position:absolute;top:3px;bottom:3px;left:3px;border-radius:9px;background:var(--sf);box-shadow:0 2px 6px #0002;transition:transform .3s var(--e)}
+</style>
+<section class="view" id="v-list" hidden aria-label="Mis multas">
+ <div class="nb"><span>Mis multas</span></div>
+ <h1 class="lt">Mis multas</h1>
+ <div class="seg" role="tablist" id="filt"><i></i><button role="tab" data-flt="act" aria-selected="true">En plazo</button><button role="tab" data-flt="all" aria-selected="false">Todas</button></div>
+ <div id="list"></div>
+</section>
+
+<style>
+details{border-top:.5px solid var(--line)}details:first-child{border:0}
+summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
+summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--e);flex:none}
+details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 16px;color:var(--mut);font-size:15px}
+.lk{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;text-decoration:none;color:var(--ink);font-weight:500}.lk+.lk{border-top:.5px solid var(--line)}
+.fine{font-size:13px;color:var(--mut);padding:18px 4px}
+</style>
+<section class="view" id="v-help" hidden aria-label="Ayuda">
+ <div class="nb"><span>Ayuda</span></div>
+ <h1 class="lt">Ayuda</h1>
+ <div class="about"><svg class="logo " width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b4f8f"/><rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="#fff" stroke-width="2.5"/><g transform="translate(4.8 6) scale(.85)"><g class="lh" transform="translate(-2 1) rotate(-7 26 32)"><polygon points="18,14 34,14 31,20 36,26 30,32 35,38 30,44 33,50 18,50" fill="#fff"/><path d="M22 22h7M22 28h9M22 34h6" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><g class="rh" transform="translate(2 -1) rotate(7 40 32)"><polygon points="34,14 46,14 46,50 33,50 30,44 35,38 30,32 36,26 31,20" fill="#fff"/><path d="M38 40h4" stroke="#0b4f8f" stroke-width="2.6" stroke-linecap="round"/></g><path class="sp" d="M33 6v4M39 8l-2 3M27 8l2 3" stroke="#f7b500" stroke-width="2.6" stroke-linecap="round"/></g></svg><div><h2>Desmulta</h2><p>Rompe la multa que no toca</p><small>Versión 1.0 · gratis y sin anuncios</small></div></div>
+ <p class="sec">Preguntas rápidas</p>
+ <div class="grp">
+  <details><summary>¿Cuánto tiempo tengo?</summary><p>20 días naturales desde el día siguiente a recibir la denuncia para recurrir gratis o pagar la mitad. Si ya te han sancionado, un mes para el recurso de reposición y, después, dos meses para el juzgado (agosto no cuenta).</p></details>
+  <details><summary>¿Alegación o recurso?</summary><p>La alegación es contra la denuncia, antes de que te sancionen. El recurso de reposición es contra la sanción ya impuesta, y en él no cuentan hechos que pudiste alegar antes.</p></details>
+  <details><summary>Si pago la mitad, ¿qué pierdo?</summary><p>El expediente se cierra: ya no puedes alegar y los puntos se pierden igual. Solo quedaría el juzgado.</p></details>
+  <details><summary>¿Y si no hago nada?</summary><p>En muchas multas la denuncia pasa a valer como sanción a los 30 días, sin otra carta, y se cobra entera. Después vienen los recargos.</p></details>
+  <details><summary>Prescripción y caducidad</summary><p>Tienen 3 meses (leves) o 6 (graves y muy graves) desde los hechos para notificarte; los intentos de notificación cortan ese plazo. Si pasa un año desde que empieza el procedimiento sin sanción, caduca (art. 112 de la Ley de Tráfico).</p></details>
+  <details><summary>Multas del ayuntamiento</summary><p>Siguen la Ley de Tráfico y la ordenanza municipal. Algunas dan solo 15 días para alegar: fíate del plazo que pone tu carta.</p></details>
+  <details><summary>¿Cuándo necesito abogado?</summary><p>Si te quitan muchos puntos, te retiran el carné, puede ser delito o vas al juzgado. Los colegios de abogados tienen orientación jurídica gratuita.</p></details>
+ </div>
+ <p class="sec">Webs oficiales</p>
+ <div class="grp">
+  <a class="lk" href="https://sede.dgt.gob.es/es/multas/presentacion-de-alegacion-o-recurso-a-una-multa/">Sede DGT · alegaciones y recursos<svg class="chev" width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  <a class="lk" href="https://www.boe.es/tablon_edictal_unico/">Tablón Edictal Único<svg class="chev" width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  <a class="lk" href="https://rec.redsara.es/">Registro Electrónico General<svg class="chev" width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  <a class="lk" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722">Ley de Tráfico (BOE)<svg class="chev" width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+  <a class="lk" href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565">Ley 39/2015 (BOE)<svg class="chev" width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+ </div>
+ <p class="fine">Desmulta es una app independiente: no pertenece a la DGT ni a ningún organismo público. Sus colores son los de las señales de tráfico. Información orientativa con la normativa vigente a diciembre de 2026; no sustituye a un abogado. Todo lo que escribes se guarda solo en este dispositivo.</p>
+</section>
+
+<nav class="tabbar" role="tablist" aria-label="Secciones">
+ <button class="tb" role="tab" data-tab="home" aria-selected="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Inicio</button>
+ <button class="tb" role="tab" data-tab="list" aria-selected="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Mis multas</button>
+ <button class="fab" data-new="1" aria-label="Recurrir una multa nueva"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button class="tb" role="tab" data-tab="help" aria-selected="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/></svg>Ayuda</button>
+</nav>
+
+<style>
+/* hoja del asistente */
+.sheet{position:absolute;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;transform:translateY(100%);transition:transform .5s var(--dr),visibility 0s linear .5s;visibility:hidden;border-radius:28px 28px 0 0;box-shadow:0 -20px 50px -20px #0005}
+.sheet.on{transform:none;visibility:visible;transition:transform .5s var(--dr),visibility 0s;border-radius:0}
+.shd{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
+.x{width:40px;height:40px;border-radius:50%;background:var(--sf2);display:grid;place-items:center;flex:none}
+.prog{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--acc);border-radius:6px;transition:width .5s var(--e)}
+.pill{font-size:13px;font-weight:700;padding:.4em .8em;border-radius:999px;background:var(--accSoft);color:var(--acc);white-space:nowrap}
+.pill.w{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}.pill.b{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.sbody{overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 24px}
+.scr{display:grid;gap:16px;animation:sIn .42s var(--e) both}.scr.back{animation-name:sBack}
+@keyframes sIn{from{opacity:0;transform:translateX(30px)}}@keyframes sBack{from{opacity:0;transform:translateX(-30px)}}
+.step{font-size:14px;font-weight:600;color:var(--acc)}.q{font-size:32px}.help{color:var(--mut);font-size:16px}
+.sft{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);border-top:.5px solid var(--line)}
+.btn{min-height:54px;border-radius:16px;padding:0 1.2em;font-weight:600;font-size:17px;background:var(--sf);transition:transform .14s var(--e),opacity .2s}
+.btn:active{transform:scale(.97)}.btn.pri{flex:1;background:var(--acc);color:var(--on)}.btn:disabled{opacity:.4}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:52px minmax(0,1fr) 24px;align-items:center;gap:14px;text-align:left;padding:14px;border:1.5px solid transparent;border-radius:20px;background:var(--sf);min-height:80px;transition:border-color .2s var(--e),background .2s var(--e),transform .14s var(--e)}
+.opt:active{transform:scale(.98)}.opt[aria-pressed=true]{border-color:var(--acc);background:var(--accSoft)}
+.ic{width:52px;height:52px;border-radius:15px;background:var(--sf2);display:grid;place-items:center;color:var(--acc);transition:background .2s,color .2s}
+.opt[aria-pressed=true] .ic{background:var(--acc);color:var(--on)}
+.opt strong{display:block;font-size:17px}.opt span{font-size:14px;color:var(--mut)}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.opt[aria-pressed=true] .chk{background:var(--acc);border-color:var(--acc)}.opt[aria-pressed=true] .chk::after{content:"";width:6px;height:11px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:.5em 1em;border-radius:999px;background:var(--sf2);font-size:16px;font-weight:500;transition:background .2s,color .2s,transform .14s var(--e)}
+.chip:active{transform:scale(.95)}.chip[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.box{background:var(--sf);border-radius:20px;padding:16px;display:grid;gap:10px}
+.note{border-radius:16px;padding:13px 15px;display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;font-size:15px;background:var(--sf)}
+.note::before{content:"";width:10px;height:10px;border-radius:50%;margin:6px 4px;background:var(--acc)}
+.note.ok::before{background:var(--ok)}.note.bad::before{background:var(--bad)}.note.warn::before{background:var(--warn)}
+.track{position:relative;height:14px;border-radius:10px;background:linear-gradient(90deg,var(--ok),var(--warn) 70%,var(--bad));margin:30px 0}
+.mk{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--ink);border-radius:2px;transition:left .5s var(--e)}
+.mk span{position:absolute;top:-24px;left:50%;translate:-50% 0;font-size:13px;font-weight:600;white-space:nowrap}
+.mk.you{background:var(--acc);width:20px;height:20px;top:-3px;bottom:auto;border-radius:50%;translate:-9px 0;border:3px solid var(--sf);box-shadow:0 2px 8px #0003}.mk.you span{top:24px}
+.res{font-family:Spectral,Georgia,serif;font-size:34px}
+.stepper{display:grid;grid-template-columns:54px minmax(0,1fr) 54px;gap:8px}.stepper button{background:var(--sf2);border-radius:14px;font-size:24px;min-height:50px}.stepper input{text-align:center;font-size:22px;font-weight:600}
+.y{background:var(--sf);border:1.5px solid transparent;border-radius:20px;padding:14px 16px;display:grid;gap:10px;transition:border-color .2s,background .2s}
+.y.si{border-color:var(--acc);background:var(--accSoft)}.y p{font-weight:600}.y small{display:block;color:var(--mut);font-size:14px;font-weight:400;margin-top:2px}.y .chips button{flex:1}
+.found{border-radius:20px;padding:15px 16px;background:color-mix(in srgb,var(--ok) 14%,var(--sf));display:grid;gap:4px}.found strong{color:var(--ok)}
+</style>
+<style>
+.sheet.scan .sft{display:none}
+.drop{position:relative;border:2px dashed color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:24px;padding:30px 20px;display:grid;justify-items:center;gap:10px;text-align:center;background:var(--sf);cursor:pointer;transition:transform .15s var(--e),background .2s}
+.drop:active{transform:scale(.98)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.drop .cam{width:76px;height:76px;border-radius:24px;background:var(--yel);color:#06315a;display:grid;place-items:center;box-shadow:0 14px 28px -12px var(--yel)}
+.drop b{font-size:19px}.drop span{color:var(--mut);font-size:15px}
+.tips{display:grid;gap:8px}.tips p{display:flex;gap:10px;align-items:center;font-size:15px}.tips p::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.priv{font-size:13px;color:var(--mut)}
+.link{color:var(--acc);font-weight:600;min-height:44px}
+.scanbox{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:52vh;justify-self:center;width:100%}
+.scanbox img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.scanline{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(transparent,color-mix(in srgb,var(--yel) 55%,transparent));border-bottom:2px solid var(--yel);animation:scan 1.5s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 90px)}}
+.corner{position:absolute;width:34px;height:34px;border:3px solid #fff}.c1{top:14px;left:14px;border-width:3px 0 0 3px;border-radius:10px 0 0 0}.c2{top:14px;right:14px;border-width:3px 3px 0 0;border-radius:0 10px 0 0}.c3{bottom:14px;left:14px;border-width:0 0 3px 3px;border-radius:0 0 0 10px}.c4{bottom:14px;right:14px;border-width:0 3px 3px 0;border-radius:0 0 10px 0}
+.stat{text-align:center;font-weight:600;min-height:24px}.stat span{display:inline-block;animation:fd .4s var(--e)}
+.thumbs{display:flex;gap:8px}.thumbs img{width:56px;height:72px;object-fit:cover;border-radius:10px}
+.camcard{display:flex;align-items:center;gap:14px;background:#0b4f8f;color:#fff;border-radius:22px;padding:18px;width:100%;text-align:left;transition:transform .15s var(--e)}
+.camcard:active{transform:scale(.98)}.camcard .tile{background:var(--yel);color:#06315a;width:52px;height:52px}.camcard b{display:block;font-size:18px}.camcard span span{font-size:14px;opacity:.85}
+.banner{display:flex;align-items:center;gap:12px;background:var(--accSoft);border-radius:18px;padding:12px 14px;text-align:left;width:100%}
+.banner b{display:block;color:var(--acc)}.banner span span{font-size:14px;color:var(--mut)}
+</style>
+<div class="sheet" id="wiz" role="dialog" aria-modal="true" aria-label="Desmulta: recurrir una multa">
+ <div class="shd"><button class="x" id="wClose" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="prog"><i id="progI"></i></div><span class="pill" id="pill" hidden></span></div>
+ <div class="sbody" id="wBody"></div>
+ <div class="sft"><button class="btn" id="bBack">Atrás</button><button class="btn pri" id="bNext">Siguiente</button></div>
+</div>
+
+<style>
+/* ficha de una multa */
+.push{position:absolute;inset:0;z-index:30;background:var(--bg);transform:translateX(100%);transition:transform .45s var(--dr),visibility 0s linear .45s;visibility:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);box-shadow:-20px 0 40px -20px #0004}
+.push.on{transform:none;visibility:visible;transition:transform .45s var(--dr),filter .5s var(--dr),visibility 0s}
+.phd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;border-bottom:.5px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent)}
+.bk{display:flex;align-items:center;gap:4px;color:var(--acc);font-weight:500;min-height:44px;padding:0 8px}
+.pbody{overflow-y:auto;overscroll-behavior:contain;padding:16px 16px calc(30px + env(safe-area-inset-bottom))}
+.ver{border-radius:26px;padding:20px;color:#fff;display:grid;gap:12px;position:relative;overflow:hidden}
+.ver::after{content:"";position:absolute;right:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;border:30px solid #ffffff14}
+.ver>*{position:relative;z-index:1}.ver.go{background:#0b4f8f}.ver.mid{background:var(--navy)}.ver.pay{background:#3d4152}.ver.id{background:#0b4f8f}
+.ver h2{font-size:30px}.ver .r{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.meter{display:flex;gap:5px}.meter i{flex:1;height:8px;border-radius:4px;background:#ffffff33}.meter i.on{background:var(--yel)}
+.li{display:flex;gap:12px;padding:14px 16px;align-items:flex-start}.li+.li{border-top:.5px solid var(--line)}
+.li .d{width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:7px;flex:none}.li .d.ok{background:var(--ok)}
+.li b{display:block}.li p{font-size:14px;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:14px 16px}.kv+.kv{border-top:.5px solid var(--line)}.kv span{color:var(--mut)}.kv b{text-align:right}
+.cmp{display:grid;gap:10px;padding:16px}.cmp div{display:grid;gap:5px;font-size:15px}.cmp i{display:block;height:12px;border-radius:6px;background:var(--acc)}.cmp i.g{background:var(--mut)}
+.paper{background:var(--sf);border-radius:20px;padding:20px;font:16px/1.7 Spectral,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.paper mark{background:color-mix(in srgb,var(--warn) 25%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.copy{position:sticky;bottom:0;padding-top:12px;background:linear-gradient(transparent,var(--bg) 40%)}
+.todo{display:grid;gap:10px;counter-reset:t}
+.todo div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:18px;background:var(--sf)}
+.todo div::before{counter-increment:t;content:counter(t);width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700}
+.todo strong{display:block}.todo p{font-size:15px;color:var(--mut)}
+.del{width:100%;min-height:52px;border-radius:16px;background:var(--sf);color:var(--bad);font-weight:600;margin-top:22px}
+.edit{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dt{background:var(--sf);border-radius:20px;padding:14px;display:grid;gap:8px;text-decoration:none;color:var(--ink);transition:transform .15s var(--e)}
+.dt:active{transform:scale(.97)}.dt b{font-size:16px}.dt span.s{font-size:13px;color:var(--mut)}
+.dgt{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;color:var(--ink);position:relative}
+.dgt+.dgt::before{content:"";position:absolute;top:0;left:76px;right:0;border-top:.5px solid var(--line)}
+.dgt:active{background:var(--sf2)}.dgt .t{flex:1}.dgt b{display:block}.dgt span.s{font-size:14px;color:var(--mut)}
+.dgt.main .tile{background:var(--acc);color:var(--on)}
+.dhead{display:flex;align-items:center;gap:10px;margin:22px 4px 8px}.dhead svg{flex:none}.dhead p{font-size:13px;color:var(--mut)}
+.pane{animation:fd .3s var(--e) both}
+.view,.tabbar{transition:opacity .25s var(--e),transform .5s var(--dr),filter .5s var(--dr),border-radius .5s var(--dr)}
+.app.modal .view:not([hidden]),.app.modal .tabbar{transform:scale(.93) translateY(8px);filter:brightness(.82);border-radius:26px}
+.app.pushed .view:not([hidden]){transform:translateX(-24%);filter:brightness(.92)}.app.pushed .tabbar{transform:translateX(-24%)}
+.app.modal .push.on{transform:scale(.93) translateY(8px);filter:brightness(.82);border-radius:26px}
+.push{transition:transform .45s var(--dr),filter .5s var(--dr),visibility 0s linear .45s}
+.scr>*{animation:up .5s var(--e) both}.scr>*:nth-child(2){animation-delay:40ms}.scr>*:nth-child(3){animation-delay:80ms}.scr>*:nth-child(4){animation-delay:120ms}.scr>*:nth-child(n+5){animation-delay:160ms}
+.opts>*,.stg>*{animation:up .5s var(--e) both}.opts>*:nth-child(2),.stg>*:nth-child(2){animation-delay:50ms}.opts>*:nth-child(3),.stg>*:nth-child(3){animation-delay:100ms}.opts>*:nth-child(4),.stg>*:nth-child(4){animation-delay:150ms}.opts>*:nth-child(n+5),.stg>*:nth-child(n+5){animation-delay:200ms}
+.scr.back>*,.scr.back .opts>*{animation-name:upb}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes upb{from{opacity:0;transform:translateY(-8px)}}
+.opt[aria-pressed=true] .chk::after{animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+.opt[aria-pressed=true] .ic{animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.4) translateY(-1px) rotate(45deg);opacity:0}}
+.opt[aria-pressed=true] .ic{animation-name:bump}@keyframes bump{40%{transform:scale(1.12)}}
+.view:not([hidden]) .lt{animation:up .5s var(--e) both}
+.urg,.emptyart{animation:up .55s var(--e) .05s both}
+.btn.pri:not(:disabled){transition:transform .14s var(--e),opacity .2s,box-shadow .3s}.btn.pri:not(:disabled):active{box-shadow:0 0 0 6px var(--accSoft)}
+.toast.on{transition:opacity .2s var(--e),transform .45s cubic-bezier(.34,1.56,.64,1)}@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+</style>
+<div class="push" id="det" aria-label="Ficha de la multa">
+ <div class="phd"><button class="bk" id="dBack"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</button><b id="dTitle" style="font-size:16px"></b><span style="width:80px"></span></div>
+ <div class="pbody" id="dBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:1}),pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const addM=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),last))};
+const fmt=d=>d?d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}):'–';
+const fmtS=d=>d?d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):'[FECHA]';
+const fmtC=d=>d?d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'–';
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)};
+const fest=d=>['1-1','1-6','5-1','8-15','10-12','11-1','12-6','12-8','12-25'].includes(`${d.getMonth()+1}-${d.getDate()}`)||iso(addD(easter(d.getFullYear()),-2))===iso(d);
+const roll=d=>{let x=d;while(x.getDay()===0||x.getDay()===6||fest(x))x=addD(x,1);return x};
+const days=d=>Math.round((d-today())/864e5);
+const sv=(p,w=28)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={dgt:'<path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',ayto:'<path d="M3 21h18M5 21V10m14 11V10M3 10l9-6 9 6M9 21v-6h6v6"/>',ccaa:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+ den:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',res:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',id:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ vel:'<path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.3"/>',ora:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 010 5h-3"/>',zbe:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l7-7"/>',sem:'<rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/>',mov:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',otra:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+ fijo:'<rect x="7" y="3" width="10" height="8" rx="2"/><circle cx="12" cy="7" r="2"/><path d="M12 11v10M8 21h8"/>',movil:'<path d="M3 15l2-5h11l3 5v3H3z"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/>',tramo:'<path d="M3 20L9 4M21 20L15 4M12 6v2M12 11v2M12 16v2"/>',nose:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17h.01"/>'};
+
+const ORG={dgt:['DGT o Guardia Civil','Jefatura de Tráfico, radares de carretera'],ayto:['El ayuntamiento','Policía local, ORA, zona de bajas emisiones'],ccaa:['Tráfico autonómico','Cataluña (SCT) o País Vasco']};
+const FASE={den:['Me han denunciado','Primera carta: «notificación de denuncia». Aún puedes pagar la mitad.'],res:['Ya me han sancionado','Pone «resolución sancionadora».'],id:['Me piden quién conducía','«Requerimiento de identificación del conductor».']};
+const TIPO={vel:['Velocidad','Radar fijo, móvil o de tramo'],ora:['Aparcamiento u ORA','Zona azul, verde, mal aparcado'],zbe:['Zona de bajas emisiones','Entrar sin etiqueta o sin permiso'],sem:['Semáforo o stop','Saltarse un rojo o un stop'],mov:['Móvil, cinturón o casco','Te vio un agente o una cámara'],otra:['Otra cosa','Cualquier otra infracción']};
+const RAD={fijo:['Fijo o en trípode','Margen ±5 km/h o 5 %',[5,.05]],movil:['Dentro de un coche','Margen ±7 km/h o 7 %',[7,.07]],tramo:['De tramo','Velocidad media; ±3 km/h o 3 %',[3,.03]],nose:['No lo sé','Usamos el margen más bajo, por prudencia',[3,.03]]};
+const DIR={dgt:'JEFATURA PROVINCIAL DE TRÁFICO DE [PROVINCIA] (o Centro de Tratamiento de Denuncias Automatizadas, si la multa es de radar)',ayto:'ALCALDÍA-PRESIDENCIA DEL AYUNTAMIENTO DE [MUNICIPIO]',ccaa:'[ÓRGANO QUE FIRMA LA DENUNCIA]'};
+const GRAV={leve:'Leve',grave:'Grave',mgrave:'Muy grave'};
+const gravOf=s=>(+s.imp>=500)?'mgrave':(+s.imp>100||+s.pts>0)?'grave':'leve';
+
+const NEW=()=>({ciudad:'',pre:'',org:'',fase:'',tipo:'',fInf:'',fNot:'',fRes:'',imp:'',pts:'0',grav:'',lim:'',med:'',radar:'',yes:[],nom:'',dni:'',dom:'',exp:'',mat:'',lug:'',cond:''});
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let adv=0;const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+let S=ld('rm-draft-v3',null),cases=ld('rm-casos-v2',[]),idx=0,dir=1,cur=null,flt='act',dsel='res';
+const persist=()=>{try{localStorage.setItem('rm-casos-v2',JSON.stringify(cases));if(S&&!S.id)localStorage.setItem('rm-draft-v3',JSON.stringify(S))}catch(e){}};
+const G=()=>S.grav||gravOf(S);
+
+function calc(){const fI=pd(S.fInf),fN=pd(S.fNot),fR=pd(S.fRes),o={};
+ if(fI&&fN){o.prescLim=addM(fI,G()==='leve'?3:6);o.presc=fN>o.prescLim}
+ if(S.fase==='res'&&fN&&fR)o.cad=fR>addM(fN,12);
+ if(S.fase!=='res'&&fN){o.dl=roll(addD(fN,20));o.span=20;o.act=S.fase==='id'?'para decir quién conducía':'para recurrir o pagar la mitad'}
+ if(S.fase==='res'&&fR){o.dl=roll(addM(fR,1));o.span=31;o.act='para el recurso de reposición';o.pay=roll(addD(fR,15));o.cont=roll(addM(fR,2))}
+ if(S.tipo==='vel'&&+S.lim&&+S.med&&S.radar){const r=RAD[S.radar][2],med=+S.med,mg=med<=100?r[0]:med*r[1],comp=Math.floor((med-mg)*10)/10;o.rad={mg:Math.round(mg*10)/10,comp,ok:comp<=+S.lim,exc:Math.round((comp-S.lim)*10)/10}}
+ return o}
+
+const MOT=[
+ {id:'presc',auto:o=>o.presc,t:'La multa ha prescrito',d:o=>`La carta llegó después del ${fmtS(o.prescLim)}, fuera de los ${G()==='leve'?3:6} meses que tienen para notificarla.`,w:3,
+  x:o=>`Entre la fecha de los hechos (${fmtS(pd(S.fInf))}) y la notificación de la denuncia (${fmtS(pd(S.fNot))}) ha transcurrido el plazo de prescripción de ${G()==='leve'?'tres':'seis'} meses del artículo 112.1 del Real Decreto Legislativo 6/2015, sin que me conste notificada ninguna actuación que lo interrumpa. La infracción está prescrita.`},
+ {id:'cad',auto:o=>o.cad,t:'El expediente ha caducado',d:()=>'Pasó más de un año entre la denuncia y la sanción.',w:3,
+  x:()=>`Desde la iniciación del procedimiento (${fmtS(pd(S.fNot))}) hasta la resolución (${fmtS(pd(S.fRes))}) ha transcurrido más de un año, por lo que el procedimiento ha caducado conforme al artículo 112.3 del Real Decreto Legislativo 6/2015 y procede el archivo de las actuaciones.`},
+ {id:'radarM',auto:o=>o.rad&&o.rad.ok,t:'Con el margen del radar no hay multa',d:o=>`Quitando ${nf(o.rad.mg)} km/h de margen cuentan ${nf(o.rad.comp)} km/h: no pasas de ${S.lim}.`,w:3,
+  x:o=>`La velocidad medida fue de ${S.med} km/h en una vía limitada a ${S.lim} km/h. Aplicando el error máximo permitido para el cinemómetro (${nf(o.rad.mg)} km/h), la velocidad computable es de ${nf(o.rad.comp)} km/h, que no supera el límite, por lo que no existe infracción.`},
+ {id:'cond',q:'¿Conducía otra persona?',h:'Puedes identificarla y la multa pasa a ella.',t:'Conducía otra persona',ok:()=>1,w:3,
+  x:()=>`En cumplimiento del artículo 11.1.a) del Real Decreto Legislativo 6/2015, comunico que el conductor del vehículo en el momento de los hechos era ${S.cond||'[NOMBRE DEL CONDUCTOR]'}, con DNI [DNI DEL CONDUCTOR], permiso de conducción n.º [N.º PERMISO] y domicilio en [DOMICILIO DEL CONDUCTOR], por lo que solicito que se dirija contra él el procedimiento.`,p:'Copia del permiso de conducción del conductor identificado.'},
+ {id:'datos',q:'¿La matrícula, marca o color no son los de tu coche?',h:'Puede ser un error o una matrícula clonada.',t:'Los datos del coche no coinciden',ok:()=>1,w:3,
+  x:()=>`Los datos del vehículo que figuran en la denuncia no se corresponden con los del vehículo de mi titularidad (matrícula ${S.mat||'[MATRÍCULA]'}), cuyas características acredito con el permiso de circulación que aporto. Existe un error en la identificación o un posible uso fraudulento de la matrícula.`,p:'Copia del permiso de circulación y fotografías del vehículo.'},
+ {id:'vend',q:'¿El coche ya no era tuyo o te lo habían robado?',h:'Con el contrato de venta o la denuncia del robo.',t:'El coche no estaba en tu poder',ok:()=>1,w:3,
+  x:()=>`En la fecha de los hechos el vehículo no se encontraba en mi poder, por haber sido transmitido o sustraído, como acredito con la documentación adjunta, por lo que no me es imputable la infracción.`,p:'Contrato de compraventa, notificación de venta a la DGT o denuncia de sustracción.'},
+ {id:'ora',q:'¿Tenías tique o tarjeta de aparcamiento válida?',h:'Tique de zona azul, tarjeta de residente o de discapacidad.',t:'Tenías tique o autorización',ok:()=>S.tipo==='ora',w:3,
+  x:()=>`En el momento de los hechos disponía de autorización válida para estacionar (tique, tarjeta de residente o de estacionamiento para personas con discapacidad), que aporto, por lo que no se cometió infracción de la ordenanza municipal.`,p:'Copia del tique o la autorización.'},
+ {id:'zbe',q:'¿Tu coche tiene etiqueta o permiso para entrar?',h:'Etiqueta válida, vehículo exento o autorización.',t:'Tu coche podía entrar en la ZBE',ok:()=>S.tipo==='zbe',w:3,
+  x:()=>`El vehículo de matrícula ${S.mat||'[MATRÍCULA]'} dispone de distintivo ambiental o autorización que le permite el acceso a la zona de bajas emisiones conforme a la ordenanza municipal, como acredito con la documentación adjunta.`,p:'Distintivo ambiental, ficha técnica o autorización de acceso.'},
+ {id:'not',q:'¿La carta llegó a otra dirección o te enteraste por el Tablón Edictal?',h:'Si no intentaron entregártela dos veces en casa.',t:'Notificación mal hecha',ok:()=>1,w:2,
+  x:()=>`No he recibido notificación válida de la denuncia: no consta el doble intento de entrega en mi domicilio previsto en los artículos 89 a 91 del Real Decreto Legislativo 6/2015 antes de su publicación en el Tablón Edictal Único, lo que me ha causado indefensión.`},
+ {id:'sen',q:'¿La señal no se veía o no estaba?',h:'Haz fotos del sitio: son tu prueba.',t:'Señal ausente o tapada',ok:()=>S.tipo!=='mov',w:2,
+  x:()=>`En el lugar de los hechos la señalización era inexistente, no visible o contradictoria, como acreditan las fotografías que aporto. Sin señalización adecuada no puede exigirse su cumplimiento (principio de tipicidad, art. 27 de la Ley 40/2015).`,p:'Fotografías del lugar y de la señalización.'},
+ {id:'nec',q:'¿Fue por una urgencia?',h:'Por ejemplo, llevar a alguien al hospital, con justificante.',t:'Fue por una urgencia',ok:()=>1,w:2,
+  x:()=>`Los hechos se produjeron en situación de necesidad ([DESCRIBE LA URGENCIA]), que acredito con la documentación adjunta, lo que excluye la responsabilidad (art. 28 de la Ley 40/2015).`,p:'Informe o justificante de la urgencia.'},
+ {id:'prueba',q:'¿La multa no trae foto ni explica bien qué hiciste?',h:'Típico en multas de agente sin más prueba.',t:'Faltan pruebas',ok:()=>S.tipo!=='vel',w:1,
+  x:()=>`La denuncia no describe con suficiente detalle el hecho imputado ni se acompaña de prueba que lo sustente. Rige la presunción de inocencia del artículo 24.2 de la Constitución, y la presunción de veracidad del artículo 88 del Real Decreto Legislativo 6/2015 admite prueba en contrario.`,p:'Informe de ratificación del agente denunciante, con respuesta a lo aquí alegado.'},
+ {id:'grad',q:'¿Te ponen más dinero del que debería ser?',h:'Sin explicar por qué esa cantidad.',t:'Cuantía sin justificar',ok:()=>S.fase==='res',w:1,
+  x:()=>`Subsidiariamente, la resolución no motiva la graduación de la sanción impuesta, que debe ajustarse al principio de proporcionalidad del artículo 29 de la Ley 40/2015 y a los criterios del artículo 81 del Real Decreto Legislativo 6/2015.`},
+ {id:'radarX',fixed:()=>S.tipo==='vel'&&S.fase!=='id',t:'Pedimos el certificado del radar',w:1,
+  x:()=>`No consta en el expediente que el cinemómetro haya superado la verificación metrológica periódica exigida por la Orden ICT/155/2020. Sin certificado en vigor que acredite su correcto funcionamiento, la medición carece de valor probatorio.`,p:'Certificado de verificación periódica en vigor del cinemómetro, con marca, modelo, número de serie y ubicación, y fotografía completa del momento de la captación.'},
+ {id:'exp',fixed:()=>S.fase!=='id',t:'Pedimos copia del expediente',w:0,x:()=>null,p:'Copia íntegra del expediente sancionador, conforme al artículo 53.1.a) de la Ley 39/2015.'}];
+const active=o=>MOT.filter(m=>(m.auto&&m.auto(o))||(m.fixed&&m.fixed())||(m.q&&m.ok()&&S.yes.includes(m.id))||(S.fase==='id'&&m.id==='cond'));
+const score=o=>Math.min(3,Math.max(0,...active(o).map(m=>m.w)));
+
+function escrito(o){
+ const tit={den:'ALEGACIONES',res:'MOTIVOS',id:'IDENTIFICACIÓN DEL CONDUCTOR'}[S.fase];
+ const base={den:'conforme al artículo 95 del Real Decreto Legislativo 6/2015, formulo las siguientes',res:'conforme al artículo 96 del Real Decreto Legislativo 6/2015 y los artículos 123 y 124 de la Ley 39/2015, interpongo RECURSO POTESTATIVO DE REPOSICIÓN con base en los siguientes',id:'atendiendo al requerimiento recibido, formulo la siguiente'}[S.fase];
+ const act=active(o),ord=['PRIMERO','SEGUNDO','TERCERO','CUARTO','QUINTO','SEXTO','SÉPTIMO','OCTAVO','NOVENO','DÉCIMO','UNDÉCIMO','DUODÉCIMO'];
+ const al=act.map(m=>m.x(o)).filter(Boolean).map((x,i)=>`${ord[i]}.— ${x}`),pr=act.map(m=>m.p).filter(Boolean),v=(x,p)=>x||p;
+ return `A LA ${DIR[S.org||'dgt'].replace(/\[(PROVINCIA|MUNICIPIO)\]/,m=>S.ciudad||m).toUpperCase()}
+
+Expediente n.º: ${v(S.exp,'[N.º EXPEDIENTE]')}
+Matrícula: ${v(S.mat,'[MATRÍCULA]')}
+
+${v(S.nom,'[NOMBRE Y APELLIDOS]')}, con DNI ${v(S.dni,'[DNI]')} y domicilio a efectos de notificaciones en ${v(S.dom,'[DOMICILIO]')}, en relación con el expediente indicado, por la presunta infracción ${S.pre?`del ${S.pre} `:''}cometida el ${fmtS(pd(S.fInf))} en ${v(S.lug,'[LUGAR]')}, ${S.fase==='res'?`notificada la resolución sancionadora el ${fmtS(pd(S.fRes))}`:`notificada el ${fmtS(pd(S.fNot))}`}, dentro de plazo y ${base}
+
+${tit}
+
+${al.length?al.join('\n\n'):'PRIMERO.— [EXPLICA AQUÍ POR QUÉ NO ESTÁS DE ACUERDO]'}
+${pr.length?`
+PRUEBA
+
+Solicito que se practique y se me dé traslado de la siguiente prueba, y aporto la documentación indicada:
+${pr.map(p=>'— '+p).join('\n')}
+`:''}
+Por lo expuesto,
+
+SOLICITO que se tenga por presentado este escrito, se ${S.fase==='id'?'tenga por cumplido el requerimiento de identificación y se dirija el procedimiento contra el conductor identificado':S.fase==='res'?'estime el recurso, se anule la resolución sancionadora y se archive el expediente sin imposición de sanción':'admitan las alegaciones y la prueba propuesta y se acuerde el archivo del expediente sin imposición de sanción'}.
+
+En [LOCALIDAD], a ${fmtS(today())}.
+
+Fdo.: ${v(S.nom,'[NOMBRE Y APELLIDOS]')}`}
+
+/* asistente */
+const STEPS=[{k:'org',vis:()=>1},{k:'fase',vis:()=>1},{k:'tipo',vis:()=>1},{k:'fechas',vis:()=>1},{k:'imp',vis:()=>S.fase!=='id'},{k:'radar',vis:()=>S.tipo==='vel'&&S.fase!=='id'},{k:'mot',vis:()=>S.fase!=='id'},{k:'datos',vis:()=>1}];
+const NAMES={org:'Quién',fase:'Qué carta',tipo:'Motivo',fechas:'Fechas',imp:'Importe',radar:'Radar',mot:'Preguntas',datos:'Mis datos'};
+const vis=()=>STEPS.filter(s=>s.vis());
+const opts=(k,obj,stay)=>`<div class="opts" role="group">${Object.entries(obj).map(([v,[t,d]])=>`<button class="opt" data-pick="${k}" data-v="${v}"${stay?' data-stay="1"':''} aria-pressed="${S[k]===v}"><span class="ic">${sv(I[v])}</span><span><strong>${t}</strong><span>${d}</span></span><span class="chk"></span></button>`).join('')}</div>`;
+const chips=(k,vals,lab=v=>v)=>`<div class="chips" role="group">${vals.map(v=>`<button class="chip" data-pick="${k}" data-v="${v}" data-stay="1" aria-pressed="${String(S[k])===String(v)}">${lab(v)}</button>`).join('')}</div>`;
+const fld=(k,l,type='text',ex='')=>`<div><label for="f-${k}">${l}</label><input id="f-${k}" data-f="${k}" type="${type}" value="${esc(S[k])}" ${ex}></div>`;
+const head=(n,q,h)=>`<p class="step">Paso ${n+1} de ${vis().length}</p><h1 class="q">${q}</h1>${h?`<p class="help">${h}</p>`:''}`;
+const dd=d=>iso(addD(today(),-d)),qd=k=>chips(k,[dd(0),dd(1),dd(7)],v=>v===dd(0)?'Hoy':v===dd(1)?'Ayer':'Hace una semana');
+const R={
+ org:n=>(SMP&&!S.org?`<button class="banner" data-scan="1"><span class="tile">${CAM}</span><span><b>Ahórrate las preguntas</b><span>Hazle una foto a la carta y lo relleno yo</span></span></button>`:'')+head(n,'¿Quién te ha puesto la multa?','Lo pone en el membrete de la carta.')+opts('org',ORG),
+ fase:n=>head(n,'¿Qué carta te ha llegado?','Mira el título de la notificación.')+opts('fase',FASE),
+ tipo:n=>head(n,'¿Por qué te multan?')+opts('tipo',TIPO),
+ fechas:n=>head(n,'Las fechas, y te digo tu plazo','Vienen en la carta.')+
+  `${S.foto&&!S.fNot?'<div class="note warn"><p>La carta no dice qué día te llegó. Indícalo tú: de esa fecha depende tu plazo.</p></div>':''}<div class="box">${fld('fNot',S.fase==='res'?'¿Qué día recibiste la denuncia?':'¿Qué día recibiste la carta?','date',`max="${iso(today())}"`)}${qd('fNot')}<p class="help" style="font-size:14px">Si te llegó a la DEV o al Tablón Edictal, pon el día que la abriste o se publicó.</p></div>
+  ${S.fase==='res'?`<div class="box">${fld('fRes','¿Qué día recibiste la sanción?','date',`max="${iso(today())}"`)}${qd('fRes')}</div>`:''}
+  <div class="box">${fld('fInf','¿Qué día fue la infracción?','date',`max="${iso(today())}"`)}</div><div id="live" style="display:grid;gap:10px"></div>`,
+ imp:n=>head(n,'¿Cuánto te piden?','Si lleva puntos, márcalos también.')+
+  `<div class="box"><label>Importe</label>${chips('imp',[100,200,300,400,500,600],v=>v+' €')}${fld('imp','Otra cantidad (€)','number','inputmode="decimal" min="0"')}</div>
+  <div class="box"><label>Puntos que te quitan</label>${chips('pts',[0,2,3,4,6],v=>v==0?'Ninguno':v+' puntos')}</div><div class="box" id="gbox"></div>`,
+ radar:n=>head(n,'Comprobemos el radar','Todos tienen margen de error. Si no te lo han restado, la multa puede caer o bajar.')+
+  `<div class="box"><label>Límite de la vía</label>${chips('lim',[30,50,60,80,90,100,120])}</div>
+  <div class="box"><label for="f-med">Velocidad que pone la multa</label><div class="stepper"><button data-inc="-1" aria-label="Menos">−</button><input id="f-med" data-f="med" type="number" inputmode="numeric" value="${esc(S.med)}" placeholder="km/h"><button data-inc="1" aria-label="Más">+</button></div></div>
+  <div><label>Tipo de radar</label>${opts('radar',RAD,1)}</div><div id="gauge"></div>`,
+ mot:n=>{const o=calc(),au=MOT.filter(m=>m.auto&&m.auto(o)),qs=MOT.filter(m=>m.q&&m.ok());return head(n,'¿Te pasa alguna de estas cosas?','Cada «sí» es un argumento más en tu escrito.')+
+  au.map(m=>`<div class="found"><strong>Lo hemos encontrado: ${m.t.toLowerCase()}</strong><p>${esc(m.d(o))}</p></div>`).join('')+
+  qs.map(m=>{const y=S.yes.includes(m.id);return`<div class="y ${y?'si':''}"><p>${m.q}<small>${m.h}</small></p><div class="chips"><button class="chip" data-yn="${m.id}" data-v="1" aria-pressed="${y}">Sí</button><button class="chip" data-yn="${m.id}" data-v="0" aria-pressed="${!y}">No</button></div></div>`}).join('')},
+ datos:n=>head(n,'Tus datos para el escrito','Se quedan solo en este dispositivo. Puedes saltarlo y rellenarlo después.')+
+  `<div class="box">${fld('nom','Nombre y apellidos','text','autocomplete="name"')}${fld('dni','DNI o NIE')}${fld('dom','Dirección para notificaciones','text','autocomplete="street-address"')}</div>
+  <div class="box">${fld('exp','N.º de expediente')}${fld('mat','Matrícula')}${fld('lug','Lugar de la multa')}${fld('ciudad',S.org==='ayto'?'Municipio':'Provincia')}${(S.fase==='id'||S.yes.includes('cond'))?fld('cond','Nombre de quien conducía'):''}</div>`};
+const ready=()=>{const k=vis()[idx]?.k;if(['org','fase','tipo'].includes(k))return!!S[k];if(k==='fechas')return!!S.fNot&&(S.fase!=='res'||!!S.fRes);if(k==='radar')return!!S.lim&&!!S.med&&!!S.radar;return true};
+function wRender(){$('#wiz').classList.remove('scan');const st=vis();idx=Math.max(0,Math.min(idx,st.length-1));const k=st[idx].k;
+ $('#wBody').innerHTML=`<div class="scr${dir<0?' back':''}">${R[k](idx)}</div>`;$('#wBody').scrollTop=0;
+ $('#progI').style.width=((idx+1)/st.length*100)+'%';
+ $('#bNext').textContent=k==='datos'?(S.id?'Guardar cambios':'Ver mi resultado'):'Siguiente';$('#bBack').textContent=idx===0?'Cancelar':'Atrás';live();persist()}
+function live(){const o=calc();$('#bNext').disabled=!ready();
+ const p=$('#pill');if(o.dl){const n=days(o.dl);p.hidden=false;p.className='pill'+(n<0?' b':n<=5?' w':'');p.textContent=n<0?'Vencido':n===1?'Queda 1 día':`Quedan ${n} días`}else p.hidden=true;
+ const L=$('#live');if(L){const a=[];if(o.dl){const n=days(o.dl);a.push([n<0?'bad':n<=5?'warn':'ok',n<0?`El plazo terminó el ${fmt(o.dl)}.`:`Tienes hasta el ${fmt(o.dl)} ${o.act}.`])}
+  if(o.presc)a.push(['ok',`Buena noticia: la carta llegó después del ${fmtS(o.prescLim)}. Puede haber prescrito.`]);if(o.cad)a.push(['ok','Pasó más de un año hasta la sanción: puede haber caducado.']);
+  if(S.fInf&&S.fNot&&pd(S.fNot)<pd(S.fInf))a.push(['warn','La carta no puede llegar antes de la infracción: revisa las fechas.']);
+  L.innerHTML=a.map(([c,t])=>`<div class="note ${c}"><p>${esc(t)}</p></div>`).join('')}
+ const gb=$('#gbox');if(gb)gb.innerHTML=`<label>Gravedad</label><p class="help" style="font-size:14px">Por el importe parece <b>${GRAV[gravOf(S)].toLowerCase()}</b>. Cámbiala si la carta dice otra cosa.</p><div class="chips">${Object.entries(GRAV).map(([v,l])=>`<button class="chip" data-pick="grav" data-v="${v}" data-stay="1" aria-pressed="${G()===v}">${l}</button>`).join('')}</div>`;
+ const ga=$('#gauge');if(ga){const r=o.rad;if(!r){ga.innerHTML='';return}const lim=+S.lim,max=Math.max(+S.med,lim)*1.15,pos=x=>Math.max(2,Math.min(98,x/max*100));
+  ga.innerHTML=`<div class="box"><p class="help" style="font-size:14px">Velocidad que cuenta tras restar ${nf(r.mg)} km/h</p><p class="res num" style="color:${r.ok?'var(--ok)':'var(--ink)'}">${nf(r.comp)} km/h</p><div class="track"><div class="mk" style="left:${pos(lim)}%"><span>Límite ${lim}</span></div><div class="mk you" style="left:${pos(r.comp)}%"><span>Tú</span></div></div><p style="font-size:15px">${r.ok?'<b>No superas el límite.</b> Lo pondremos en tu escrito.':`Superas el límite en ${nf(r.exc)} km/h. Mira si la carta usa ${nf(r.comp)} o la velocidad medida (${S.med}): si usa la medida, la multa puede estar mal.`}</p></div>`}}
+const openWiz=(i=0)=>{adv=0;idx=i;dir=1;wRender();$('#wiz').classList.add('on');$('#app').classList.add('modal')};
+const closeWiz=()=>{$('#wiz').classList.remove('on');$('#app').classList.remove('modal');if(S&&S.id){const c=cases.find(x=>x.id===S.id);if(c){S={...c};if($('#det').classList.contains('on'))detRender()}}home()};
+function finish(){if(!S.id){S.id=Date.now();try{localStorage.removeItem('rm-draft-v3')}catch(e){}}const o=calc(),c={...S,dl:o.dl?iso(o.dl):''},i=cases.findIndex(x=>x.id===S.id);if(i>-1)cases[i]=c;else cases.unshift(c);
+ persist();$('#wiz').classList.remove('on');$('#app').classList.remove('modal');openDet(S.id,'res');toast(i>-1?'Cambios guardados':'Multa guardada');home();list()}
+
+/* foto */
+let SMP=null,shots=[],scanCtl=null;
+const CAM='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+document.querySelectorAll('.CAMI').forEach(e=>e.innerHTML=CAM);
+(async()=>{try{const s=await window.claude?.use?.('sample');if(s&&(await s.limits()).images){SMP=s;$$('[data-scan]').forEach(b=>b.hidden=false);if($('#wiz').classList.contains('on')&&!$('#wiz').classList.contains('scan'))wRender()}}catch(e){}})();
+const PROMPT=`Eres un extractor de datos de notificaciones de multas de tráfico de España. Mira la foto o fotos de la carta y devuelve SOLO un objeto JSON con estas claves. Usa null si un dato no aparece o no lo lees con seguridad; no inventes nada.
+org: "dgt" si la emite la DGT, una Jefatura de Tráfico o la Guardia Civil; "ayto" si un ayuntamiento o policía local; "ccaa" si el Servei Català de Trànsit o Tráfico del Gobierno Vasco.
+fase: "den" si es notificación o boletín de denuncia; "res" si es resolución sancionadora; "id" si es requerimiento de identificación del conductor.
+tipo: "vel" velocidad, "ora" estacionamiento u ORA, "zbe" zona de bajas emisiones, "sem" semáforo o stop, "mov" móvil, cinturón o casco, "otra" lo demás.
+fInf: fecha de la infracción (AAAA-MM-DD). fRes: fecha de la resolución, solo si es resolución. fNot: fecha de entrega o de publicación en el Tablón Edictal, solo si aparece expresamente.
+imp: importe en euros sin descuento (número). pts: puntos a detraer (número). lim: velocidad límite (número). med: velocidad captada o medida (número). radar: "fijo", "movil" o "tramo".
+exp: número de expediente o boletín. mat: matrícula. lug: lugar (vía, kilómetro, municipio). ciudad: provincia de la Jefatura si es de la DGT, o municipio si es del ayuntamiento. pre: precepto infringido (por ejemplo "Art. 48 RGC").
+nom: nombre del titular o destinatario. dni: su DNI o NIE. dom: su domicilio.
+Si la imagen no es una multa, devuelve {"noMulta":true}.`;
+async function shrink(f){const bm=await createImageBitmap(f),k=Math.min(1,1800/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+const LAB={org:['Quién',v=>ORG[v][0]],fase:['Qué carta',v=>FASE[v][0]],tipo:['Infracción',v=>TIPO[v][0]],fInf:['Día de los hechos',v=>fmtS(pd(v))],fRes:['Fecha de la sanción',v=>fmtS(pd(v))],fNot:['Día de notificación',v=>fmtS(pd(v))],imp:['Importe',v=>nf(v)+' €'],pts:['Puntos',v=>v],lim:['Límite',v=>v+' km/h'],med:['Velocidad medida',v=>v+' km/h'],radar:['Radar',v=>RAD[v][0]],exp:['Expediente',v=>v],mat:['Matrícula',v=>v],lug:['Lugar',v=>v],ciudad:['Provincia o municipio',v=>v],pre:['Precepto',v=>v],nom:['Titular',v=>v],dni:['DNI',v=>v],dom:['Domicilio',v=>v]};
+function clean(j){const o={},en={org:ORG,fase:FASE,tipo:TIPO,radar:RAD},t=iso(today());
+ for(const k in LAB){let v=j?.[k];if(v===null||v===undefined||v==='')continue;
+  if(en[k]){if(en[k][v])o[k]=v;continue}
+  if(/^f/.test(k)){if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&pd(v)&&!isNaN(pd(v))&&v<=t)o[k]=v;continue}
+  if(['imp','pts','lim','med'].includes(k)){const n=parseFloat(String(v).replace(',','.'));if(isFinite(n)&&n>=0&&n<10000)o[k]=String(n);continue}
+  o[k]=String(v).trim().slice(0,140)}
+ return o}
+function scan(st,extra){const W=$('#wBody');$('#wiz').classList.add('scan');$('#pill').hidden=true;$('#progI').style.width='0%';
+ if(st==='pick')W.innerHTML=`<div class="scr"><p class="step">Con foto</p><h1 class="q">Hazle una foto a la carta</h1><p class="help">La leo, relleno todo lo que encuentre y tú solo revisas.</p>
+  <label class="drop"><input type="file" id="ph" accept="image/*" capture="environment" multiple><span class="cam">${CAM}</span><b>Hacer foto o elegir de la galería</b><span>Puedes añadir hasta 3: delante y detrás</span></label>
+  <div class="tips"><p>Con buena luz y sin sombras</p><p>Que se vea la carta entera y se lea bien</p><p>Incluye la parte con fechas e importe</p></div>
+  <p class="priv">La foto se envía a Claude solo para leerla y no se guarda. Los datos se quedan en este dispositivo.</p>
+  <button class="link" data-manual="1">Prefiero rellenarlo a mano</button></div>`;
+ if(st==='read'){const u=URL.createObjectURL(shots[0]);W.innerHTML=`<div class="scr"><div class="scanbox"><img src="${u}" alt="Tu carta"><span class="scanline"></span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div><p class="stat" id="stat"><span>Leyendo la carta…</span></p>${shots.length>1?`<div class="thumbs" style="justify-content:center">${shots.map(b=>`<img src="${URL.createObjectURL(b)}" alt="">`).join('')}</div>`:''}<button class="link" data-cancelscan="1">Cancelar</button></div>`;
+  const ms=['Leyendo la carta…','Buscando quién la pone…','Buscando las fechas…','Buscando el importe…','Casi está…'];let i=0;clearInterval(scan.t);scan.t=setInterval(()=>{const e=$('#stat');if(!e)return clearInterval(scan.t);i=Math.min(i+1,ms.length-1);e.innerHTML=`<span>${ms[i]}</span>`},1700)}
+ if(st==='review'){const ks=Object.keys(extra),miss=['org','fase','tipo','fInf','imp'].filter(k=>!(k in extra)&&!(k==='imp'&&extra.fase==='id'));
+  W.innerHTML=`<div class="scr"><p class="step">He leído ${ks.length} datos</p><h1 class="q">¿Está todo bien?</h1><p class="help">Si algo no cuadra lo cambias en el siguiente paso.</p>
+  <div class="grp">${ks.map(k=>`<div class="kv"><span>${LAB[k][0]}</span><b>${esc(LAB[k][1](extra[k]))}</b></div>`).join('')}</div>
+  ${miss.length?`<div class="note warn"><p>No he encontrado: ${miss.map(k=>LAB[k][0].toLowerCase()).join(', ')}. Te lo pregunto ahora.</p></div>`:''}
+  <button class="btn pri" data-okscan="1">Todo bien, seguir</button><button class="link" data-scan="1">Repetir la foto</button></div>`}
+ if(st==='err')W.innerHTML=`<div class="scr"><h1 class="q">${esc(extra.t)}</h1><p class="help">${esc(extra.d)}</p><button class="btn pri" data-scan="1">Probar otra foto</button><button class="link" data-manual="1">Rellenar a mano</button></div>`;
+ W.scrollTop=0}
+async function read(files){shots=[];for(const f of [...files].slice(0,3)){try{shots.push(await shrink(f))}catch(e){}}
+ if(!shots.length)return scan('err',{t:'No he podido abrir la foto',d:'Prueba con otra imagen en JPG o PNG.'});
+ scan('read');scanCtl=new AbortController();
+ try{const j=await SMP.json(PROMPT,{images:shots,signal:scanCtl.signal,modelTier:'default'});clearInterval(scan.t);
+  if(j&&j.noMulta)return scan('err',{t:'Esto no parece una multa',d:'Haz la foto a la carta de la multa, entera y con buena luz.'});
+  const x=clean(j);if(Object.keys(x).length<2)return scan('err',{t:'No he podido leerla bien',d:'Prueba con más luz, más cerca o con la carta recta.'});
+  S={...NEW(),...x,foto:true};if(x.imp||x.pts)S.grav='';scan('review',x)}
+ catch(e){clearInterval(scan.t);if(e?.name==='AbortError')return scan('pick');
+  scan('err',e?.code==='not_granted'?{t:'Sin permiso para leer la foto',d:'Puedes rellenarlo a mano en dos minutos.'}:e?.code==='rate_limited'?{t:'Demasiadas fotos seguidas',d:'Espera un momento y vuelve a probar.'}:{t:'No he podido leerla',d:'Prueba otra vez o rellénalo a mano.'})}}
+function openScan(){S=NEW();$('#wiz').classList.add('on');$('#app').classList.add('modal');scan('pick')}
+
+/* DGT */
+const DG='https://sede.dgt.gob.es/es/multas/';
+const DGU={ale:DG+'presentacion-de-alegacion-o-recurso-a-una-multa/',pago:DG+'pago-de-multas/',teu:DG+'consulta-del-tablon-edictal-de-sanciones/',dev:DG+'direccion-electronica-vial/',idc:'https://sedeclave.dgt.gob.es/WEB_PSIN/xhtml/dtpw/concertificado.xhtml',idn:'https://sede.dgt.gob.es/.galleries/enlaces/enlaces_sedeclave/Identificacion-conductor-sin-certificado.html',pts:'https://sede.dgt.gob.es/es/permisos-de-conducir/permiso-por-puntos/consulta-de-puntos/',app:'https://sede.dgt.gob.es/es/appmidgt/index.html'};
+const DI={ale:'<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/>',pago:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',teu:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',dev:'<path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/>',idc:I.id,idn:I.id,pts:'<path d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z"/>',app:I.mov};
+const dl=(k,t,d,copy,main)=>`<a class="dgt${main?' main':''}" href="${DGU[k]}" target="_blank" rel="noopener"${copy?` data-cp="${esc(copy)}"`:''}><span class="tile">${sv(DI[k],24)}</span><span class="t"><b>${t}</b><span class="s">${d}</span></span><svg class="chev" width="8" height="14" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>`;
+function dgtBlock(o){const ex=S.exp||'',den=S.fase==='den',res=S.fase==='res',idf=S.fase==='id'||active(o).some(m=>m.id==='cond');
+ const head=`<div class="dhead">${sv(I.dgt,22)}<div><b>Hazlo en la DGT</b><p>Se abre la sede oficial; entras con Cl@ve, DNIe o certificado.</p></div></div>`;
+ if(S.org!=='dgt')return head.replace('Hazlo en la DGT','Servicios de la DGT')+`<div class="grp">${dl('teu','Buscar la multa en el Tablón Edictal','Por si la publicaron sin llegarte a casa')}${dl('dev','Darme de alta en la DEV','Recibe las multas en el móvil y no te pillen tarde')}${dl('pts','Consultar mis puntos','Saldo del carné')}</div><p class="fine" style="padding-top:8px">Esta multa es de ${esc(ORG[S.org]?.[0]?.toLowerCase()||'otro organismo')}: el escrito se presenta en su sede, no en la de la DGT.</p>`;
+ const L=[];
+ if(idf)L.push(dl('idc','Identificar al conductor','Con Cl@ve o certificado'+(ex?' · copia el expediente':''),ex,1),dl('idn','Identificar sin certificado','Con los datos de la carta',ex));
+ if(den||res)L.push(dl('ale',res?'Presentar el recurso':'Presentar las alegaciones','Copia tu escrito y lo pegas en el formulario',escrito(o),!idf));
+ if(den||res)L.push(dl('pago',den?'Pagar con el 50 %':'Pagar la multa',(den?`${nf((+S.imp||0)/2)} € hasta el ${o.dl?fmtC(o.dl):'fin del plazo'}`:'Sin descuento')+(ex?' · copia el expediente':''),ex));
+ L.push(dl('teu','Comprobar en el Tablón Edictal','Mira si hay otras multas a tu nombre'),dl('dev','Buzón DEV','Notificaciones de la DGT en el móvil'),dl('pts','Mis puntos','Cuántos te quedan'));
+ return head+`<div class="grp">${L.join('')}</div>`}
+function dgrid(){$('#dgrid').innerHTML=[['teu','Multas en el Tablón','Busca por DNI o matrícula'],['dev','Buzón DEV','Tus notificaciones'],['pts','Mis puntos','Saldo del carné'],['app','App miDGT','Carné y multas en el móvil']].map(([k,t,d])=>`<a class="dt" href="${DGU[k]}" target="_blank" rel="noopener"><span class="tile">${sv(DI[k],22)}</span><b>${t}</b><span class="s">${d}</span></a>`).join('')}
+
+/* ficha */
+function closeDet(){$('#det').classList.remove('on');$('#app').classList.remove('pushed');home();list()}
+function openDet(id,tab){const c=cases.find(x=>x.id===id);if(!c)return;cur=id;S={...c};dsel=tab||'res';$('#dTitle').textContent=TIPO[S.tipo]?.[0]||'Multa';detRender(true);$('#det').classList.add('on');$('#app').classList.add('pushed')}
+function detRender(full){const o=calc(),sc=score(o),imp=+S.imp||0,n=o.dl?days(o.dl):null;
+ const tabs=[['res','Resumen'],['esc','Escrito'],['pre','Presentar']],ti=tabs.findIndex(t=>t[0]===dsel);
+ const seg=`<div class="seg" role="tablist"><i style="width:calc((100% - 6px)/3);transform:translateX(${ti*100}%)"></i>${tabs.map(([k,l])=>`<button role="tab" data-dt="${k}" aria-selected="${k===dsel}">${l}</button>`).join('')}</div>`;
+ let b='';
+ if(dsel==='res'){const cls=S.fase==='id'?'id':sc>=3?'go':sc===2?'mid':'pay';
+  const t=S.fase==='id'?'Identifica al conductor a tiempo':sc>=3?'Recurre: tienes un motivo fuerte':sc===2?'Merece la pena recurrir':S.fase==='den'?'Te sale más a cuenta pagar la mitad':'Tienes pocas opciones de ganar';
+  const sub=S.fase==='id'?'Si no lo haces, al titular le ponen otra multa más cara.':sc>=2?'Recurrir es gratis. Si pierdes, pagas la multa entera.':S.fase==='den'?`Pagando ahora: ${nf(imp/2)} € en vez de ${nf(imp)} €. Si tienes alguna prueba, recurre igual.`:'Sin motivos nuevos el recurso suele rechazarse. Paga en plazo para evitar recargos.';
+  const ring=o.dl?`<div class="ring"><svg width="92" height="92"><circle class="b" cx="46" cy="46" r="39"/><circle class="f" cx="46" cy="46" r="39" stroke-dasharray="245" stroke-dashoffset="${245*(1-Math.max(0,Math.min(1,n/o.span)))}"/></svg><div><p><strong class="num">${Math.max(0,n)}</strong><span>${n<0?'vencido':n===1?'día':'días'}</span></p></div></div>`:'';
+  const ms=active(o);
+  b=`<div class="ver ${cls}"><p style="opacity:.85;font-size:14px">${esc(ORG[S.org]?.[0]||'')}${imp?` · ${nf(imp)} €`:''}${+S.pts?` · ${S.pts} puntos`:''}</p><div class="r"><h2>${t}</h2>${ring}</div><p style="font-size:16px">${sub}</p>
+  ${S.fase!=='id'?`<div><p style="font-size:13px;opacity:.85;margin-bottom:6px">Fuerza de tus motivos</p><div class="meter">${[1,2,3].map(i=>`<i class="${sc>=i?'on':''}"></i>`).join('')}</div></div>`:''}
+  ${o.dl?`<p style="font-weight:600;font-size:16px">${n<0?'El plazo terminó el':'Tienes hasta el'} ${fmt(o.dl)}</p>`:''}</div>
+  ${o.dl&&n<0?`<div class="note bad" style="margin-top:12px"><p>El plazo ya ha pasado. Revisa las fechas o consulta con un abogado: quizá aún puedas recurrir la siguiente fase.</p></div>`:''}
+  <p class="sec">Tus argumentos</p><div class="grp stg">${ms.length?ms.map(m=>`<div class="li"><span class="d ${m.auto?'ok':''}"></span><div><b>${m.t}</b>${m.auto?`<p>${esc(m.d(o))}</p>`:''}</div></div>`).join(''):'<div class="li"><div><b>Aún no hay argumentos</b><p>Toca «Preguntas» abajo para añadirlos.</p></div></div>'}</div>
+  ${S.fase!=='id'&&imp?`<p class="sec">Pagar o recurrir</p><div class="grp"><div class="cmp"><div><span>Pagar ${S.fase==='den'?'con descuento':'ahora'}: <b class="num">${nf(S.fase==='den'?imp/2:imp)} €</b></span><i class="g" style="width:${S.fase==='den'?50:100}%"></i></div><div><span>Recurrir: 0 € si ganas · <b class="num">${nf(imp)} €</b> si pierdes</span><i style="width:100%"></i></div></div></div>`:''}
+  ${dgtBlock(o)}
+  <p class="sec">Fechas</p><div class="grp">${[['Infracción',fmtC(pd(S.fInf))],['Denuncia recibida',fmtC(pd(S.fNot))],S.fase==='res'?['Sanción recibida',fmtC(pd(S.fRes))]:null,o.dl?['Fin del plazo',fmtC(o.dl)]:null,o.pay?['Pagar sin recargo, hasta',fmtC(o.pay)]:null,o.cont?['Juzgado, hasta (sin agosto)',fmtC(o.cont)]:null].filter(Boolean).map(([a,c])=>`<div class="kv"><span>${a}</span><b class="num">${c}</b></div>`).join('')}</div>
+  <p class="sec">Corregir</p><div class="grp"><div class="edit">${vis().map((s,i)=>`<button class="chip" data-jump="${i}">${NAMES[s.k]}</button>`).join('')}</div></div>
+  <button class="del" id="bDel">Borrar esta multa</button>`}
+ if(dsel==='esc'){const txt=escrito(o),h=(txt.match(/\[[^\]]+\]/g)||[]).length;
+  b=`${h?`<div class="note warn" style="margin-bottom:12px"><p>Rellena los <b>${h} huecos</b> resaltados antes de presentarlo.</p></div>`:''}<div class="paper" id="paper">${esc(txt).replace(/\[[^\]]+\]/g,m=>`<mark>${m}</mark>`)}</div><div class="copy"><button class="btn pri" style="width:100%" id="bCopy">Copiar escrito</button></div>`}
+ if(dsel==='pre'){const W=S.org==='dgt'?['En la sede electrónica de la DGT, con Cl@ve o certificado; en una Jefatura de Tráfico; o por Correos, como envío administrativo certificado.','https://sede.dgt.gob.es/es/multas/presentacion-de-alegacion-o-recurso-a-una-multa/','Abrir la sede de la DGT']:['En la sede electrónica del ayuntamiento, en el Registro Electrónico General o en el registro municipal. También por Correos, como administrativo certificado.','https://rec.redsara.es/','Abrir el Registro Electrónico'];
+  b=`<div class="todo"><div><span><strong>Copia el escrito</strong><p>En la pestaña «Escrito», ya redactado con los artículos.</p></span></div>
+  <div><span><strong>Rellena los huecos</strong><p>Los textos entre corchetes: provincia, localidad y lo que falte.</p></span></div>
+  <div><span><strong>Preséntalo${o.dl&&n>=0?' antes del '+fmtS(o.dl):''}</strong><p>${W[0]}</p><p style="margin-top:8px"><a href="${W[1]}">${W[2]}</a></p></span></div>
+  <div><span><strong>Adjunta las pruebas</strong><p>Fotos, tiques, contrato de venta o lo que pida tu escrito en «Prueba».</p></span></div>
+  <div><span><strong>Guarda el justificante</strong><p>Es la prueba de que lo presentaste a tiempo.${S.fase==='res'?' Si en un mes no contestan, el recurso se entiende rechazado y tienes dos meses para el juzgado.':''}</p></span></div></div>
+  ${dgtBlock(o)}<p class="fine">Información orientativa; no sustituye a un abogado.</p>`}
+ const seg0=$('#dseg');
+ if(full||!seg0){$('#dBody').innerHTML=seg.replace('class="seg"','class="seg" id="dseg"')+`<div class="pane">${b}</div>`}
+ else{seg0.querySelector('i').style.transform=`translateX(${ti*100}%)`;seg0.querySelectorAll('[data-dt]').forEach(x=>x.setAttribute('aria-selected',x.dataset.dt===dsel));$('#dBody .pane').outerHTML=`<div class="pane">${b}</div>`}
+ grow($('#dBody'))}
+
+/* movimiento */
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function grow(root){root.querySelectorAll('.ring .f').forEach(f=>{const to=f.getAttribute('stroke-dashoffset');if(still.matches)return;f.style.transition='none';f.setAttribute('stroke-dashoffset',f.getAttribute('stroke-dasharray'));f.getBoundingClientRect();f.style.transition='';requestAnimationFrame(()=>f.setAttribute('stroke-dashoffset',to))});
+ root.querySelectorAll('.ring strong').forEach(e=>{const n=+e.textContent;if(still.matches||!(n>0))return;const t0=performance.now(),D=700;const st=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(n*(1-(1-k)**3));e.textContent=v;if(k<1)requestAnimationFrame(st)};e.textContent='0';requestAnimationFrame(st)})}
+/* pestañas */
+function home(){const t=today();$('#hoy').textContent=t.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+ const act=cases.map(c=>({c,d:c.dl?pd(c.dl):null})).filter(x=>x.d&&days(x.d)>=0).sort((a,b)=>a.d-b.d);
+ if(act.length){const {c,d}=act[0],n=days(d),span=c.fase==='res'?31:20;$('#homeTop').innerHTML=`<button class="urg ${n<=2?'b':n<=5?'w':''}" data-open="${c.id}"><div class="r"><div><small>Lo más urgente${act.length>1?` · ${act.length} en plazo`:''}</small><h2>${esc(TIPO[c.tipo]?.[0]||'Multa')}</h2><small>${esc(ORG[c.org]?.[0]||'')}${+c.imp?` · ${esc(nf(c.imp))} €`:''}</small></div><div class="ring"><svg width="92" height="92"><circle class="b" cx="46" cy="46" r="39"/><circle class="f" cx="46" cy="46" r="39" stroke-dasharray="245" stroke-dashoffset="${245*(1-Math.min(1,n/span))}"/></svg><div><p><strong class="num">${n}</strong><span>${n===1?'día':'días'}</span></p></div></div></div><div class="r"><b style="font-size:16px">Hasta el ${esc(fmt(d))}</b><svg width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div></button>`}
+ else $('#homeTop').innerHTML=`<div class="emptyart"><svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><rect x="14" y="10" width="76" height="80" rx="10" fill="var(--sf2)"/><path d="M28 32h48M28 46h48M28 60h30" stroke="var(--mut)" stroke-width="5" stroke-linecap="round" opacity=".5"/><circle cx="88" cy="66" r="22" fill="var(--acc)"/><path d="M78 66l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="font-size:26px">Sin multas pendientes</h2><p>¿Te ha llegado una carta? Toca el botón amarillo de abajo y en dos minutos tienes el escrito.</p></div>`;
+ grow($('#homeTop'));const dr=ld('rm-draft-v3',null);$('#goDraft').hidden=!(dr&&dr.org);if(dr&&dr.org)$('#draftTxt').textContent=`${ORG[dr.org][0]}${dr.tipo?' · '+TIPO[dr.tipo][0]:''}`}
+function list(){const rows=cases.map(c=>{const d=c.dl?pd(c.dl):null,n=d?days(d):null;return{c,d,n}}).filter(x=>flt==='all'||(x.n!==null&&x.n>=0)).sort((a,b)=>(a.d||0)-(b.d||0));
+ $('#filt i').style.cssText=`width:calc((100% - 6px)/2);transform:translateX(${flt==='all'?100:0}%)`;$$('[data-flt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.flt===flt));
+ $('#list').innerHTML=rows.length?`<div class="grp stg">${rows.map(({c,n})=>`<button class="row" data-open="${c.id}"><span class="tile">${sv(I[c.tipo]||I.otra,24)}</span><span class="t"><b>${esc(TIPO[c.tipo]?.[0]||'Multa')}</b><span class="s">${esc(ORG[c.org]?.[0]||'')}${+c.imp?' · '+esc(nf(c.imp))+' €':''}</span></span><span class="badge ${n===null?'g':n<0?'g':n<=2?'b':n<=5?'w':''}">${n===null?'Sin fecha':n<0?'Vencida':n+' d'}</span><svg class="chev" width="8" height="14" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>`).join('')}</div>`:`<div class="emptyart"><h2 style="font-size:24px">${flt==='act'?'Nada en plazo':'Aún no hay multas'}</h2><p>Las multas que prepares aparecerán aquí con sus días restantes.</p><button class="btn pri" data-new="1" style="flex:none;width:100%">Recurrir una multa</button></div>`}
+function tab(t){if(!$('#v-'+t).hidden){$('#v-'+t).scrollTo({top:0,behavior:'smooth'});return}buzz();$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='list')list();if(t==='home')home()}
+$$('.view').forEach(v=>v.addEventListener('scroll',()=>v.classList.toggle('sc',v.scrollTop>30),{passive:true}));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)};
+
+document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);let x;
+ if(x=c('[data-cp]')){const v=x.dataset.cp;navigator.clipboard?.writeText(v).then(()=>toast(v.length>60?'Escrito copiado: pégalo en la sede':'Expediente copiado'),()=>{});return}
+ if(x=c('[data-tab]')){tab(x.dataset.tab);return}
+ if(c('[data-scan]')){if(SMP)openScan();return}
+ if(c('[data-manual]')){S=NEW();openWiz(0);return}
+ if(c('[data-cancelscan]')){scanCtl?.abort();return}
+ if(c('[data-okscan]')){let f=0;const st=vis();for(let i=0;i<st.length;i++){idx=i;f=i;if(!ready())break}openWiz(f);return}
+ if(c('[data-new]')){S=NEW();openWiz(0);return}
+ if(c('#goDraft')){S=ld('rm-draft-v3',NEW());let f=0;const st=vis();for(let i=0;i<st.length;i++){idx=i;f=i;if(!ready())break}openWiz(f);return}
+ if(x=c('[data-open]')){openDet(+x.dataset.open);return}
+ if(x=c('[data-pick]')){const k=x.dataset.pick;S[k]=x.dataset.v;if(k==='imp'||k==='pts')S.grav='';x.parentNode.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===x));const inp=$('#f-'+k);if(inp)inp.value=S[k];live();persist();buzz();if(!x.dataset.stay&&ready()&&!adv){adv=1;setTimeout(()=>{adv=0;dir=1;idx++;wRender()},280)}return}
+ if(x=c('[data-yn]')){const id=x.dataset.yn,y=x.dataset.v==='1';S.yes=y?[...new Set([...S.yes,id])]:S.yes.filter(v=>v!==id);const b=x.closest('.y');b.classList.toggle('si',y);b.querySelectorAll('[data-yn]').forEach(v=>v.setAttribute('aria-pressed',v===x));persist();return}
+ if(x=c('[data-inc]')){S.med=String(Math.max(0,(+S.med||+S.lim||50)+(+x.dataset.inc)));$('#f-med').value=S.med;live();persist();return}
+ if(x=c('[data-dt]')){if(x.dataset.dt===dsel)return;buzz();dsel=x.dataset.dt;detRender();$('#dBody').scrollTo({top:0,behavior:still.matches?'auto':'smooth'});return}
+ if(x=c('[data-jump]')){openWiz(+x.dataset.jump);return}
+ if(x=c('[data-flt]')){flt=x.dataset.flt;list();return}
+ if(c('#bNext')){if(!ready()||adv)return;buzz();if(idx>=vis().length-1)finish();else{dir=1;idx++;wRender()}return}
+ if(c('#bBack')){if(adv)return;if(idx===0)closeWiz();else{dir=-1;idx--;wRender()}return}
+ if(c('#wClose')){scanCtl?.abort();clearInterval(scan.t);$('#wiz').classList.remove('scan');closeWiz();if(!S.id&&S.org)toast('Guardada como borrador');return}
+ if(c('#dBack')){closeDet();return}
+ if(x=c('#bDel')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Toca otra vez para borrarla';setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent='Borrar esta multa'}},3000);return}
+  cases=cases.filter(v=>v.id!==cur);persist();closeDet();toast('Multa borrada');return}
+ if(c('#bCopy')){const txt=$('#paper').textContent;try{await navigator.clipboard.writeText(txt);toast('Escrito copiado')}catch(err){const r=document.createRange();r.selectNodeContents($('#paper'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Seleccionado: mantén pulsado y copia')}return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='ph'&&e.target.files.length)read(e.target.files)});
+document.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;S[k]=e.target.value;if(k==='imp')S.grav='';
+ e.target.closest('.box')?.querySelectorAll(`[data-pick="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));live();persist()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#wiz').classList.contains('on'))closeWiz();else if($('#det').classList.contains('on'))closeDet()}
+ if(e.key==='Enter'&&e.target.matches('#wiz input')&&ready()){e.preventDefault();$('#bNext').click()}});
+if(!S)S=NEW();dgrid();home();
+{const sp=$('#splash');let seen=0;try{seen=sessionStorage.getItem('dm-splash')}catch(e){}
+ if(seen||still.matches)sp.remove();else{try{sessionStorage.setItem('dm-splash','1')}catch(e){}setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),750)},1500)}}
+}
+</script>
+</body></html>
