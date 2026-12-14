@@ -334,6 +334,31 @@ details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 1
 .lres p{font-size:14px}.mx b{font-size:15px}.mx{display:grid;gap:8px;padding:10px;border-radius:12px;background:var(--sf)}.mx p{font-size:13px;color:var(--mut)}.mx em{font-style:normal;font-weight:600;color:var(--acc)}
 .mx .chip{justify-self:start;min-height:38px;font-size:14px}.rk{font-size:13px;color:var(--mut)}
 </style>
+<style>
+.lver{margin:14px 16px 4px;padding:16px;border-radius:18px;color:#fff;display:grid;gap:10px;animation:up .45s var(--e) both}
+.lver.ok{--vc:#0f7b4a;background:var(--vc)}.lver.warn{--vc:#8a5d00;background:var(--vc)}.lver.bad{--vc:#a3261c;background:var(--vc)}
+.lvh{display:flex;justify-content:space-between;align-items:center;gap:12px}.lvh small{display:block;font-size:12px;opacity:.85;letter-spacing:.02em}.lvh b{font-family:Spectral,Georgia,serif;font-size:26px;font-weight:500;line-height:1.1}
+.lver p{font-size:15px}.lpz{display:flex;gap:8px;align-items:flex-start;font-size:14px!important;opacity:.95}.lpz svg{flex:none;margin-top:2px}
+.lring{--p:50;width:64px;height:64px;flex:none;border-radius:50%;background:conic-gradient(#fff calc(var(--p)*1%),#ffffff33 0);display:grid;place-items:center}
+.lring span{width:52px;height:52px;border-radius:50%;background:var(--vc);display:grid;place-items:center;font-weight:700;font-size:18px;line-height:1}.lring small{font-size:11px}
+.lcols{display:grid;gap:12px;padding:14px 16px 4px}@media(min-width:440px){.lcols{grid-template-columns:1fr 1fr}}
+.lcols h4,.lsec h4{margin:0 0 8px;font:600 15px/1.3 Inter,system-ui,sans-serif;display:flex;align-items:center;gap:8px}
+.lcols h4 span{font-size:12px;padding:.1em .55em;border-radius:999px;background:var(--sf2);color:var(--mut)}
+.hsi{color:var(--ok)}.hno{color:var(--bad)}
+.lst{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lst li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px;border-radius:14px;background:var(--sf2);animation:up .45s var(--e) both}
+.lst li:nth-child(2){animation-delay:50ms}.lst li:nth-child(3){animation-delay:100ms}.lst li:nth-child(n+4){animation-delay:150ms}
+.lst .ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff}.lst .si .ico{background:var(--ok)}.lst .no .ico{background:var(--bad)}
+.lst b{font-size:14px}.lst p{font-size:13px;color:var(--mut);margin-top:3px}.lst em{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--acc)}
+.lst .vac{display:block;font-size:13px;color:var(--mut)}
+.fz{margin-left:6px;font-size:11px;font-weight:700;padding:.15em .5em;border-radius:999px;vertical-align:1px}.fz.alta{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}.fz.media{background:color-mix(in srgb,var(--yel) 25%,transparent);color:var(--warn)}.fz.baja{background:var(--line);color:var(--mut)}
+.lsec{padding:14px 16px 2px}.lnote{font-size:12.5px;color:var(--mut);margin-top:8px}
+.lbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin-bottom:8px;font-size:13px}.lbar span{grid-column:1/-1;color:var(--mut)}.lbar i{display:block;height:12px;border-radius:6px;background:var(--acc);transition:width .8s var(--e)}.lbar i.g{background:var(--mut)}.lbar i.r{background:var(--bad)}.lbar b{font-size:14px}
+.ldet summary{font-weight:600;cursor:pointer;min-height:36px}.ldet p{font-size:14px;line-height:1.6;color:var(--ink)}
+.chk2{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}.chk2 li::marker{color:var(--acc)}
+.pasos{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:8px}.pasos li{counter-increment:p;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:14px}.pasos li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:13px}
+.lnorm{display:flex;gap:10px;align-items:flex-start;color:var(--ok)}.lnorm b{color:var(--ink);font-size:14px}.lnorm p{font-size:12.5px;color:var(--mut)}
+</style>
 <div class="viewer" id="viewer" role="dialog" aria-label="Documento"></div>
 <div class="toast" id="toast" role="status"></div>
 </div>
@@ -612,34 +637,73 @@ function parseCarta(raw){const t=raw.replace(/[|]/g,'I').replace(/[ \t]+/g,' '),
  o.lug=near(/(?:lugar(?: de la (?:infracci[oó]n|denuncia))?|v[ií]a)\s*:?\s*([^\n]{4,60})/i);if(o.lug)o.lug=o.lug.replace(/\s+(?:fecha|hora|matr[ií]cula).*$/i,'').trim();
  return o}
 /* comprobación legal */
-const VER={recurrir:['Se puede recurrir','ok'],dudoso:['Recurso dudoso','warn'],pagar:['Mejor pagar','bad']};
+const VER={recurrir:['Recomendado recurrir','ok'],dudoso:['Recurso dudoso','warn'],pagar:['Mejor pagar','bad']};
+const FZ={alta:['Fuerte',3],media:['Media',2],baja:['Débil',1]};
+const ART={presc:'Art. 112.1 RDL 6/2015',cad:'Art. 112.3 RDL 6/2015',radarM:'Orden ICT/155/2020',radarX:'Orden ICT/155/2020',cond:'Art. 11.1.a) RDL 6/2015',datos:'Art. 24.2 CE',vend:'Art. 11 RDL 6/2015',ora:'Ordenanza municipal',zbe:'Ordenanza municipal',not:'Arts. 89-92 RDL 6/2015',sen:'Art. 27 Ley 40/2015',nec:'Art. 28 Ley 40/2015',prueba:'Arts. 24.2 CE y 88 RDL 6/2015',grad:'Art. 29 Ley 40/2015',exp:'Art. 53.1.a) Ley 39/2015'};
+const FUERZA={presc:'alta',cad:'alta',radarM:'alta',cond:'alta',datos:'alta',vend:'alta',ora:'alta',zbe:'alta',not:'media',sen:'media',nec:'media',prueba:'baja',grad:'baja',radarX:'baja'};
+const DET={cond:'Si identificas a quien conducía, la sanción se dirige contra esa persona y tú no pierdes puntos.',datos:'Si el vehículo de la denuncia no es el tuyo, la multa no te es imputable.',vend:'Si el coche ya no era tuyo o te lo robaron, no responde el titular actual.',ora:'Un tique o autorización válidos destruyen la infracción de estacionamiento.',zbe:'Con etiqueta válida, exención o autorización no hay infracción de acceso.',not:'Una notificación defectuosa puede causar indefensión y anular el procedimiento.',sen:'Sin señal visible no puede exigirse su cumplimiento; las fotos son clave.',nec:'Una urgencia acreditada puede excluir la responsabilidad.',prueba:'Obliga a la Administración a aportar pruebas; por sí solo rara vez basta.',grad:'Puede reducir la cuantía, no anular la multa.',radarX:'Si no aportan el certificado de verificación, la medición pierde valor.'};
+const NEEDS_DOC=['sen','nec','ora','zbe','vend','datos','cond'];
+function analizarLocal(o){const act=active(o),imp=+S.imp||0,pts=+S.pts||0,n=o.dl?days(o.dl):null,fav=[],con=[];
+ for(const m of act){if(m.id==='exp')continue;const f=m.extra?'media':FUERZA[m.id]||'baja';fav.push({titulo:m.t,detalle:m.auto?m.d(o):(m.extra?m.x(o):DET[m.id]||''),articulo:m.extra?'':ART[m.id]||'',fuerza:f})}
+ if(pts>0)fav.push({titulo:`Te juegas ${pts} puntos del carné`,detalle:'Pagar la multa supone perder los puntos; solo un recurso estimado los conserva.',articulo:'Anexo II RDL 6/2015',fuerza:'media'});
+ if(S.fase==='den'&&imp)con.push({titulo:'Pierdes el descuento del 50 %',detalle:`Pagando ahora abonas ${nf(imp/2)} €; si recurres y pierdes, pagarás ${nf(imp)} €.`,fuerza:'alta'});
+ if(o.rad&&!o.rad.ok)con.push({titulo:`Aun con el margen superas el límite en ${nf(o.rad.exc)} km/h`,detalle:'El margen de error no basta por sí solo para anular la denuncia; solo podría bajar el tramo.',fuerza:'alta'});
+ if(S.tipo!=='vel'&&!fav.some(f=>f.fuerza==='alta'))con.push({titulo:'La palabra del agente tiene presunción de veracidad',detalle:'Las denuncias de los agentes hacen fe salvo prueba en contrario; sin pruebas propias es difícil desvirtuarlas.',fuerza:'media'});
+ const needDoc=act.filter(m=>NEEDS_DOC.includes(m.id));if(needDoc.length&&!docs.length)con.push({titulo:'Aún no has aportado pruebas',detalle:`Para «${needDoc[0].t.toLowerCase()}» necesitas documentos. Añádelos en «Pruebas y documentos».`,fuerza:'media'});
+ if(S.fase==='res')con.push({titulo:'En reposición no valen hechos nuevos que pudiste alegar',detalle:'Solo se tienen en cuenta si no pudiste aportarlos antes; y si lo desestiman, queda el contencioso, con abogado y posibles costas.',fuerza:'media'});
+ if(n!==null&&n<0)con.push({titulo:'El plazo ha vencido',detalle:'Fuera de plazo el escrito se inadmite. Revisa la fase o consulta a un abogado.',fuerza:'alta'});else if(n!==null&&n<=3)con.push({titulo:`Solo quedan ${n} días`,detalle:'Presenta el escrito cuanto antes y guarda el justificante.',fuerza:'media'});
+ if(!fav.length)con.push({titulo:'No hay motivos de defensa',detalle:'Con los datos actuales no hay argumentos que permitan anular la multa.',fuerza:'alta'});
+ const best=Math.max(0,...fav.map(f=>FZ[f.fuerza][1]));let prob=best===3?.62:best===2?.35:best===1?.15:.05;prob+=Math.min(.12,(fav.length-1)*.04);if(needDoc.length&&!docs.length)prob-=.1;if(n!==null&&n<0)prob=.02;if(o.rad&&!o.rad.ok&&best<3)prob-=.05;prob=Math.max(.02,Math.min(.85,prob));
+ return completar({via:'local',fecha:iso(today()),prob,aFavor:fav,enContra:con},o)}
+function completar(a,o){const imp=+S.imp||0,pts=+S.pts||0,n=o.dl?days(o.dl):null,pagar=S.fase==='den'?imp/2:imp,esperado=Math.round((1-a.prob)*imp*100)/100;
+ a.economia={pagarAhora:pagar,siPierdes:imp,prob:a.prob,esperado};
+ if(!a.veredicto){a.veredicto=S.fase==='id'?'recurrir':(n!==null&&n<0)?'dudoso':(a.prob>=.5||(pts>0&&a.prob>=.3)||(imp&&esperado<pagar))?'recurrir':a.prob>=.25?'dudoso':'pagar'}
+ if(!a.confianza)a.confianza=Math.round((a.veredicto==='recurrir'?a.prob:a.veredicto==='pagar'?1-a.prob:.5)*100);
+ if(!a.resumen){const fz=a.aFavor.filter(f=>f.fuerza==='alta');a.resumen=S.fase==='id'?'Procede identificar al conductor en plazo: no hacerlo constituye una infracción muy grave del titular.':a.veredicto==='recurrir'?`Concurre${fz.length>1?'n':''} ${fz.length?fz.length+' motivo'+(fz.length>1?'s':'')+' de entidad':'argumentos suficientes'} para fundamentar el recurso${pts?' y conservar los puntos':''}. Las probabilidades estimadas de éxito justifican renunciar al descuento.`:a.veredicto==='pagar'?`Con los datos disponibles no se aprecian motivos con entidad suficiente. ${S.fase==='den'?`El pago con descuento (${nf(pagar)} €) resulta más ventajoso que el riesgo de abonar ${nf(imp)} €.`:'Conviene abonar la sanción en plazo para evitar recargos.'}`:'Existen argumentos que pueden prosperar si se acreditan documentalmente, pero el resultado es incierto; valore el descuento frente a la posibilidad de anular la multa.'}
+ if(!a.plazo&&o.dl)a.plazo=`${n<0?'Venció':'Vence'} el ${fmtS(o.dl)} ${o.act}${S.fase==='den'?' (art. 95 RDL 6/2015)':S.fase==='res'?' (art. 96 RDL 6/2015)':''}.`;
+ const pr=new Set(a.via==='claude'&&(a.pruebas||[]).length?a.pruebas:[...(a.pruebas||[]),...active(o).map(m=>m.p).filter(Boolean)]);a.pruebas=[...pr].slice(0,6);
+ if(!a.pasos)a.pasos=a.veredicto==='pagar'?(S.fase==='den'?[`Paga ${nf(pagar)} € antes del ${o.dl?fmtS(o.dl):'fin del plazo'} en la sede de la DGT, la app miDGT o Correos.`,'Guarda el justificante de pago.','Si aparece alguna prueba nueva, aún puedes alegar dentro del plazo (perderías el descuento).']:['Paga en plazo para evitar el recargo de apremio.','Guarda el justificante.']):['Añade las pruebas que faltan en «Pruebas y documentos».','Revisa y completa el escrito en la pestaña «Escrito» y descárgalo en PDF.',`Preséntalo${o.dl&&n>=0?' antes del '+fmtS(o.dl):''} en la sede electrónica o en un registro, y guarda el justificante.`,S.fase==='res'?'Si en un mes no contestan, se entiende desestimado: tendrás dos meses para el contencioso.':'Espera la resolución: si la desestiman, podrás presentar recurso de reposición en un mes.'];
+ return a}
 function relevantes(){const t=S.tipo,f=S.fase;return (NORM.novedades||[]).filter(n=>!n.afecta||!n.afecta.length||n.afecta.some(a=>a==='todas'||a===t||a===f))}
-function legalHtml(){const a=S.analisis,rel=relevantes();
- return`<p class="sec">Comprobación legal</p><div class="grp lg"><div class="lghead"><span class="tile">${sv('<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',22)}</span><div><b>Normativa revisada el ${esc(fmtS(pd(NORM.actualizado)))}</b><p>BOE y DGT, revisión diaria${rel.length?` · ${rel.length} ${rel.length===1?'novedad aplicable':'novedades aplicables'}`:' · sin novedades que afecten a esta multa'}</p></div></div>
+const item=(x,ok)=>`<li class="${ok?'si':'no'}"><span class="ico">${ok?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</span><div><b>${esc(x.titulo)}</b>${x.fuerza?`<span class="fz ${x.fuerza}">${FZ[x.fuerza]?.[0]||''}</span>`:''}${x.detalle?`<p>${esc(x.detalle)}</p>`:''}${x.articulo?`<em>${esc(x.articulo)}</em>`:''}</div></li>`;
+function legalHtml(){const o=calc(),a=S.analisis?.via==='claude'?completar({...S.analisis},o):analizarLocal(o),rel=relevantes(),e=a.economia,imp=+S.imp||0,v=VER[a.veredicto]||VER.dudoso,mx=Math.max(e.pagarAhora,e.esperado,e.siPierdes,1);
+ return`<p class="sec">Análisis de tu multa</p><div class="grp lg">
+ <div class="lver ${v[1]}"><div class="lvh"><div><small>Dictamen</small><b>${v[0]}</b></div><div class="lring" style="--p:${a.confianza}"><span>${a.confianza}<small>%</small></span></div></div><p>${esc(a.resumen)}</p>${a.plazo?`<p class="lpz">${sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',16)}${esc(a.plazo)}</p>`:''}</div>
+ ${S.fase!=='id'?`<div class="lcols"><div><h4 class="hsi">Por qué sí recurrir <span>${a.aFavor.length}</span></h4><ul class="lst">${a.aFavor.length?a.aFavor.map(x=>item(x,1)).join(''):'<li class="vac">Ningún motivo por ahora. Responde a las preguntas o añade pruebas.</li>'}</ul></div>
+ <div><h4 class="hno">Por qué no recurrir <span>${a.enContra.length}</span></h4><ul class="lst">${a.enContra.length?a.enContra.map(x=>item(x,0)).join(''):'<li class="vac">Nada importante en contra.</li>'}</ul></div></div>`:''}
+ ${S.fase!=='id'&&imp?`<div class="lsec"><h4>Las cuentas</h4><div class="lbar"><span>Pagar ${S.fase==='den'?'con descuento':'ahora'}</span><i class="g" style="width:${e.pagarAhora/mx*100}%"></i><b>${nf(e.pagarAhora)} €</b></div><div class="lbar"><span>Recurrir · coste esperado</span><i style="width:${Math.max(2,e.esperado/mx*100)}%"></i><b>${nf(e.esperado)} €</b></div><div class="lbar"><span>Recurrir y perder</span><i class="r" style="width:${e.siPierdes/mx*100}%"></i><b>${nf(e.siPierdes)} €</b></div><p class="lnote">Probabilidad estimada de éxito: <b>${Math.round(e.prob*100)} %</b>. Coste esperado = importe × probabilidad de perder${+S.pts?`; además conservarías ${S.pts} puntos si ganas`:''}.</p></div>`:''}
+ ${a.fundamentos?`<details class="lsec ldet"><summary>Fundamentos jurídicos</summary><p>${esc(a.fundamentos)}</p></details>`:''}
+ ${a.pruebas.length?`<div class="lsec"><h4>Pruebas que conviene aportar</h4><ul class="chk2">${a.pruebas.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
+ <div class="lsec"><h4>Qué hacer ahora</h4><ol class="pasos">${a.pasos.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
+ ${(a.motivos||[]).length?`<div class="lsec"><h4>Motivos nuevos para tu escrito</h4>${a.motivos.map((m,i)=>{const on=(S.extraMot||[]).some(x=>x.titulo===m.titulo);return`<div class="mx"><div><b>${esc(m.titulo)}</b><p>${esc(m.texto)}${m.articulo?` <em>${esc(m.articulo)}</em>`:''}</p></div><button class="chip" data-addmot="${i}" aria-pressed="${on}">${on?'En el escrito':'Añadir al escrito'}</button></div>`}).join('')}</div>`:''}
+ <div class="lsec lnorm">${sv('<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',18)}<div><b>Normativa revisada el ${esc(fmtS(pd(NORM.actualizado)))}</b><p>BOE y DGT, revisión diaria${rel.length?` · ${rel.length} ${rel.length===1?'novedad aplicable':'novedades aplicables'}`:' · sin novedades que afecten a esta multa'}</p></div></div>
  ${rel.map(n=>`<div class="nov"><b>${esc(n.titulo||'')}</b><p>${esc(n.resumen||'')}${n.enlace&&/^https:\/\//.test(n.enlace)?` <a href="${esc(n.enlace)}" target="_blank" rel="noopener">Ver fuente</a>`:''}</p></div>`).join('')}
- ${a?`<div class="lres ${VER[a.veredicto]?.[1]||'warn'}"><div class="rh"><b>${esc(VER[a.veredicto]?.[0]||'Resultado')}</b><span>${a.confianza?`Confianza ${Math.round(a.confianza)} %`:''}</span></div>${a.confianza?`<div class="cbar"><i style="width:${Math.max(4,Math.min(100,a.confianza))}%"></i></div>`:''}<p>${esc(a.resumen||'')}</p>
-  ${(a.motivos||[]).map((m,i)=>{const on=(S.extraMot||[]).some(x=>x.titulo===m.titulo);return`<div class="mx"><div><b>${esc(m.titulo)}</b><p>${esc(m.texto)}${m.articulo?` <em>${esc(m.articulo)}</em>`:''}</p></div><button class="chip" data-addmot="${i}" aria-pressed="${on}">${on?'En el escrito':'Añadir al escrito'}</button></div>`}).join('')}
-  ${(a.riesgos||[]).length?`<p class="rk"><b>Riesgos:</b> ${a.riesgos.map(esc).join(' · ')}</p>`:''}<p class="dhint" style="padding:6px 0 0">${a.via==='claude'?'Análisis jurídico con Claude':'Análisis en el móvil con las reglas de la app'} · ${esc(fmtS(pd(a.fecha)))}. Orientativo; no sustituye a un abogado.</p></div>`:''}
- <div style="padding:0 16px 16px"><button class="btn pri" id="bLegal" style="width:100%">${a?'Volver a comprobar':'Comprobar si se puede recurrir'}</button></div></div>`}
-async function comprobar(){await syncNorma();const o=calc(),act=active(o),sc=score(o),rel=relevantes();
- const datos={organismo:ORG[S.org]?.[0],fase:FASE[S.fase]?.[0],tipo:TIPO[S.tipo]?.[0],gravedad:GRAV[G()],fecha_hechos:S.fInf,fecha_notificacion:S.fNot,fecha_resolucion:S.fRes||null,importe:+S.imp||null,puntos:+S.pts||0,precepto:S.pre||null,lugar_generico:S.lug?'sí consta':'no consta',radar:o.rad?{limite:+S.lim,medida:+S.med,tipo:S.radar,margen:o.rad.mg,velocidad_computable:o.rad.comp}:null,plazo_hasta:o.dl?iso(o.dl):null,prescripcion_detectada:!!o.presc,caducidad_detectada:!!o.cad,motivos_marcados:act.map(m=>m.t||m.id),documentos_aportados:docs.map(d=>d.name)};
- if(SMP){const prompt=`Actúa como asesor jurídico experto en Derecho administrativo sancionador de tráfico en España (DGT, ayuntamientos y comunidades autónomas), con el máximo rigor y en tono formal.
-Analiza si esta multa puede recurrirse con opciones reales o si conviene pagarla con el descuento. No inventes hechos, normas, sentencias ni datos: usa solo la normativa española vigente que conozcas con seguridad y la información facilitada. Cita artículos concretos (RDL 6/2015, RD 1428/2003, Ley 39/2015, Ley 40/2015, ordenanza municipal si procede).
+ <p class="lnote" style="padding:0 16px">${a.via==='claude'?`Análisis jurídico con Claude del ${esc(fmtS(pd(a.fecha)))}`:'Análisis en tu móvil con las reglas de la app; se actualiza solo con cada cambio'}. Orientativo; no sustituye a un abogado.</p>
+ ${SMP?`<div style="padding:4px 16px 16px"><button class="btn pri" id="bLegal" style="width:100%">${S.analisis?.via==='claude'?'Repetir el análisis jurídico':'Análisis jurídico a fondo con Claude'}</button></div>`:'<div style="height:12px"></div>'}</div>`}
+async function comprobar(){await syncNorma();const o=calc(),act=active(o),rel=relevantes(),base=analizarLocal(o);
+ const datos={organismo:ORG[S.org]?.[0],fase:FASE[S.fase]?.[0],tipo:TIPO[S.tipo]?.[0],gravedad:GRAV[G()],fecha_hechos:S.fInf,fecha_notificacion:S.fNot,fecha_resolucion:S.fRes||null,importe:+S.imp||null,puntos:+S.pts||0,precepto:S.pre||null,radar:o.rad?{limite:+S.lim,medida:+S.med,tipo:S.radar,margen:o.rad.mg,velocidad_computable:o.rad.comp}:null,plazo_hasta:o.dl?iso(o.dl):null,prescripcion_detectada:!!o.presc,caducidad_detectada:!!o.cad,motivos_marcados:act.map(m=>m.t||m.id),documentos_aportados:docs.map(d=>d.name),valoracion_previa_de_la_app:{a_favor:base.aFavor.map(x=>x.titulo),en_contra:base.enContra.map(x=>x.titulo),probabilidad:base.prob}};
+ const prompt=`Actúa como asesor jurídico experto en Derecho administrativo sancionador de tráfico en España (DGT, ayuntamientos y comunidades autónomas), con el máximo rigor y en tono formal.
+Elabora un dictamen sobre si esta multa debe recurrirse o pagarse con descuento. No inventes hechos, normas, sentencias ni datos: usa solo normativa española vigente que conozcas con seguridad (RDL 6/2015, RD 1428/2003, Ley 39/2015, Ley 40/2015, ordenanza municipal si procede) y la información facilitada. Si un argumento depende de una prueba que no consta, dilo.
 Datos de la multa (sin datos personales): ${JSON.stringify(datos)}
 Normativa de la app revisada el ${NORM.actualizado}: plazos ${JSON.stringify(NORM.plazos)}; novedades aplicables: ${JSON.stringify(rel.map(n=>({titulo:n.titulo,resumen:n.resumen,fuente:n.fuente||n.enlace})))}
 Devuelve SOLO un objeto JSON con estas claves:
 veredicto: "recurrir", "dudoso" o "pagar";
-confianza: número de 0 a 100;
-resumen: 2 o 3 frases formales con la conclusión y el porqué;
-motivos: hasta 3 motivos de defensa adicionales que encajen de verdad con estos datos y que NO estén ya entre los motivos marcados, cada uno {titulo, texto, articulo}, con "texto" redactado como un párrafo formal listo para el escrito, en primera persona del interesado; si no hay ninguno sólido, [];
-riesgos: hasta 3 frases breves (por ejemplo, perder el 50 % de descuento);
-plazo: una frase con el plazo que corre y su fundamento.`;
-  const j=await SMP.json(prompt,{modelTier:'default'});const ok=['recurrir','dudoso','pagar'].includes(j?.veredicto);if(!ok)throw new Error('respuesta');
-  S.analisis={via:'claude',fecha:iso(today()),veredicto:j.veredicto,confianza:+j.confianza||0,resumen:String(j.resumen||'').slice(0,600)+(j.plazo?' '+String(j.plazo).slice(0,240):''),motivos:(Array.isArray(j.motivos)?j.motivos:[]).slice(0,3).filter(m=>m&&m.titulo&&m.texto).map(m=>({titulo:String(m.titulo).slice(0,90),texto:String(m.texto).slice(0,900),articulo:String(m.articulo||'').slice(0,80)})),riesgos:(Array.isArray(j.riesgos)?j.riesgos:[]).slice(0,3).map(x=>String(x).slice(0,160))}}
- else{const v=o.dl&&days(o.dl)<0?'dudoso':sc>=3?'recurrir':sc===2?'dudoso':S.fase==='den'?'pagar':'dudoso';
-  const r=[];if(S.fase==='den')r.push('Si recurres pierdes el descuento del 50 %.');if(o.dl&&days(o.dl)<0)r.push('El plazo indicado ya ha vencido.');if(+S.pts)r.push(`La multa conlleva ${S.pts} puntos: recurrir evita perderlos si prospera.`);
-  S.analisis={via:'local',fecha:iso(today()),veredicto:v,confianza:sc>=3?75:sc===2?55:35,resumen:(sc>=3?'Concurre al menos un motivo de entidad suficiente para fundamentar el recurso.':sc===2?'Existen motivos que pueden prosperar si se acreditan documentalmente.':'No se aprecian motivos de entidad con los datos facilitados.')+(o.dl?` Plazo: hasta el ${fmtS(o.dl)}.`:'')+(rel.length?` Revise las ${rel.length} novedades normativas indicadas.`:''),motivos:[],riesgos:r}}
- saveCase()}
+prob_exito: número de 0 a 100 con la probabilidad realista de que el recurso prospere;
+confianza: número de 0 a 100 en tu propio dictamen;
+resumen: 2 o 3 frases formales con la conclusión;
+a_favor: hasta 6 razones para recurrir, cada una {titulo, detalle (1-2 frases), articulo, fuerza: "alta"|"media"|"baja"};
+en_contra: hasta 6 razones para no recurrir o riesgos, cada una {titulo, detalle, fuerza};
+fundamentos: un párrafo de 5 a 8 frases con el razonamiento jurídico, citando artículos;
+plazo: una frase con el plazo que corre y su fundamento;
+pruebas: hasta 5 pruebas concretas que conviene aportar;
+pasos: de 3 a 5 pasos ordenados que debe seguir el interesado;
+motivos: hasta 3 motivos de defensa NUEVOS que encajen y no estén ya entre los marcados, cada uno {titulo, texto (párrafo formal en primera persona listo para el escrito), articulo}; si no hay ninguno sólido, [].`;
+ const j=await SMP.json(prompt,{modelTier:'complex'});if(!['recurrir','dudoso','pagar'].includes(j?.veredicto))throw new Error('respuesta');
+ const L=(x,n,f)=>(Array.isArray(x)?x:[]).slice(0,n).map(f).filter(Boolean),s=(x,n)=>String(x??'').slice(0,n),fz=x=>['alta','media','baja'].includes(x)?x:'media';
+ S.analisis={via:'claude',fecha:iso(today()),veredicto:j.veredicto,prob:Math.max(.01,Math.min(.99,(+j.prob_exito||Math.round(base.prob*100))/100)),confianza:Math.round(+j.confianza||0)||undefined,resumen:s(j.resumen,700),fundamentos:s(j.fundamentos,2400),plazo:s(j.plazo,300)||undefined,
+  aFavor:L(j.a_favor,6,x=>x&&x.titulo?{titulo:s(x.titulo,100),detalle:s(x.detalle,300),articulo:s(x.articulo,80),fuerza:fz(x.fuerza)}:null),enContra:L(j.en_contra,6,x=>x&&x.titulo?{titulo:s(x.titulo,100),detalle:s(x.detalle,300),fuerza:fz(x.fuerza)}:null),
+  pruebas:L(j.pruebas,5,x=>s(x,200)),pasos:L(j.pasos,5,x=>s(x,240)),motivos:L(j.motivos,3,m=>m&&m.titulo&&m.texto?{titulo:s(m.titulo,90),texto:s(m.texto,900),articulo:s(m.articulo,80)}:null)};
+ if(!S.analisis.pasos.length)delete S.analisis.pasos;saveCase()}
 
 /* PDF del escrito */
 const PHMAP={'[NOMBRE Y APELLIDOS]':'nom','[DNI]':'dni','[DOMICILIO]':'dom','[N.º EXPEDIENTE]':'exp','[MATRÍCULA]':'mat','[LUGAR]':'lug','[PROVINCIA]':'ciudad','[MUNICIPIO]':'ciudad','[LOCALIDAD]':'loc','[NOMBRE DEL CONDUCTOR]':'cond'};
@@ -759,18 +823,17 @@ function detRender(full){const o=calc(),sc=score(o),imp=+S.imp||0,n=o.dl?days(o.
  const tabs=[['res','Resumen'],['esc','Escrito'],['pre','Presentar']],ti=tabs.findIndex(t=>t[0]===dsel);
  const seg=`<div class="seg" role="tablist"><i style="width:calc((100% - 6px)/3);transform:translateX(${ti*100}%)"></i>${tabs.map(([k,l])=>`<button role="tab" data-dt="${k}" aria-selected="${k===dsel}">${l}</button>`).join('')}</div>`;
  let b='';
- if(dsel==='res'){const cls=S.fase==='id'?'id':sc>=3?'go':sc===2?'mid':'pay';
-  const t=S.fase==='id'?'Identifica al conductor a tiempo':sc>=3?'Recurre: tienes un motivo fuerte':sc===2?'Merece la pena recurrir':S.fase==='den'?'Te sale más a cuenta pagar la mitad':'Tienes pocas opciones de ganar';
-  const sub=S.fase==='id'?'Si no lo haces, al titular le ponen otra multa más cara.':sc>=2?'Recurrir es gratis. Si pierdes, pagas la multa entera.':S.fase==='den'?`Pagando ahora: ${nf(imp/2)} € en vez de ${nf(imp)} €. Si tienes alguna prueba, recurre igual.`:'Sin motivos nuevos el recurso suele rechazarse. Paga en plazo para evitar recargos.';
+ if(dsel==='res'){const A=S.analisis?.via==='claude'?completar({...S.analisis},o):analizarLocal(o),VV=A.veredicto,cls=S.fase==='id'?'id':VV==='recurrir'?'go':VV==='dudoso'?'mid':'pay';
+  const t=S.fase==='id'?'Identifica al conductor a tiempo':VV==='recurrir'?'Recurre: tienes opciones reales':VV==='dudoso'?'Recurso dudoso: depende de tus pruebas':S.fase==='den'?'Te sale más a cuenta pagar la mitad':'Tienes pocas opciones de ganar';
+  const sub=S.fase==='id'?'Si no lo haces, al titular le ponen otra multa más cara.':VV!=='pagar'?'Recurrir es gratis. Si pierdes, pagas la multa entera.':S.fase==='den'?`Pagando ahora: ${nf(imp/2)} € en vez de ${nf(imp)} €. Si tienes alguna prueba, recurre igual.`:'Sin motivos nuevos el recurso suele rechazarse. Paga en plazo para evitar recargos.';
   const ring=o.dl?`<div class="ring"><svg width="92" height="92"><circle class="b" cx="46" cy="46" r="39"/><circle class="f" cx="46" cy="46" r="39" stroke-dasharray="245" stroke-dashoffset="${245*(1-Math.max(0,Math.min(1,n/o.span)))}"/></svg><div><p><strong class="num">${Math.max(0,n)}</strong><span>${n<0?'vencido':n===1?'día':'días'}</span></p></div></div>`:'';
   const ms=active(o);
   b=`<div class="ver ${cls}"><p style="opacity:.85;font-size:14px">${esc(ORG[S.org]?.[0]||'')}${imp?` · ${nf(imp)} €`:''}${+S.pts?` · ${S.pts} puntos`:''}</p><div class="r"><h2>${t}</h2>${ring}</div><p style="font-size:16px">${sub}</p>
-  ${S.fase!=='id'?`<div><p style="font-size:13px;opacity:.85;margin-bottom:6px">Fuerza de tus motivos</p><div class="meter">${[1,2,3].map(i=>`<i class="${sc>=i?'on':''}"></i>`).join('')}</div></div>`:''}
+  ${S.fase!=='id'?`<div><p style="font-size:13px;opacity:.85;margin-bottom:6px">Probabilidad estimada de éxito: ${Math.round(A.prob*100)} %</p><div class="meter">${[1,2,3].map(i=>`<i class="${A.prob>=[0,.15,.35,.55][i]?'on':''}"></i>`).join('')}</div></div>`:''}
   ${o.dl?`<p style="font-weight:600;font-size:16px">${n<0?'El plazo terminó el':'Tienes hasta el'} ${fmt(o.dl)}</p>`:''}</div>
   ${o.dl&&n<0?`<div class="note bad" style="margin-top:12px"><p>El plazo ya ha pasado. Revisa las fechas o consulta con un abogado: quizá aún puedas recurrir la siguiente fase.</p></div>`:''}
-  ${docsHtml()}<p class="sec">Tus argumentos</p><div class="grp stg">${ms.length?ms.map(m=>`<div class="li"><span class="d ${m.auto?'ok':''}"></span><div><b>${m.t}</b>${m.auto?`<p>${esc(m.d(o))}</p>`:''}</div></div>`).join(''):'<div class="li"><div><b>Aún no hay argumentos</b><p>Toca «Preguntas» abajo para añadirlos.</p></div></div>'}</div>
-  ${S.fase!=='id'&&imp?`<p class="sec">Pagar o recurrir</p><div class="grp"><div class="cmp"><div><span>Pagar ${S.fase==='den'?'con descuento':'ahora'}: <b class="num">${nf(S.fase==='den'?imp/2:imp)} €</b></span><i class="g" style="width:${S.fase==='den'?50:100}%"></i></div><div><span>Recurrir: 0 € si ganas · <b class="num">${nf(imp)} €</b> si pierdes</span><i style="width:100%"></i></div></div></div>`:''}
   ${legalHtml()}
+  ${docsHtml()}
   ${dgtBlock(o)}
   <p class="sec">Fechas</p><div class="grp">${[['Infracción',fmtC(pd(S.fInf))],['Denuncia recibida',fmtC(pd(S.fNot))],S.fase==='res'?['Sanción recibida',fmtC(pd(S.fRes))]:null,o.dl?['Fin del plazo',fmtC(o.dl)]:null,o.pay?['Pagar sin recargo, hasta',fmtC(o.pay)]:null,o.cont?['Juzgado, hasta (sin agosto)',fmtC(o.cont)]:null].filter(Boolean).map(([a,c])=>`<div class="kv"><span>${a}</span><b class="num">${c}</b></div>`).join('')}</div>
   <p class="sec">Corregir</p><div class="grp"><div class="edit">${vis().map((s,i)=>`<button class="chip" data-jump="${i}">${NAMES[s.k]}</button>`).join('')}</div></div>
@@ -837,7 +900,7 @@ document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);l
  if(x=c('#bPdf')){if(x.dataset.busy)return;x.dataset.busy=1;const lbl=x.innerHTML;x.innerHTML='Creando el PDF…';
   try{const h=(escritoF(calc()).match(/\[[^\]]+\]/g)||[]).length;const bytes=await buildPdf();const r=await savePdf(bytes,`Escrito-${(S.exp||'multa').replace(/[^\w.-]+/g,'-')}.pdf`);toast(r==='share'?'Elige dónde guardarlo o enviarlo':h?`PDF listo (con ${h} huecos sin rellenar)`:'PDF descargado')}
   catch(e){toast(e?.code==='offline'?'Necesito internet para crear el PDF':'No se ha podido crear el PDF')}finally{delete x.dataset.busy;x.innerHTML=lbl}return}
- if(x=c('#bLegal')){if(x.dataset.busy)return;x.dataset.busy=1;x.textContent=SMP?'Analizando con la normativa…':'Comprobando…';try{await comprobar();detRender();toast('Comprobación hecha')}catch(e){toast(e?.code==='not_granted'?'Sin permiso para analizar con Claude':'No se ha podido comprobar ahora');delete x.dataset.busy;x.textContent='Comprobar si se puede recurrir'}return}
+ if(x=c('#bLegal')){if(x.dataset.busy)return;x.dataset.busy=1;x.textContent='Analizando con la normativa al día…';try{await comprobar();detRender();toast('Comprobación hecha')}catch(e){toast(e?.code==='not_granted'?'Sin permiso para analizar con Claude':'No se ha podido comprobar ahora');delete x.dataset.busy;x.textContent='Análisis jurídico a fondo con Claude'}return}
  if(x=c('[data-addmot]')){const m=S.analisis?.motivos?.[+x.dataset.addmot];if(!m)return;S.extraMot=S.extraMot||[];const i=S.extraMot.findIndex(y=>y.titulo===m.titulo);if(i>-1)S.extraMot.splice(i,1);else S.extraMot.push(m);saveCase();detRender();toast(i>-1?'Quitado del escrito':'Añadido al escrito');return}
  if(c('#bCopy')){const txt=$('#paper').textContent;try{await navigator.clipboard.writeText(txt);toast('Escrito copiado')}catch(err){const r=document.createRange();r.selectNodeContents($('#paper'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Seleccionado: mantén pulsado y copia')}return}
 });
