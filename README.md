@@ -12,12 +12,13 @@
 [![Privacidad](https://img.shields.io/badge/Tus%20datos-En%20tu%20m%C3%B3vil-0f7b4a?style=for-the-badge)](#privacidad)
 
 [![PWA](https://img.shields.io/badge/PWA-instalable-5A0FC8?style=flat-square&logo=pwa&logoColor=white)](#instálala-en-tu-móvil)
-[![Android](https://img.shields.io/badge/Android-compatible-3DDC84?style=flat-square&logo=android&logoColor=white)](#instálala-en-tu-móvil)
+[![APK](https://img.shields.io/github/v/release/N23GR045/Desmulta?label=APK&logo=android&logoColor=white&color=3DDC84&style=flat-square)](https://github.com/N23GR045/Desmulta/releases/latest)
+[![Compilación](https://img.shields.io/github/actions/workflow/status/N23GR045/Desmulta/apk.yml?label=compilaci%C3%B3n&style=flat-square)](https://github.com/N23GR045/Desmulta/actions)
 [![iPhone](https://img.shields.io/badge/iPhone-compatible-000000?style=flat-square&logo=apple&logoColor=white)](#instálala-en-tu-móvil)
 [![HTML](https://img.shields.io/badge/Un%20solo%20archivo-HTML-E34F26?style=flat-square&logo=html5&logoColor=white)](index.html)
 [![Normativa](https://img.shields.io/badge/Normativa-dic%202026-6b7280?style=flat-square)](#lo-que-dice-la-ley)
 
-[**Pruébala**](https://n23gr045.github.io/Desmulta/) · [Mírala en acción](#mírala-en-acción) · [Cómo funciona](#cómo-funciona) · [Instálala](#instálala-en-tu-móvil)
+[**Descarga el APK**](https://github.com/N23GR045/Desmulta/releases/latest) · [Pruébala en la web](https://n23gr045.github.io/Desmulta/) · [Mírala en acción](#mírala-en-acción) · [Cómo funciona](#cómo-funciona) · [Instálala](#instálala-en-tu-móvil)
 
 </div>
 
@@ -109,6 +110,10 @@ Fuentes: [Sede de la DGT](https://sede.dgt.gob.es/es/multas/presentacion-de-aleg
 ---
 
 ## Instálala en tu móvil
+
+**Android (APK)**
+1. Descarga `Desmulta-x.y.z.apk` desde [Releases](https://github.com/N23GR045/Desmulta/releases/latest)
+2. Ábrelo y permite «Instalar apps desconocidas» si te lo pide
 
 **Android (Chrome)**
 1. Abre <https://n23gr045.github.io/Desmulta/>
