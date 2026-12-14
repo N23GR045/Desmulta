@@ -83,7 +83,8 @@ Y si no tienes nada a tu favor, te lo dice: a veces pagar la mitad es lo más li
 
 ## Todo lo que hace
 
-- 📷 **Lectura de la carta con foto** (hasta 3 fotos: delante y detrás).
+- 📷 **Lectura de la carta con foto o PDF** (como el de la DEV), también sin internet dentro de la APK.
+- 📎 **Pruebas y documentos en cada multa**: fotos de la señal, tiques, contratos o PDF, que se citan solos en tu escrito.
 - 🧭 **Asistente paso a paso** con tarjetas grandes y opciones táctiles.
 - 🗓️ **Plazos exactos**: alegaciones, pago con descuento, reposición y contencioso.
 - 🚨 **Detección automática** de prescripción (3 o 6 meses) y caducidad (1 año).
@@ -123,7 +124,7 @@ Fuentes: [Sede de la DGT](https://sede.dgt.gob.es/es/multas/presentacion-de-aleg
 1. Abre el mismo enlace
 2. Botón compartir → **Añadir a pantalla de inicio**
 
-> La lectura por foto funciona cuando abres Desmulta dentro de Claude. Instalada en el móvil, ese botón no aparece y todo lo demás funciona igual.
+> La lectura de fotos y PDF funciona en todas partes. Dentro de Claude la hace Claude; en la APK la hace el propio móvil, sin enviar la carta a ningún sitio.
 
 ### Publícala tú mismo
 
@@ -133,7 +134,7 @@ Fuentes: [Sede de la DGT](https://sede.dgt.gob.es/es/multas/presentacion-de-aleg
 
 - 🔒 Sin cuentas, sin servidor y sin rastreo.
 - 📱 Tus multas y tus datos se guardan solo en tu dispositivo.
-- 📷 La foto solo se usa para leerla, y no se guarda.
+- 📷 Las fotos y PDF que añades se guardan solo en tu móvil, junto a su multa.
 
 ## Archivos
 

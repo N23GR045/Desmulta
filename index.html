@@ -94,7 +94,7 @@ label{display:block;font-weight:600;margin-bottom:.45rem;font-size:16px}
  <div id="homeTop" style="margin-top:16px"></div>
  <p class="sec">Atajos</p>
  <div style="display:grid;gap:10px">
-  <button class="camcard" data-scan="1" hidden><span class="tile CAMI"></span><span><b>Hazle una foto a la carta</b><span>Lo relleno yo y tú solo revisas</span></span></button>
+  <button class="camcard" data-scan="1"><span class="tile CAMI"></span><span><b>Foto o PDF de la carta</b><span>Lo relleno yo y tú solo revisas</span></span></button>
   <button class="go" data-new="1"><span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Rellenar a mano</b><span>Unas preguntas y tienes el escrito</span></span></button>
   <button class="go" id="goDraft" hidden><span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><span><b>Seguir con la que dejaste</b><span id="draftTxt"></span></span></button>
  </div>
@@ -294,6 +294,22 @@ details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 1
  <div class="pbody" id="dBody"></div>
 </div>
 
+<style>
+.drop.alt{border-style:solid;border-color:var(--line);padding:22px 20px}.drop.alt .cam{background:var(--accSoft);color:var(--acc);box-shadow:none;width:60px;height:60px;border-radius:18px}
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.doc,.dadd{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--sf2);display:grid;place-items:center;align-content:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut);cursor:pointer;text-align:center;transition:transform .15s var(--e)}
+.doc:active,.dadd:active{transform:scale(.96)}.doc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.doc span:last-child{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;background:linear-gradient(transparent,#000a);color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdfi{width:46px;height:56px;border-radius:8px;background:var(--bad);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}.pdfi.big{width:90px;height:110px;font-size:22px}
+.dadd{border:1.5px dashed color-mix(in srgb,var(--acc) 45%,var(--line));background:transparent;color:var(--acc)}.dadd input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.dhint{font-size:13px;color:var(--mut);padding:0 16px 14px}
+.viewer{position:absolute;inset:0;z-index:70;background:#000e;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .25s var(--e),visibility 0s linear .25s}
+.viewer.on{opacity:1;visibility:visible;transition:opacity .25s var(--e),visibility 0s}
+.vtop{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}.vtop b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vtop .x{background:#fff2;color:#fff}
+.vdel{color:#ff8a8a;font-weight:600;min-height:44px;padding:0 6px}
+.vbody{display:grid;place-items:center;align-content:center;gap:12px;padding:16px;overflow:auto}.vbody img{max-width:100%;max-height:100%;border-radius:12px;transform:scale(.96);transition:transform .35s var(--e)}.viewer.on .vbody img{transform:none}
+</style>
+<div class="viewer" id="viewer" role="dialog" aria-label="Documento"></div>
 <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -378,7 +394,7 @@ function escrito(o){
  const tit={den:'ALEGACIONES',res:'MOTIVOS',id:'IDENTIFICACIÓN DEL CONDUCTOR'}[S.fase];
  const base={den:'conforme al artículo 95 del Real Decreto Legislativo 6/2015, formulo las siguientes',res:'conforme al artículo 96 del Real Decreto Legislativo 6/2015 y los artículos 123 y 124 de la Ley 39/2015, interpongo RECURSO POTESTATIVO DE REPOSICIÓN con base en los siguientes',id:'atendiendo al requerimiento recibido, formulo la siguiente'}[S.fase];
  const act=active(o),ord=['PRIMERO','SEGUNDO','TERCERO','CUARTO','QUINTO','SEXTO','SÉPTIMO','OCTAVO','NOVENO','DÉCIMO','UNDÉCIMO','DUODÉCIMO'];
- const al=act.map(m=>m.x(o)).filter(Boolean).map((x,i)=>`${ord[i]}.— ${x}`),pr=act.map(m=>m.p).filter(Boolean),v=(x,p)=>x||p;
+ const dl2=cur===S.id?docs:[],al=act.map(m=>m.x(o)).filter(Boolean).map((x,i)=>`${ord[i]}.— ${x}`),pr=act.map(m=>m.p).filter(Boolean),v=(x,p)=>x||p;
  return `A LA ${DIR[S.org||'dgt'].replace(/\[(PROVINCIA|MUNICIPIO)\]/,m=>S.ciudad||m).toUpperCase()}
 
 Expediente n.º: ${v(S.exp,'[N.º EXPEDIENTE]')}
@@ -389,12 +405,15 @@ ${v(S.nom,'[NOMBRE Y APELLIDOS]')}, con DNI ${v(S.dni,'[DNI]')} y domicilio a ef
 ${tit}
 
 ${al.length?al.join('\n\n'):'PRIMERO.— [EXPLICA AQUÍ POR QUÉ NO ESTÁS DE ACUERDO]'}
-${pr.length?`
+${pr.length||dl2.length?`
 PRUEBA
-
+${pr.length?`
 Solicito que se practique y se me dé traslado de la siguiente prueba, y aporto la documentación indicada:
 ${pr.map(p=>'— '+p).join('\n')}
-`:''}
+`:''}${dl2.length?`
+Documentos que acompaño a este escrito:
+${dl2.map((d,i)=>`${i+1}. ${d.name}`).join('\n')}
+`:''}`:''}
 Por lo expuesto,
 
 SOLICITO que se tenga por presentado este escrito, se ${S.fase==='id'?'tenga por cumplido el requerimiento de identificación y se dirija el procedimiento contra el conductor identificado':S.fase==='res'?'estime el recurso, se anule la resolución sancionadora y se archive el expediente sin imposición de sanción':'admitan las alegaciones y la prueba propuesta y se acuerde el archivo del expediente sin imposición de sanción'}.
@@ -413,7 +432,7 @@ const fld=(k,l,type='text',ex='')=>`<div><label for="f-${k}">${l}</label><input 
 const head=(n,q,h)=>`<p class="step">Paso ${n+1} de ${vis().length}</p><h1 class="q">${q}</h1>${h?`<p class="help">${h}</p>`:''}`;
 const dd=d=>iso(addD(today(),-d)),qd=k=>chips(k,[dd(0),dd(1),dd(7)],v=>v===dd(0)?'Hoy':v===dd(1)?'Ayer':'Hace una semana');
 const R={
- org:n=>(SMP&&!S.org?`<button class="banner" data-scan="1"><span class="tile">${CAM}</span><span><b>Ahórrate las preguntas</b><span>Hazle una foto a la carta y lo relleno yo</span></span></button>`:'')+head(n,'¿Quién te ha puesto la multa?','Lo pone en el membrete de la carta.')+opts('org',ORG),
+ org:n=>(!S.org?`<button class="banner" data-scan="1"><span class="tile">${CAM}</span><span><b>Ahórrate las preguntas</b><span>Sube una foto o el PDF de la carta y lo relleno yo</span></span></button>`:'')+head(n,'¿Quién te ha puesto la multa?','Lo pone en el membrete de la carta.')+opts('org',ORG),
  fase:n=>head(n,'¿Qué carta te ha llegado?','Mira el título de la notificación.')+opts('fase',FASE),
  tipo:n=>head(n,'¿Por qué te multan?')+opts('tipo',TIPO),
  fechas:n=>head(n,'Las fechas, y te digo tu plazo','Vienen en la carta.')+
@@ -449,7 +468,7 @@ function live(){const o=calc();$('#bNext').disabled=!ready();
   ga.innerHTML=`<div class="box"><p class="help" style="font-size:14px">Velocidad que cuenta tras restar ${nf(r.mg)} km/h</p><p class="res num" style="color:${r.ok?'var(--ok)':'var(--ink)'}">${nf(r.comp)} km/h</p><div class="track"><div class="mk" style="left:${pos(lim)}%"><span>Límite ${lim}</span></div><div class="mk you" style="left:${pos(r.comp)}%"><span>Tú</span></div></div><p style="font-size:15px">${r.ok?'<b>No superas el límite.</b> Lo pondremos en tu escrito.':`Superas el límite en ${nf(r.exc)} km/h. Mira si la carta usa ${nf(r.comp)} o la velocidad medida (${S.med}): si usa la medida, la multa puede estar mal.`}</p></div>`}}
 const openWiz=(i=0)=>{adv=0;idx=i;dir=1;wRender();$('#wiz').classList.add('on');$('#app').classList.add('modal')};
 const closeWiz=()=>{$('#wiz').classList.remove('on');$('#app').classList.remove('modal');if(S&&S.id){const c=cases.find(x=>x.id===S.id);if(c){S={...c};if($('#det').classList.contains('on'))detRender()}}home()};
-function finish(){if(!S.id){S.id=Date.now();try{localStorage.removeItem('rm-draft-v3')}catch(e){}}const o=calc(),c={...S,dl:o.dl?iso(o.dl):''},i=cases.findIndex(x=>x.id===S.id);if(i>-1)cases[i]=c;else cases.unshift(c);
+function finish(){if(!S.id){S.id=Date.now();try{localStorage.removeItem('rm-draft-v3')}catch(e){}}if(pending.length){const pd2=pending;pending=[];addDocs(S.id,pd2).then(()=>{if(cur===S.id)loadDocs(S.id).then(()=>detRender())})}const o=calc(),c={...S,dl:o.dl?iso(o.dl):''},i=cases.findIndex(x=>x.id===S.id);if(i>-1)cases[i]=c;else cases.unshift(c);
  persist();$('#wiz').classList.remove('on');$('#app').classList.remove('modal');openDet(S.id,'res');toast(i>-1?'Cambios guardados':'Multa guardada');home();list()}
 
 /* foto */
@@ -476,30 +495,95 @@ function clean(j){const o={},en={org:ORG,fase:FASE,tipo:TIPO,radar:RAD},t=iso(to
   o[k]=String(v).trim().slice(0,140)}
  return o}
 function scan(st,extra){const W=$('#wBody');$('#wiz').classList.add('scan');$('#pill').hidden=true;$('#progI').style.width='0%';
- if(st==='pick')W.innerHTML=`<div class="scr"><p class="step">Con foto</p><h1 class="q">Hazle una foto a la carta</h1><p class="help">La leo, relleno todo lo que encuentre y tú solo revisas.</p>
-  <label class="drop"><input type="file" id="ph" accept="image/*" capture="environment" multiple><span class="cam">${CAM}</span><b>Hacer foto o elegir de la galería</b><span>Puedes añadir hasta 3: delante y detrás</span></label>
+ if(st==='pick')W.innerHTML=`<div class="scr"><p class="step">Con foto o PDF</p><h1 class="q">Enséñame la carta</h1><p class="help">La leo, relleno todo lo que encuentre y tú solo revisas.</p>
+  <label class="drop"><input type="file" id="ph" accept="image/*" capture="environment"><span class="cam">${CAM}</span><b>Hacer una foto</b><span>Con la cámara, a la carta en papel</span></label>
+  <label class="drop alt"><input type="file" id="ph2" accept="image/*,application/pdf,.pdf" multiple><span class="cam">${FILEI}</span><b>Elegir foto o PDF</b><span>De la galería o de tus archivos, como el PDF de la DEV. Hasta 3.</span></label>
   <div class="tips"><p>Con buena luz y sin sombras</p><p>Que se vea la carta entera y se lea bien</p><p>Incluye la parte con fechas e importe</p></div>
-  <p class="priv">La foto se envía a Claude solo para leerla y no se guarda. Los datos se quedan en este dispositivo.</p>
+  <p class="priv">${SMP?"La carta se envía a Claude solo para leerla.":"La carta se lee en tu propio móvil, sin enviarla a ningún sitio."} La guardamos en los documentos de tu multa, solo en este dispositivo.</p>
   <button class="link" data-manual="1">Prefiero rellenarlo a mano</button></div>`;
- if(st==='read'){const u=URL.createObjectURL(shots[0]);W.innerHTML=`<div class="scr"><div class="scanbox"><img src="${u}" alt="Tu carta"><span class="scanline"></span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div><p class="stat" id="stat"><span>Leyendo la carta…</span></p>${shots.length>1?`<div class="thumbs" style="justify-content:center">${shots.map(b=>`<img src="${URL.createObjectURL(b)}" alt="">`).join('')}</div>`:''}<button class="link" data-cancelscan="1">Cancelar</button></div>`;
-  const ms=['Leyendo la carta…','Buscando quién la pone…','Buscando las fechas…','Buscando el importe…','Casi está…'];let i=0;clearInterval(scan.t);scan.t=setInterval(()=>{const e=$('#stat');if(!e)return clearInterval(scan.t);i=Math.min(i+1,ms.length-1);e.innerHTML=`<span>${ms[i]}</span>`},1700)}
+ if(st==='loading')W.innerHTML=`<div class="scr"><div class="scanbox" style="display:grid;place-items:center"><span class="cam" style="color:#fff">${FILEI}</span></div><p class="stat"><span>Abriendo la carta…</span></p></div>`;
+ if(st==='read'){const u=shots[0]?URL.createObjectURL(shots[0]):'';W.innerHTML=`<div class="scr"><div class="scanbox">${u?`<img src="${u}" alt="Tu carta">`:""}<span class="scanline"></span><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span></div><p class="stat" id="stat"><span>Leyendo la carta…</span></p>${shots.length>1?`<div class="thumbs" style="justify-content:center">${shots.map(b=>`<img src="${URL.createObjectURL(b)}" alt="">`).join('')}</div>`:''}<button class="link" data-cancelscan="1">Cancelar</button></div>`;
+  const ms=[SMP?'Leyendo la carta…':'Leyendo la carta en tu móvil…','Buscando quién la pone…','Buscando las fechas…','Buscando el importe…','Casi está…'];let i=0;clearInterval(scan.t);scan.t=setInterval(()=>{const e=$('#stat');if(!e)return clearInterval(scan.t);i=Math.min(i+1,ms.length-1);e.innerHTML=`<span>${ms[i]}</span>`},1700)}
  if(st==='review'){const ks=Object.keys(extra),miss=['org','fase','tipo','fInf','imp'].filter(k=>!(k in extra)&&!(k==='imp'&&extra.fase==='id'));
   W.innerHTML=`<div class="scr"><p class="step">He leído ${ks.length} datos</p><h1 class="q">¿Está todo bien?</h1><p class="help">Si algo no cuadra lo cambias en el siguiente paso.</p>
   <div class="grp">${ks.map(k=>`<div class="kv"><span>${LAB[k][0]}</span><b>${esc(LAB[k][1](extra[k]))}</b></div>`).join('')}</div>
   ${miss.length?`<div class="note warn"><p>No he encontrado: ${miss.map(k=>LAB[k][0].toLowerCase()).join(', ')}. Te lo pregunto ahora.</p></div>`:''}
-  <button class="btn pri" data-okscan="1">Todo bien, seguir</button><button class="link" data-scan="1">Repetir la foto</button></div>`}
+  <button class="btn pri" data-okscan="1">Todo bien, seguir</button>${pending.length?`<p class="priv" style="text-align:center">La carta se guardará en los documentos de esta multa.</p>`:''}<button class="link" data-scan="1">Repetir</button></div>`}
  if(st==='err')W.innerHTML=`<div class="scr"><h1 class="q">${esc(extra.t)}</h1><p class="help">${esc(extra.d)}</p><button class="btn pri" data-scan="1">Probar otra foto</button><button class="link" data-manual="1">Rellenar a mano</button></div>`;
  W.scrollTop=0}
-async function read(files){shots=[];for(const f of [...files].slice(0,3)){try{shots.push(await shrink(f))}catch(e){}}
- if(!shots.length)return scan('err',{t:'No he podido abrir la foto',d:'Prueba con otra imagen en JPG o PNG.'});
+async function read(files){shots=[];pending=[];let txt='';
+ const fs=[...files].slice(0,3);scan('loading');
+ for(const f of fs){try{
+  if(isPdf(f)){if(f.size>15e6)continue;const r=await pdfRead(f);txt+=r.text+'\n';if(r.img)shots.push(r.img);pending.push({name:f.name||'carta.pdf',type:'application/pdf',blob:f,thumb:r.img?await thumbOf(r.img):''})}
+  else{const b=await shrink(f);shots.push(b);pending.push({name:f.name&&!/^image\./.test(f.name)?f.name:'carta.jpg',type:'image/jpeg',blob:b,thumb:await thumbOf(b)})}}catch(e){}}
+ if(!shots.length&&!txt.trim())return scan('err',{t:'No he podido abrir el archivo',d:'Prueba con una foto en JPG o PNG, o con un PDF.'});
  scan('read');scanCtl=new AbortController();
- try{const j=await SMP.json(PROMPT,{images:shots,signal:scanCtl.signal,modelTier:'default'});clearInterval(scan.t);
+ try{let j;const useTxt=txt.replace(/\s+/g,' ').trim().length>150;
+  if(SMP)j=await SMP.json(useTxt?PROMPT+'\n\nTexto de la carta (sacado del PDF):\n'+txt.slice(0,12000):PROMPT,{images:useTxt?undefined:shots,signal:scanCtl.signal,modelTier:'default'});
+  else{if(!useTxt)txt=await ocr(shots);if(scanCtl.signal.aborted)throw{name:'AbortError'};j=parseCarta(txt)}
+  clearInterval(scan.t);
   if(j&&j.noMulta)return scan('err',{t:'Esto no parece una multa',d:'Haz la foto a la carta de la multa, entera y con buena luz.'});
-  const x=clean(j);if(Object.keys(x).length<2)return scan('err',{t:'No he podido leerla bien',d:'Prueba con más luz, más cerca o con la carta recta.'});
+  const x=clean(j);if(Object.keys(x).length<2)return scan('err',{t:'No he podido leerla bien',d:'Prueba con más luz, más cerca y con la carta recta, o sube el PDF si lo tienes.'});
   S={...NEW(),...x,foto:true};if(x.imp||x.pts)S.grav='';scan('review',x)}
- catch(e){clearInterval(scan.t);if(e?.name==='AbortError')return scan('pick');
+ catch(e){clearInterval(scan.t);if(e?.name==='AbortError')return scan('pick');if(e?.code==='offline')return scan('err',{t:'Necesito internet una vez',d:'La primera lectura de fotos descarga el lector. Conéctate y vuelve a probar, o sube el PDF.'});
   scan('err',e?.code==='not_granted'?{t:'Sin permiso para leer la foto',d:'Puedes rellenarlo a mano en dos minutos.'}:e?.code==='rate_limited'?{t:'Demasiadas fotos seguidas',d:'Espera un momento y vuelve a probar.'}:{t:'No he podido leerla',d:'Prueba otra vez o rellénalo a mano.'})}}
-function openScan(){S=NEW();$('#wiz').classList.add('on');$('#app').classList.add('modal');scan('pick')}
+/* lectura sin Claude */
+const FILEI='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg>';
+const isPdf=f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name||'');
+const loadJS=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
+const PDFV='3.11.174',PDFCDN=`https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${PDFV}/`;
+async function pdfLib(){if(window.pdfjsLib)return pdfjsLib;let base='vendor/pdf/';try{await loadJS(base+'pdf.min.js')}catch(e){base=PDFCDN;try{await loadJS(base+'pdf.min.js')}catch(e2){throw{code:'offline'}}}pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';return pdfjsLib}
+async function pdfRead(f){const L=await pdfLib(),doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let text='';
+ for(let i=1;i<=Math.min(doc.numPages,4);i++){const pg=await doc.getPage(i),c=await pg.getTextContent();let y=null;for(const it of c.items){if(y!==null&&Math.abs(it.transform[5]-y)>3)text+='\n';text+=it.str+' ';y=it.transform[5]}text+='\n'}
+ const p1=await doc.getPage(1),vp=p1.getViewport({scale:1}),k=Math.min(2.2,1600/vp.width),v2=p1.getViewport({scale:k}),cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;await p1.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;
+ const img=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return{text,img,pages:doc.numPages}}
+async function ocr(blobs){let T=window.Tesseract,opt={};const local=await fetch('vendor/tess/worker.min.js',{method:'HEAD'}).then(r=>r.ok).catch(()=>false);
+ if(!T){try{await loadJS(local?'vendor/tess/tesseract.min.js':'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');T=window.Tesseract}catch(e){throw{code:'offline'}}}
+ if(local)opt={workerPath:'vendor/tess/worker.min.js',corePath:'vendor/tess/core',langPath:'vendor/tess/lang',gzip:true};
+ const st=$('#stat');opt.logger=m=>{if(m.status==='recognizing text'&&$('#stat'))$('#stat').innerHTML=`<span>Leyendo el texto… ${Math.round(m.progress*100)} %</span>`};
+ clearInterval(scan.t);if(st)st.innerHTML='<span>Preparando el lector…</span>';
+ let w;try{w=await T.createWorker('spa',1,opt)}catch(e){throw{code:'offline'}}
+ let out='';try{for(const b of blobs){if(scanCtl?.signal.aborted)break;const r=await w.recognize(b);out+=r.data.text+'\n'}}finally{w.terminate()}return out}
+const ESNUM=s=>parseFloat(String(s).replace(/\.(?=\d{3}\b)/g,'').replace(',','.'));
+function fecha(t){const m=t.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(!m)return null;let y=+m[3];if(y<100)y+=2000;const d=new Date(y,m[2]-1,+m[1]);return isNaN(d)||d.getDate()!=+m[1]?null:iso(d)}
+function parseCarta(raw){const t=raw.replace(/[|]/g,'I').replace(/[ \t]+/g,' '),low=t.toLowerCase(),o={};
+ const near=(re,src=t)=>{const m=src.match(re);return m?m[1]:null};
+ if(!/(multa|denuncia|sanci[oó]n|infracci[oó]n|tr[aá]fico|expediente)/i.test(t))return{noMulta:true};
+ o.org=/servei catal|tr[aà]nsit|gobierno vasco|eusko/i.test(t)?'ccaa':/ayuntamiento|ajuntament|polic[ií]a (local|municipal)|ordenanza/i.test(t)?'ayto':/direcci[oó]n general de tr[aá]fico|jefatura (provincial )?de tr[aá]fico|guardia civil|\bdgt\b/i.test(t)?'dgt':null;
+ o.fase=/identificaci[oó]n del conductor|identifique al conductor|requerimiento de identificaci/i.test(t)?'id':/resoluci[oó]n sancionadora|se resuelve|resoluci[oó]n del expediente|sanci[oó]n firme/i.test(t)?'res':/denuncia|bolet[ií]n/i.test(t)?'den':null;
+ o.tipo=/velocidad|cinem[oó]metro|radar|km\/h/i.test(t)?'vel':/zona de bajas emisiones|\bzbe\b|distintivo ambiental/i.test(t)?'zbe':/estacion|aparca|\bora\b|zona azul|zona verde|ticket|tique|vado/i.test(t)?'ora':/sem[aá]foro|luz roja|se[ñn]al de stop|\bstop\b/i.test(t)?'sem':/tel[eé]fono|m[oó]vil|cintur[oó]n|casco|auricular/i.test(t)?'mov':'otra';
+ const fi=near(/(?:fecha (?:de la )?(?:infracci[oó]n|denuncia|de los hechos)|fecha y hora|fecha)[^0-9]{0,25}(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})/i);o.fInf=fecha(fi||t);
+ if(o.fase==='res'){const fr=near(/(?:fecha (?:de la )?resoluci[oó]n|resuelto el|en [A-ZÁÉÍÓÚa-záéíóú ]+,? a)[^0-9]{0,25}(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})/i);if(fr)o.fRes=fecha(fr)}
+ const im=near(/(?:importe|cuant[ií]a|multa|sanci[oó]n)[^0-9]{0,40}(\d{1,4}(?:[.,]\d{2})?)\s*(?:€|euros|eur\b)/i)||near(/(\d{2,4}(?:[.,]\d{2})?)\s*(?:€|euros)/i);if(im)o.imp=ESNUM(im);
+ const pt=near(/(\d)\s*puntos/i);o.pts=/sin (?:detracci[oó]n|p[eé]rdida) de puntos|0 puntos/i.test(t)?0:pt?+pt:null;
+ if(o.tipo==='vel'){o.lim=+near(/(?:limitad[ao](?: la velocidad)? a|l[ií]mite(?: de velocidad)?(?: de)?|velocidad (?:m[aá]xima|permitida|limitada)(?: de| a)?)[^0-9]{0,20}(\d{2,3})/i)||null;o.med=+near(/(?:captada|medida|registrada|detectada|circula(?:r|ba|ndo)? a|velocidad del veh[ií]culo|a una velocidad de)[^0-9]{0,15}(\d{2,3})/i)||null;
+  const kmh=[...t.matchAll(/(\d{2,3})\s*km\s*\/?\s*h/gi)].map(m=>+m[1]);if(kmh.length>=2){if(!o.med)o.med=Math.max(...kmh);if(!o.lim)o.lim=Math.min(...kmh)}if(o.lim&&o.med&&o.lim>o.med)[o.lim,o.med]=[o.med,o.lim];
+  o.radar=/tramo/i.test(t)?'tramo':/(veh[ií]culo|cinem[oó]metro) en movimiento|m[oó]vil|helic[oó]ptero/i.test(low)?'movil':/fijo|est[aá]tico|tr[ií]pode/i.test(t)?'fijo':null}
+ o.exp=near(/(?:n[º°o.]?\s*(?:de\s*)?expediente|expediente\s*n[º°o.]?|bolet[ií]n\s*n[º°o.]?)\s*:?\s*([A-Z0-9][A-Z0-9.\-\/]{4,24})/i);
+ o.mat=near(/\b(\d{4}\s?-?\s?[BCDFGHJKLMNPRSTVWXYZ]{3})\b/)||near(/\b([A-Z]{1,2}\s?-?\d{4}\s?-?[A-Z]{1,2})\b/);if(o.mat)o.mat=o.mat.replace(/[\s-]/g,' ').replace(/\s+/g,' ');
+ o.dni=near(/\b(\d{8}\s?-?[A-HJ-NP-TV-Z])\b/)||near(/\b([XYZ]\d{7}[A-Z])\b/);
+ o.ciudad=near(/jefatura (?:provincial|local) de tr[aá]fico de ([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/i)||near(/ayuntamiento de ([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?: (?:de )?[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/);
+ o.pre=near(/((?:art(?:[ií]culo|\.)\s*\d+[\.\d]*\s*(?:,?\s*(?:apartado|ap\.?)\s*\d+)?\s*(?:del?\s*)?(?:RGC|RGCir|Reglamento General de Circulaci[oó]n|LSV|TRLTSV|Ley de Tr[aá]fico|Ordenanza)))/i);
+ o.lug=near(/(?:lugar(?: de la (?:infracci[oó]n|denuncia))?|v[ií]a)\s*:?\s*([^\n]{4,60})/i);if(o.lug)o.lug=o.lug.replace(/\s+(?:fecha|hora|matr[ií]cula).*$/i,'').trim();
+ return o}
+/* documentos de cada multa */
+const DB=(()=>{let p;const open=()=>p||(p=new Promise((ok,ko)=>{try{const r=indexedDB.open('desmulta',1);r.onupgradeneeded=()=>{const st=r.result.createObjectStore('docs',{keyPath:'id'});st.createIndex('caso','caso')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}catch(e){ko(e)}}));
+ const go=async(m,f)=>{const db=await open();return new Promise((ok,ko)=>{const t=db.transaction('docs',m),q=f(t.objectStore('docs'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)})};
+ return{put:d=>go('readwrite',st=>st.put(d)),del:id=>go('readwrite',st=>st.delete(id)),list:caso=>go('readonly',st=>st.index('caso').getAll(caso)),clear:caso=>DB.list(caso).then(a=>Promise.all(a.map(d=>DB.del(d.id))))}})();
+let pending=[],docs=[];
+async function thumbOf(b){try{const bm=await createImageBitmap(b),k=240/Math.max(bm.width,bm.height),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return''}}
+async function addDocs(caso,list){let n=0;for(const d of list){try{await DB.put({id:Date.now()+Math.random(),caso,name:d.name,type:d.type,blob:d.blob,thumb:d.thumb||'',date:Date.now()});n++}catch(e){}}return n}
+async function loadDocs(caso){try{docs=(await DB.list(caso)).sort((a,b)=>a.date-b.date)}catch(e){docs=[]}}
+async function fromFiles(files){const out=[];for(const f of [...files].slice(0,6)){try{if(isPdf(f)){if(f.size>15e6){toast('Ese PDF pesa demasiado (máx. 15 MB)');continue}let th='';try{const r=await pdfRead(f);th=r.img?await thumbOf(r.img):''}catch(e){}out.push({name:f.name||'documento.pdf',type:'application/pdf',blob:f,thumb:th})}else{const b=await shrink(f);out.push({name:/^image\./.test(f.name||'')||!f.name?'foto.jpg':f.name,type:'image/jpeg',blob:b,thumb:await thumbOf(b)})}}catch(e){}}return out}
+function docsHtml(){return`<p class="sec">Pruebas y documentos</p><div class="grp"><div class="docs stg">${docs.map(d=>`<button class="doc" data-doc="${d.id}" aria-label="Ver ${esc(d.name)}">${d.thumb?`<img src="${d.thumb}" alt="">`:`<span class="pdfi">PDF</span>`}<span>${esc(d.name)}</span></button>`).join('')}
+ <label class="dadd"><input type="file" accept="image/*" capture="environment" data-adddoc="1"><span>${sv('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/>',24)}</span>Foto</label>
+ <label class="dadd"><input type="file" accept="image/*,application/pdf,.pdf" multiple data-adddoc="1"><span>${sv('<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/>',24)}</span>Archivo</label></div>
+ <p class="dhint">${docs.length?`${docs.length} ${docs.length===1?'documento':'documentos'}. Se citan en tu escrito como pruebas.`:'Añade fotos de la señal, tiques, el contrato de venta o el PDF de la multa. Se citan en tu escrito.'}</p></div>`}
+function viewDoc(id){const d=docs.find(x=>x.id==id);if(!d)return;const u=URL.createObjectURL(d.blob),v=$('#viewer');
+ v.innerHTML=`<div class="vtop"><button class="x" data-vclose="1" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><b>${esc(d.name)}</b><button class="vdel" data-vdel="${d.id}">Quitar</button></div><div class="vbody">${d.type==='application/pdf'?(d.thumb?`<img src="${d.thumb}" alt="" style="max-width:240px"><p>Documento PDF</p>`:'<span class="pdfi big">PDF</span><p>Documento PDF</p>'):`<img src="${u}" alt="${esc(d.name)}">`}</div>`;
+ v.classList.add('on')}
+
+function openScan(){pending=[];S=NEW();$('#wiz').classList.add('on');$('#app').classList.add('modal');scan('pick')}
 
 /* DGT */
 const DG='https://sede.dgt.gob.es/es/multas/';
@@ -519,7 +603,7 @@ function dgrid(){$('#dgrid').innerHTML=[['teu','Multas en el Tablón','Busca por
 
 /* ficha */
 function closeDet(){$('#det').classList.remove('on');$('#app').classList.remove('pushed');home();list()}
-function openDet(id,tab){const c=cases.find(x=>x.id===id);if(!c)return;cur=id;S={...c};dsel=tab||'res';$('#dTitle').textContent=TIPO[S.tipo]?.[0]||'Multa';detRender(true);$('#det').classList.add('on');$('#app').classList.add('pushed')}
+function openDet(id,tab){const c=cases.find(x=>x.id===id);if(!c)return;cur=id;S={...c};dsel=tab||'res';$('#dTitle').textContent=TIPO[S.tipo]?.[0]||'Multa';docs=[];detRender(true);loadDocs(id).then(()=>{if(cur===id)detRender()});$('#det').classList.add('on');$('#app').classList.add('pushed')}
 function detRender(full){const o=calc(),sc=score(o),imp=+S.imp||0,n=o.dl?days(o.dl):null;
  const tabs=[['res','Resumen'],['esc','Escrito'],['pre','Presentar']],ti=tabs.findIndex(t=>t[0]===dsel);
  const seg=`<div class="seg" role="tablist"><i style="width:calc((100% - 6px)/3);transform:translateX(${ti*100}%)"></i>${tabs.map(([k,l])=>`<button role="tab" data-dt="${k}" aria-selected="${k===dsel}">${l}</button>`).join('')}</div>`;
@@ -533,7 +617,7 @@ function detRender(full){const o=calc(),sc=score(o),imp=+S.imp||0,n=o.dl?days(o.
   ${S.fase!=='id'?`<div><p style="font-size:13px;opacity:.85;margin-bottom:6px">Fuerza de tus motivos</p><div class="meter">${[1,2,3].map(i=>`<i class="${sc>=i?'on':''}"></i>`).join('')}</div></div>`:''}
   ${o.dl?`<p style="font-weight:600;font-size:16px">${n<0?'El plazo terminó el':'Tienes hasta el'} ${fmt(o.dl)}</p>`:''}</div>
   ${o.dl&&n<0?`<div class="note bad" style="margin-top:12px"><p>El plazo ya ha pasado. Revisa las fechas o consulta con un abogado: quizá aún puedas recurrir la siguiente fase.</p></div>`:''}
-  <p class="sec">Tus argumentos</p><div class="grp stg">${ms.length?ms.map(m=>`<div class="li"><span class="d ${m.auto?'ok':''}"></span><div><b>${m.t}</b>${m.auto?`<p>${esc(m.d(o))}</p>`:''}</div></div>`).join(''):'<div class="li"><div><b>Aún no hay argumentos</b><p>Toca «Preguntas» abajo para añadirlos.</p></div></div>'}</div>
+  ${docsHtml()}<p class="sec">Tus argumentos</p><div class="grp stg">${ms.length?ms.map(m=>`<div class="li"><span class="d ${m.auto?'ok':''}"></span><div><b>${m.t}</b>${m.auto?`<p>${esc(m.d(o))}</p>`:''}</div></div>`).join(''):'<div class="li"><div><b>Aún no hay argumentos</b><p>Toca «Preguntas» abajo para añadirlos.</p></div></div>'}</div>
   ${S.fase!=='id'&&imp?`<p class="sec">Pagar o recurrir</p><div class="grp"><div class="cmp"><div><span>Pagar ${S.fase==='den'?'con descuento':'ahora'}: <b class="num">${nf(S.fase==='den'?imp/2:imp)} €</b></span><i class="g" style="width:${S.fase==='den'?50:100}%"></i></div><div><span>Recurrir: 0 € si ganas · <b class="num">${nf(imp)} €</b> si pierdes</span><i style="width:100%"></i></div></div></div>`:''}
   ${dgtBlock(o)}
   <p class="sec">Fechas</p><div class="grp">${[['Infracción',fmtC(pd(S.fInf))],['Denuncia recibida',fmtC(pd(S.fNot))],S.fase==='res'?['Sanción recibida',fmtC(pd(S.fRes))]:null,o.dl?['Fin del plazo',fmtC(o.dl)]:null,o.pay?['Pagar sin recargo, hasta',fmtC(o.pay)]:null,o.cont?['Juzgado, hasta (sin agosto)',fmtC(o.cont)]:null].filter(Boolean).map(([a,c])=>`<div class="kv"><span>${a}</span><b class="num">${c}</b></div>`).join('')}</div>
@@ -573,13 +657,16 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);let x;
  if(x=c('[data-cp]')){const v=x.dataset.cp;navigator.clipboard?.writeText(v).then(()=>toast(v.length>60?'Escrito copiado: pégalo en la sede':'Expediente copiado'),()=>{});return}
  if(x=c('[data-tab]')){tab(x.dataset.tab);return}
- if(c('[data-scan]')){if(SMP)openScan();return}
+ if(c('[data-scan]')){openScan();return}
  if(c('[data-manual]')){S=NEW();openWiz(0);return}
  if(c('[data-cancelscan]')){scanCtl?.abort();return}
  if(c('[data-okscan]')){let f=0;const st=vis();for(let i=0;i<st.length;i++){idx=i;f=i;if(!ready())break}openWiz(f);return}
  if(c('[data-new]')){S=NEW();openWiz(0);return}
  if(c('#goDraft')){S=ld('rm-draft-v3',NEW());let f=0;const st=vis();for(let i=0;i<st.length;i++){idx=i;f=i;if(!ready())break}openWiz(f);return}
  if(x=c('[data-open]')){openDet(+x.dataset.open);return}
+ if(x=c('[data-doc]')){viewDoc(x.dataset.doc);return}
+ if(c('[data-vclose]')||t.id==='viewer'){$('#viewer').classList.remove('on');return}
+ if(x=c('[data-vdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='¿Seguro?';return}await DB.del(+x.dataset.vdel);$('#viewer').classList.remove('on');await loadDocs(cur);detRender();toast('Documento quitado');return}
  if(x=c('[data-pick]')){const k=x.dataset.pick;S[k]=x.dataset.v;if(k==='imp'||k==='pts')S.grav='';x.parentNode.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===x));const inp=$('#f-'+k);if(inp)inp.value=S[k];live();persist();buzz();if(!x.dataset.stay&&ready()&&!adv){adv=1;setTimeout(()=>{adv=0;dir=1;idx++;wRender()},280)}return}
  if(x=c('[data-yn]')){const id=x.dataset.yn,y=x.dataset.v==='1';S.yes=y?[...new Set([...S.yes,id])]:S.yes.filter(v=>v!==id);const b=x.closest('.y');b.classList.toggle('si',y);b.querySelectorAll('[data-yn]').forEach(v=>v.setAttribute('aria-pressed',v===x));persist();return}
  if(x=c('[data-inc]')){S.med=String(Math.max(0,(+S.med||+S.lim||50)+(+x.dataset.inc)));$('#f-med').value=S.med;live();persist();return}
@@ -591,10 +678,11 @@ document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);l
  if(c('#wClose')){scanCtl?.abort();clearInterval(scan.t);$('#wiz').classList.remove('scan');closeWiz();if(!S.id&&S.org)toast('Guardada como borrador');return}
  if(c('#dBack')){closeDet();return}
  if(x=c('#bDel')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='Toca otra vez para borrarla';setTimeout(()=>{if(x.isConnected){delete x.dataset.sure;x.textContent='Borrar esta multa'}},3000);return}
-  cases=cases.filter(v=>v.id!==cur);persist();closeDet();toast('Multa borrada');return}
+  DB.clear(cur).catch(()=>{});cases=cases.filter(v=>v.id!==cur);persist();closeDet();toast('Multa borrada');return}
  if(c('#bCopy')){const txt=$('#paper').textContent;try{await navigator.clipboard.writeText(txt);toast('Escrito copiado')}catch(err){const r=document.createRange();r.selectNodeContents($('#paper'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Seleccionado: mantén pulsado y copia')}return}
 });
-document.addEventListener('change',e=>{if(e.target.id==='ph'&&e.target.files.length)read(e.target.files)});
+document.addEventListener('change',async e=>{const t=e.target;if((t.id==='ph'||t.id==='ph2')&&t.files.length){read(t.files);return}
+ if(t.dataset.adddoc&&t.files.length){const caso=cur;toast('Añadiendo…');const l=await fromFiles(t.files);const n=await addDocs(caso,l);t.value='';await loadDocs(caso);if(cur===caso)detRender();toast(n?(n===1?'Documento añadido':n+' documentos añadidos'):'No se ha podido añadir')}});
 document.addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;S[k]=e.target.value;if(k==='imp')S.grav='';
  e.target.closest('.box')?.querySelectorAll(`[data-pick="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S[k]));live();persist()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#wiz').classList.contains('on'))closeWiz();else if($('#det').classList.contains('on'))closeDet()}
