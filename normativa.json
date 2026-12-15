@@ -33,6 +33,16 @@
   "novedades": [
     {
       "fecha": "2026-12-15",
+      "titulo": "Radar automático: comprueba que haya dos fotos distintas",
+      "resumen": "La norma exige dos fotos tomadas en momentos distintos cuando el radar funciona sin operador y no puede seguir al vehículo. Si la segunda es solo una ampliación de la primera, puedes alegarlo, aunque no garantiza que se anule la multa.",
+      "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2020-2573",
+      "fuente": "BOE-A-2020-2573",
+      "afecta": [
+        "vel"
+      ]
+    },
+    {
+      "fecha": "2026-12-15",
       "titulo": "Patinetes sin certificar: prohibidos desde el 22 de enero de 2027",
       "resumen": "Los patinetes (VMP) vendidos antes del 22-01-2024 sin certificado no podrán circular desde el 22-01-2027, aunque tengan seguro e inscripción. Si te denuncian antes por no tener certificado, puedes alegar que el periodo transitorio sigue abierto.",
       "enlace": "https://www.interior.gob.es/opencms/es/detalle/articulo/La-moratoria-para-circular-con-un-VMP-sin-certificacion-finaliza-el-22-de-enero/",
