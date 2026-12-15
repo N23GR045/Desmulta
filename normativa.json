@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-15",
   "revisado_por": "Vigía de leyes de tráfico (BOE y DGT)",
   "fuentes": [
     {"nombre": "Ley de Tráfico (RDL 6/2015), versión consolidada", "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722"},
@@ -30,5 +30,29 @@
     "tramo": [3, 0.03],
     "nose": [3, 0.03]
   },
-  "novedades": []
+  "novedades": [
+    {
+      "fecha": "2026-12-15",
+      "titulo": "Patinetes sin certificar: prohibidos desde el 22 de enero de 2027",
+      "resumen": "Los patinetes (VMP) vendidos antes del 22-01-2024 sin certificado no podrán circular desde el 22-01-2027, aunque tengan seguro e inscripción. Si te denuncian antes por no tener certificado, puedes alegar que el periodo transitorio sigue abierto.",
+      "enlace": "https://www.interior.gob.es/opencms/es/detalle/articulo/La-moratoria-para-circular-con-un-VMP-sin-certificacion-finaliza-el-22-de-enero/",
+      "fuente": "DGT",
+      "afecta": [
+        "otra"
+      ]
+    },
+    {
+      "fecha": "2026-12-15",
+      "titulo": "Reglamento de Circulación reformado desde el 1 de octubre de 2026",
+      "resumen": "Cambian artículos de aparcamiento (el 93 desaparece y pasa al 156), zonas de bajas emisiones, casco y cinturón. Comprueba que el artículo de tu denuncia estaba vigente el día de los hechos; los plazos para recurrir no cambian.",
+      "enlace": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13889",
+      "fuente": "BOE-A-2026-13889",
+      "afecta": [
+        "ora",
+        "zbe",
+        "mov",
+        "otra"
+      ]
+    }
+  ]
 }
