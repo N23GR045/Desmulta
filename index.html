@@ -338,6 +338,36 @@ details[open] summary::after{transform:rotate(225deg)}details p{padding:0 16px 1
 .mx .chip{justify-self:start;min-height:38px;font-size:14px}.rk{font-size:13px;color:var(--mut)}
 </style>
 <style>
+.hero2{margin:4px 16px 0;padding:18px;border-radius:26px;color:#fff;display:grid;gap:12px;position:relative;overflow:hidden;background:var(--hb,#0b4f8f);animation:up .5s var(--e) both}
+.hero2::after{content:"";position:absolute;inset:auto -30% -60% auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(#ffffff22,transparent 70%);pointer-events:none}
+.hero2.recurrir{--hb:linear-gradient(150deg,#0b4f8f,#06315a)}.hero2.dudoso{--hb:linear-gradient(150deg,#8a5a00,#5c3c00)}.hero2.pagar{--hb:linear-gradient(150deg,#a30a08,#6b0605)}.hero2.id{--hb:linear-gradient(150deg,#3c4a5c,#232c38)}
+.hmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;opacity:.9}
+.hdays{margin-left:auto;padding:4px 10px;border-radius:99px;background:#ffffff26;font-weight:700;font-variant-numeric:tabular-nums}.hdays.soon{background:var(--yel);color:#1a1300}.hdays.late{background:#fff;color:#a30a08}
+.hmain{display:flex;gap:10px;align-items:center;justify-content:space-between}.hmain small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.hmain h2{font-family:Spectral,Georgia,serif;font-size:27px;line-height:1.08;margin-top:4px;text-wrap:balance}
+.gauge2{position:relative;flex:none;display:grid;justify-items:center;width:132px}.gauge2 strong{position:absolute;top:34px;font:700 34px/1 Inter,system-ui;font-variant-numeric:tabular-nums}.gauge2 strong small{font-size:16px;opacity:.8}.gauge2>span{font-size:12px;opacity:.8;margin-top:-4px}
+.gfill{animation:gz 1.1s var(--e) .15s both}@keyframes gz{from{stroke-dashoffset:var(--arc)}}
+.hsum{font-size:15.5px;line-height:1.45;opacity:.95}.hpz{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600}
+.hcta{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.hcta .btn{flex:1;min-width:140px;min-height:48px;border-radius:14px;font-weight:700;display:grid;place-items:center;text-decoration:none;text-align:center}
+.hb1{background:var(--yel)!important;color:#1a1300!important}.hb2{background:#ffffff22!important;color:#fff!important}
+.bal{margin:14px 16px 0;padding:10px 12px 14px;border-radius:22px;background:var(--sf);border:1px solid var(--line)}
+.bal svg{display:block;max-width:360px;margin:0 auto;overflow:visible}.bt{font:700 13px Inter,system-ui}
+.beam{transform-box:view-box;transform-origin:160px 62px;transform:rotate(var(--a));animation:tilt 1.3s cubic-bezier(.34,1.4,.5,1) .2s both}
+.pan{transform-box:view-box;transform:rotate(var(--a));animation:tilt2 1.3s cubic-bezier(.34,1.4,.5,1) .2s both}.pl{transform-origin:48px 62px}.pr{transform-origin:272px 62px}
+@keyframes tilt{from{transform:rotate(0)}}@keyframes tilt2{from{transform:rotate(0)}}
+.bcap{text-align:center;font-weight:600;font-size:15px;margin-top:4px}.bcap span{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.mej{display:flex;gap:14px;align-items:center;width:100%;padding:14px 16px;text-align:left;border-top:1px solid var(--line)}.mej:first-child{border-top:0}
+.mej .mi{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 14%,var(--sf2));color:var(--ok);font:800 18px Inter,system-ui}.mej .mi small{font-size:11px}
+.mej .mt b{display:block;font-size:16px}.mej .mt span{font-size:14px;color:var(--mut);line-height:1.35}
+@media (hover:hover){.mej:hover{background:var(--sf2)}}.mej:active{transform:scale(.985)}
+.vb{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;margin-top:4px}.vb::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.vb.recurrir{color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,transparent)}.vb.dudoso{color:#b07300;background:#f7b50026}.vb.pagar{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.vb.id{color:var(--mut);background:var(--sf2)}
+.urg .vb{background:#ffffff26;color:#fff}
+.live{position:sticky;top:0;z-index:2;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--sf);border:1px solid var(--line);display:grid;gap:8px;box-shadow:0 6px 18px #0000000f}
+.live .lt{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.live .lt b{font-variant-numeric:tabular-nums;transition:color .3s}
+.live .lb{height:8px;border-radius:4px;background:var(--sf2);overflow:hidden}.live .lb i{display:block;height:100%;border-radius:4px;background:var(--acc);transform-origin:left;transition:transform .55s var(--e),background .3s}
+.live .lv{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.beam,.pan,.gfill{animation:none}}
 .lver{margin:14px 16px 4px;padding:16px;border-radius:18px;color:#fff;display:grid;gap:10px;animation:up .45s var(--e) both}
 .lver.ok{--vc:#0f7b4a;background:var(--vc)}.lver.warn{--vc:#8a5d00;background:var(--vc)}.lver.bad{--vc:#a3261c;background:var(--vc)}
 .lvh{display:flex;justify-content:space-between;align-items:center;gap:12px}.lvh small{display:block;font-size:12px;opacity:.85;letter-spacing:.02em}.lvh b{font-family:Spectral,Georgia,serif;font-size:26px;font-weight:500;line-height:1.1}
@@ -515,7 +545,7 @@ const R={
   `<div class="box"><label>Límite de la vía</label>${chips('lim',[30,50,60,80,90,100,120])}</div>
   <div class="box"><label for="f-med">Velocidad que pone la multa</label><div class="stepper"><button data-inc="-1" aria-label="Menos">−</button><input id="f-med" data-f="med" type="number" inputmode="numeric" value="${esc(S.med)}" placeholder="km/h"><button data-inc="1" aria-label="Más">+</button></div></div>
   <div><label>Tipo de radar</label>${opts('radar',RAD,1)}</div><div id="gauge"></div>`,
- mot:n=>{const o=calc(),au=MOT.filter(m=>m.auto&&m.auto(o)),qs=MOT.filter(m=>m.q&&m.ok());return head(n,'¿Te pasa alguna de estas cosas?','Cada «sí» es un argumento más en tu escrito.')+
+ mot:n=>{const o=calc(),au=MOT.filter(m=>m.auto&&m.auto(o)),qs=MOT.filter(m=>m.q&&m.ok());return head(n,'¿Te pasa alguna de estas cosas?','Cada «sí» es un argumento más en tu escrito.')+liveHtml()+
   au.map(m=>`<div class="found"><strong>Lo hemos encontrado: ${m.t.toLowerCase()}</strong><p>${esc(m.d(o))}</p></div>`).join('')+
   qs.map(m=>{const y=S.yes.includes(m.id);return`<div class="y ${y?'si':''}"><p>${m.q}<small>${m.h}</small></p><div class="chips"><button class="chip" data-yn="${m.id}" data-v="1" aria-pressed="${y}">Sí</button><button class="chip" data-yn="${m.id}" data-v="0" aria-pressed="${!y}">No</button></div></div>`}).join('')},
  datos:n=>head(n,'Tus datos para el escrito','Se quedan solo en este dispositivo. Puedes saltarlo y rellenarlo después.')+
@@ -676,9 +706,8 @@ function completar(a,o){const imp=+S.imp||0,pts=+S.pts||0,n=o.dl?days(o.dl):null
  return a}
 function relevantes(){const t=S.tipo,f=S.fase;return (NORM.novedades||[]).filter(n=>!n.afecta||!n.afecta.length||n.afecta.some(a=>a==='todas'||a===t||a===f))}
 const item=(x,ok)=>`<li class="${ok?'si':'no'}"><span class="ico">${ok?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'}</span><div><b>${esc(x.titulo)}</b>${x.fuerza?`<span class="fz ${x.fuerza}">${FZ[x.fuerza]?.[0]||''}</span>`:''}${x.detalle?`<p>${esc(x.detalle)}</p>`:''}${x.articulo?`<em>${esc(x.articulo)}</em>`:''}</div></li>`;
-function legalHtml(){const o=calc(),a=S.analisis?.via==='claude'?completar({...S.analisis},o):analizarLocal(o),rel=relevantes(),e=a.economia,imp=+S.imp||0,v=VER[a.veredicto]||VER.dudoso,mx=Math.max(e.pagarAhora,e.esperado,e.siPierdes,1);
- return`<p class="sec">Análisis de tu multa</p><div class="grp lg">
- <div class="lver ${v[1]}"><div class="lvh"><div><small>Dictamen</small><b>${v[0]}</b></div><div class="lring" style="--p:${a.confianza}"><span>${a.confianza}<small>%</small></span></div></div><p>${esc(a.resumen)}</p>${a.plazo?`<p class="lpz">${sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',16)}${esc(a.plazo)}</p>`:''}</div>
+function legalHtml(A0){const o=calc(),a=A0||getA(o),rel=relevantes(),e=a.economia,imp=+S.imp||0,v=VER[a.veredicto]||VER.dudoso,mx=Math.max(e.pagarAhora,e.esperado,e.siPierdes,1);
+ return`<p class="sec">Los argumentos</p><div class="grp lg">
  ${S.fase!=='id'?`<div class="lcols"><div><h4 class="hsi">Por qué sí recurrir <span>${a.aFavor.length}</span></h4><ul class="lst">${a.aFavor.length?a.aFavor.map(x=>item(x,1)).join(''):'<li class="vac">Ningún motivo por ahora. Responde a las preguntas o añade pruebas.</li>'}</ul></div>
  <div><h4 class="hno">Por qué no recurrir <span>${a.enContra.length}</span></h4><ul class="lst">${a.enContra.length?a.enContra.map(x=>item(x,0)).join(''):'<li class="vac">Nada importante en contra.</li>'}</ul></div></div>`:''}
  ${S.fase!=='id'&&imp?`<div class="lsec"><h4>Las cuentas</h4><div class="lbar"><span>Pagar ${S.fase==='den'?'con descuento':'ahora'}</span><i class="g" style="width:${e.pagarAhora/mx*100}%"></i><b>${nf(e.pagarAhora)} €</b></div><div class="lbar"><span>Recurrir · coste esperado</span><i style="width:${Math.max(2,e.esperado/mx*100)}%"></i><b>${nf(e.esperado)} €</b></div><div class="lbar"><span>Recurrir y perder</span><i class="r" style="width:${e.siPierdes/mx*100}%"></i><b>${nf(e.siPierdes)} €</b></div><p class="lnote">Probabilidad estimada de éxito: <b>${Math.round(e.prob*100)} %</b>. Coste esperado = importe × probabilidad de perder${+S.pts?`; además conservarías ${S.pts} puntos si ganas`:''}.</p></div>`:''}
@@ -715,6 +744,46 @@ motivos: hasta 3 motivos de defensa NUEVOS que encajen y no estén ya entre los 
   pruebas:L(j.pruebas,5,x=>s(x,200)),pasos:L(j.pasos,5,x=>s(x,240)),motivos:L(j.motivos,3,m=>m&&m.titulo&&m.texto?{titulo:s(m.titulo,90),texto:s(m.texto,900),articulo:s(m.articulo,80)}:null)};
  if(!S.analisis.pasos.length)delete S.analisis.pasos;saveCase()}
 
+/* análisis como eje de la app */
+const getA=o=>S.analisis?.via==='claude'?completar({...S.analisis},o):analizarLocal(o);
+function withCase(c,fn){const s0=S,d0=docs;try{S={...NEW(),...c};docs=[];return fn()}finally{S=s0;docs=d0}}
+const quickA=c=>withCase(c,()=>{const o=calc();const a=c.analisis?.via==='claude'?completar({...c.analisis},o):analizarLocal(o);return{v:S.fase==='id'?'id':a.veredicto,p:a.prob}});
+const VLAB={recurrir:'Recurrir',dudoso:'Dudoso',pagar:'Pagar',id:'Identificar'};
+function mejoras(o,A){const out=[],p0=A.prob,act=active(o),n=o.dl?days(o.dl):null;
+ const sim=(fn)=>{const s0=S,d0=docs;try{fn();return analizarLocal(calc()).prob}finally{S=s0;docs=d0}};
+ if(S.fase==='id')return[{t:'Identifica al conductor en plazo',d:'Completa sus datos en el escrito y preséntalo antes de que venza el plazo.',go:'esc'}];
+ const needDoc=act.filter(m=>NEEDS_DOC.includes(m.id));
+ if(needDoc.length&&!docs.length){const p1=sim(()=>{docs=[{id:0,name:'prueba'}]});out.push({t:'Aporta pruebas',d:`Fotos o documentos para «${needDoc[0].t.toLowerCase()}». Sin ellas, el motivo pierde fuerza.`,delta:p1-p0,go:'docs'})}
+ const qs=MOT.filter(m=>m.q&&m.ok());if(qs.length&&!S.yes.length)out.push({t:'Repasa las preguntas de defensa',d:`Hay ${qs.length} preguntas que pueden darte motivos nuevos (conducía otro, señal tapada, coche vendido…).`,go:'mot'});
+ if(S.tipo==='vel'&&!o.rad){const p1=sim(()=>{S={...S,lim:'120',med:'125',radar:'movil'}});out.push({t:'Completa los datos del radar',d:'Con el límite, la velocidad medida y el tipo de radar calculo si el margen de error anula la multa.',delta:Math.max(0,p1-p0),go:'radar'})}
+ if(SMP&&S.analisis?.via!=='claude')out.push({t:'Pide el dictamen jurídico a fondo',d:'Claude revisa tu caso con la normativa del día y puede proponer motivos que la app no detecta.',go:'claude'});
+ const h=(escritoF(o).match(/\[[^\]]+\]/g)||[]).length;if(A.veredicto!=='pagar'&&h)out.push({t:`Completa tu escrito (${h} ${h===1?'hueco':'huecos'})`,d:'Un escrito completo evita requerimientos de subsanación y retrasos.',go:'esc'});
+ if(n!==null&&n>=0&&n<=5)out.push({t:`Preséntalo ya: quedan ${n} días`,d:`El plazo vence el ${fmtS(o.dl)}. Fuera de plazo el escrito se inadmite.`,go:'pre'});
+ return out.slice(0,5)}
+function balanzaHtml(A){const W={alta:3,media:2,baja:1},fav=A.aFavor.reduce((s,x)=>s+(W[x.fuerza]||1),0),con=A.enContra.reduce((s,x)=>s+(W[x.fuerza]||1),0),ang=Math.max(-14,Math.min(14,(con-fav)*2.6));
+ const blocks=(arr,cx,col)=>{const a=arr.slice(0,6),per=Math.min(3,a.length)||1,w=15,g=3,tw=per*w+(per-1)*g;return a.map((x,i)=>{const row=Math.floor(i/3),k=i%3,h=10+(W[x.fuerza]||1)*4,bx=cx-tw/2+k*(w+g),by=140-row*24-h;return`<rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="3" fill="${col}" opacity="${x.fuerza==='baja'?.55:x.fuerza==='media'?.8:1}" style="animation:up .4s var(--e) ${.35+i*.08}s both"/>`}).join('')};
+ return`<div class="bal" role="img" aria-label="Balanza: ${fav} puntos a favor de recurrir y ${con} en contra"><svg viewBox="0 0 320 210" width="100%"><g class="bpost"><path d="M160 64 L146 190 H174 Z" fill="var(--line)"/><rect x="118" y="188" width="84" height="8" rx="4" fill="var(--line)"/><circle cx="160" cy="62" r="7" fill="var(--acc)"/></g>
+ <g class="beam" style="--a:${ang}deg"><rect x="40" y="58" width="240" height="7" rx="3.5" fill="var(--acc)"/>
+  <g class="pan pl" style="--a:${-ang}deg"><path d="M48 62 L22 140 M48 62 L74 140" stroke="var(--mut)" stroke-width="1.5"/><path d="M14 140 H82 Q78 162 48 162 Q18 162 14 140 Z" fill="color-mix(in srgb,var(--ok) 18%,var(--sf))" stroke="var(--ok)" stroke-width="2"/>${blocks(A.aFavor,48,'var(--ok)')}<text x="48" y="182" text-anchor="middle" class="bt" fill="var(--ok)">Sí · ${fav}</text></g>
+  <g class="pan pr" style="--a:${-ang}deg"><path d="M272 62 L246 140 M272 62 L298 140" stroke="var(--mut)" stroke-width="1.5"/><path d="M238 140 H306 Q302 162 272 162 Q242 162 238 140 Z" fill="color-mix(in srgb,var(--bad) 14%,var(--sf))" stroke="var(--bad)" stroke-width="2"/>${blocks(A.enContra,272,'var(--bad)')}<text x="272" y="182" text-anchor="middle" class="bt" fill="var(--bad)">No · ${con}</text></g></g></svg>
+ <p class="bcap">${fav>con?'Pesan más las razones para recurrir':con>fav?'Pesan más las razones para no recurrir':'Las razones están equilibradas'}<span>${con>=fav&&A.veredicto==='recurrir'?`Aun así, ${+S.pts?`por los ${S.pts} puntos que te juegas`:'por las cuentas'} compensa recurrir.`:fav>con&&A.veredicto==='pagar'?'Aun así, las cuentas favorecen pagar con descuento.':'Cada bloque es un argumento; su tamaño indica su fuerza.'}</span></p></div>`}
+function heroHtml(o,A){const imp=+S.imp||0,n=o.dl?days(o.dl):null,v=S.fase==='id'?'id':A.veredicto,p=Math.round(A.prob*100);
+ const T={recurrir:'Recurre: tienes opciones reales',dudoso:'Recurso dudoso: depende de tus pruebas',pagar:S.fase==='den'?'Te sale más a cuenta pagar la mitad':'Tienes pocas opciones de ganar',id:'Identifica al conductor a tiempo'}[v];
+ const arc=Math.PI*70,off=arc*(1-A.prob);
+ const cta=v==='pagar'?`${S.org==='dgt'&&S.fase!=='id'?`<a class="btn hb1" href="${DGU.pago}" target="_blank" rel="noopener">${S.fase==='den'?`Pagar ${nf(imp/2)} € con el 50 %`:'Pagar la multa'}</a>`:`<button class="btn hb1" data-dt="pre">Ver cómo pagar</button>`}<button class="btn hb2" data-dt="esc">Recurrir igualmente</button>`:`<button class="btn hb1" data-dt="esc">${v==='id'?'Preparar la identificación':'Preparar mi escrito'}</button><button class="btn hb2" data-dt="pre">Cómo presentarlo</button>`;
+ return`<div class="hero2 ${v}"><div class="hmeta">${esc(ORG[S.org]?.[0]||'')}${imp?` · ${nf(imp)} €`:''}${+S.pts?` · ${S.pts} puntos`:''}${o.dl?`<span class="hdays ${n<0?'late':n<=5?'soon':''}">${n<0?'Plazo vencido':n===0?'Último día':`Quedan ${n} días`}</span>`:''}</div>
+ <div class="hmain"><div><small>Dictamen${A.via==='claude'?' jurídico':''}</small><h2>${T}</h2></div>${v!=='id'?`<div class="gauge2"><svg viewBox="0 0 160 92" width="132"><path d="M10 82 A70 70 0 0 1 150 82" fill="none" stroke="#ffffff33" stroke-width="12" stroke-linecap="round"/><path class="gfill" d="M10 82 A70 70 0 0 1 150 82" fill="none" stroke="var(--yel)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${arc}" stroke-dashoffset="${off}" data-to="${off}" style="--arc:${arc}"/></svg><strong>${p}<small>%</small></strong><span>de éxito</span></div>`:''}</div>
+ <p class="hsum">${esc(A.resumen)}</p>${A.plazo?`<p class="hpz">${sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',15)}${esc(A.plazo)}</p>`:''}
+ <div class="hcta">${cta}</div></div>`}
+function mejorasHtml(o,A){const m=mejoras(o,A);if(!m.length)return'';return`<p class="sec">Mejora tus opciones</p><div class="grp stg">${m.map(x=>`<button class="mej" data-mej="${x.go}"><span class="mi">${x.delta>0.005?`+${Math.round(x.delta*100)}<small>%</small>`:sv('<path d="M5 12h14M13 6l6 6-6 6"/>',18)}</span><span class="mt"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></button>`).join('')}</div>`}
+
+function liveCalc(){try{const o=calc(),a=analizarLocal(o);return{p:a.prob,v:S.fase==='id'?'id':a.veredicto}}catch(e){return{p:0,v:'pagar'}}}
+const LVT={recurrir:'Merece la pena recurrir',dudoso:'Recurso dudoso: suma motivos o pruebas',pagar:'Por ahora, mejor pagar con descuento',id:'Tendrás que identificar al conductor'};
+const LCOL=p=>p>=.55?'var(--ok)':p>=.35?'#d99a00':'var(--bad)';
+function liveHtml(){const q=liveCalc();return`<div class="live" aria-live="polite"><div class="lt"><span>Probabilidad de ganar</span><b style="color:${LCOL(q.p)}">${Math.round(q.p*100)} %</b></div><div class="lb"><i style="transform:scaleX(${Math.max(.02,q.p)});background:${LCOL(q.p)}"></i></div><span class="lv">${LVT[q.v]}</span></div>`}
+function liveUpd(){const el=document.querySelector('.live');if(!el)return;const q=liveCalc(),b=el.querySelector('b'),i=el.querySelector('i'),o=+b.textContent.replace(/\D/g,''),t=Math.round(q.p*100);
+ i.style.transform=`scaleX(${Math.max(.02,q.p)})`;i.style.background=b.style.color=LCOL(q.p);el.querySelector('.lv').textContent=LVT[q.v];
+ if(still.matches||o===t){b.textContent=t+' %';return}const t0=performance.now();(function f(now){const k=Math.min(1,(now-t0)/500);b.textContent=Math.round(o+(t-o)*(1-Math.pow(1-k,3)))+' %';if(k<1)requestAnimationFrame(f)})(t0)}
 /* PDF del escrito */
 const PHMAP={'[NOMBRE Y APELLIDOS]':'nom','[DNI]':'dni','[DOMICILIO]':'dom','[N.º EXPEDIENTE]':'exp','[MATRÍCULA]':'mat','[LUGAR]':'lug','[PROVINCIA]':'ciudad','[MUNICIPIO]':'ciudad','[LOCALIDAD]':'loc','[NOMBRE DEL CONDUCTOR]':'cond'};
 const PHLAB={'[N.º EXPEDIENTE]':'N.º de expediente','[LOCALIDAD]':'Tu localidad (para la firma)','[DOMICILIO]':'Tu domicilio','[DNI]':'Tu DNI o NIE','[NOMBRE Y APELLIDOS]':'Tu nombre y apellidos','[DNI DEL CONDUCTOR]':'DNI de quien conducía','[N.º PERMISO]':'N.º de permiso de quien conducía','[DOMICILIO DEL CONDUCTOR]':'Domicilio de quien conducía','[NOMBRE DEL CONDUCTOR]':'Nombre de quien conducía','[DESCRIBE LA URGENCIA]':'Describe la urgencia','[EXPLICA AQUÍ POR QUÉ NO ESTÁS DE ACUERDO]':'Por qué no estás de acuerdo','[ÓRGANO QUE FIRMA LA DENUNCIA]':'Organismo que firma la multa'};
@@ -830,20 +899,16 @@ function dgrid(){$('#dgrid').innerHTML=[['teu','Multas en el Tablón','Busca por
 function closeDet(){$('#det').classList.remove('on');$('#app').classList.remove('pushed');home();list()}
 function openDet(id,tab){const c=cases.find(x=>x.id===id);if(!c)return;cur=id;S={...c};dsel=tab||'res';$('#dTitle').textContent=TIPO[S.tipo]?.[0]||'Multa';docs=[];detRender(true);loadDocs(id).then(()=>{if(cur===id)detRender()});$('#det').classList.add('on');$('#app').classList.add('pushed')}
 function detRender(full){const o=calc(),sc=score(o),imp=+S.imp||0,n=o.dl?days(o.dl):null;
- const tabs=[['res','Resumen'],['esc','Escrito'],['pre','Presentar']],ti=tabs.findIndex(t=>t[0]===dsel);
+ const tabs=[['res','Análisis'],['esc','Escrito'],['pre','Presentar']],ti=tabs.findIndex(t=>t[0]===dsel);
  const seg=`<div class="seg" role="tablist"><i style="width:calc((100% - 6px)/3);transform:translateX(${ti*100}%)"></i>${tabs.map(([k,l])=>`<button role="tab" data-dt="${k}" aria-selected="${k===dsel}">${l}</button>`).join('')}</div>`;
  let b='';
- if(dsel==='res'){const A=S.analisis?.via==='claude'?completar({...S.analisis},o):analizarLocal(o),VV=A.veredicto,cls=S.fase==='id'?'id':VV==='recurrir'?'go':VV==='dudoso'?'mid':'pay';
-  const t=S.fase==='id'?'Identifica al conductor a tiempo':VV==='recurrir'?'Recurre: tienes opciones reales':VV==='dudoso'?'Recurso dudoso: depende de tus pruebas':S.fase==='den'?'Te sale más a cuenta pagar la mitad':'Tienes pocas opciones de ganar';
-  const sub=S.fase==='id'?'Si no lo haces, al titular le ponen otra multa más cara.':VV!=='pagar'?'Recurrir es gratis. Si pierdes, pagas la multa entera.':S.fase==='den'?`Pagando ahora: ${nf(imp/2)} € en vez de ${nf(imp)} €. Si tienes alguna prueba, recurre igual.`:'Sin motivos nuevos el recurso suele rechazarse. Paga en plazo para evitar recargos.';
-  const ring=o.dl?`<div class="ring"><svg width="92" height="92"><circle class="b" cx="46" cy="46" r="39"/><circle class="f" cx="46" cy="46" r="39" stroke-dasharray="245" stroke-dashoffset="${245*(1-Math.max(0,Math.min(1,n/o.span)))}"/></svg><div><p><strong class="num">${Math.max(0,n)}</strong><span>${n<0?'vencido':n===1?'día':'días'}</span></p></div></div>`:'';
-  const ms=active(o);
-  b=`<div class="ver ${cls}"><p style="opacity:.85;font-size:14px">${esc(ORG[S.org]?.[0]||'')}${imp?` · ${nf(imp)} €`:''}${+S.pts?` · ${S.pts} puntos`:''}</p><div class="r"><h2>${t}</h2>${ring}</div><p style="font-size:16px">${sub}</p>
-  ${S.fase!=='id'?`<div><p style="font-size:13px;opacity:.85;margin-bottom:6px">Probabilidad estimada de éxito: ${Math.round(A.prob*100)} %</p><div class="meter">${[1,2,3].map(i=>`<i class="${A.prob>=[0,.15,.35,.55][i]?'on':''}"></i>`).join('')}</div></div>`:''}
-  ${o.dl?`<p style="font-weight:600;font-size:16px">${n<0?'El plazo terminó el':'Tienes hasta el'} ${fmt(o.dl)}</p>`:''}</div>
+ if(dsel==='res'){const A=getA(o);
+  b=`${heroHtml(o,A)}
   ${o.dl&&n<0?`<div class="note bad" style="margin-top:12px"><p>El plazo ya ha pasado. Revisa las fechas o consulta con un abogado: quizá aún puedas recurrir la siguiente fase.</p></div>`:''}
-  ${legalHtml()}
-  ${docsHtml()}
+  ${S.fase!=='id'?balanzaHtml(A):''}
+  ${legalHtml(A)}
+  ${mejorasHtml(o,A)}
+  <div id="docsSec">${docsHtml()}</div>
   ${dgtBlock(o)}
   <p class="sec">Fechas</p><div class="grp">${[['Infracción',fmtC(pd(S.fInf))],['Denuncia recibida',fmtC(pd(S.fNot))],S.fase==='res'?['Sanción recibida',fmtC(pd(S.fRes))]:null,o.dl?['Fin del plazo',fmtC(o.dl)]:null,o.pay?['Pagar sin recargo, hasta',fmtC(o.pay)]:null,o.cont?['Juzgado, hasta (sin agosto)',fmtC(o.cont)]:null].filter(Boolean).map(([a,c])=>`<div class="kv"><span>${a}</span><b class="num">${c}</b></div>`).join('')}</div>
   <p class="sec">Corregir</p><div class="grp"><div class="edit">${vis().map((s,i)=>`<button class="chip" data-jump="${i}">${NAMES[s.k]}</button>`).join('')}</div></div>
@@ -870,12 +935,12 @@ function grow(root){root.querySelectorAll('.ring .f').forEach(f=>{const to=f.get
 /* pestañas */
 function home(){const t=today();$('#hoy').textContent=t.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
  const act=cases.map(c=>({c,d:c.dl?pd(c.dl):null})).filter(x=>x.d&&days(x.d)>=0).sort((a,b)=>a.d-b.d);
- if(act.length){const {c,d}=act[0],n=days(d),span=c.fase==='res'?31:20;$('#homeTop').innerHTML=`<button class="urg ${n<=2?'b':n<=5?'w':''}" data-open="${c.id}"><div class="r"><div><small>Lo más urgente${act.length>1?` · ${act.length} en plazo`:''}</small><h2>${esc(TIPO[c.tipo]?.[0]||'Multa')}</h2><small>${esc(ORG[c.org]?.[0]||'')}${+c.imp?` · ${esc(nf(c.imp))} €`:''}</small></div><div class="ring"><svg width="92" height="92"><circle class="b" cx="46" cy="46" r="39"/><circle class="f" cx="46" cy="46" r="39" stroke-dasharray="245" stroke-dashoffset="${245*(1-Math.min(1,n/span))}"/></svg><div><p><strong class="num">${n}</strong><span>${n===1?'día':'días'}</span></p></div></div></div><div class="r"><b style="font-size:16px">Hasta el ${esc(fmt(d))}</b><svg width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div></button>`}
+ if(act.length){const {c,d}=act[0],n=days(d),span=c.fase==='res'?31:20;$('#homeTop').innerHTML=`<button class="urg ${n<=2?'b':n<=5?'w':''}" data-open="${c.id}"><div class="r"><div><small>Lo más urgente${act.length>1?` · ${act.length} en plazo`:''}</small><h2>${esc(TIPO[c.tipo]?.[0]||'Multa')}</h2><small>${esc(ORG[c.org]?.[0]||'')}${+c.imp?` · ${esc(nf(c.imp))} €`:''}</small>${(q=>`<br><span class="vb ${q.v}">${VLAB[q.v]}${q.v!=='id'?` · ${Math.round(q.p*100)} %`:''}</span>`)(quickA(c))}</div><div class="ring"><svg width="92" height="92"><circle class="b" cx="46" cy="46" r="39"/><circle class="f" cx="46" cy="46" r="39" stroke-dasharray="245" stroke-dashoffset="${245*(1-Math.min(1,n/span))}"/></svg><div><p><strong class="num">${n}</strong><span>${n===1?'día':'días'}</span></p></div></div></div><div class="r"><b style="font-size:16px">Hasta el ${esc(fmt(d))}</b><svg width="10" height="16" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div></button>`}
  else $('#homeTop').innerHTML=`<div class="emptyart"><svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><rect x="14" y="10" width="76" height="80" rx="10" fill="var(--sf2)"/><path d="M28 32h48M28 46h48M28 60h30" stroke="var(--mut)" stroke-width="5" stroke-linecap="round" opacity=".5"/><circle cx="88" cy="66" r="22" fill="var(--acc)"/><path d="M78 66l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="font-size:26px">Sin multas pendientes</h2><p>¿Te ha llegado una carta? Toca el botón amarillo de abajo y en dos minutos tienes el escrito.</p></div>`;
  grow($('#homeTop'));const dr=ld('rm-draft-v3',null);$('#goDraft').hidden=!(dr&&dr.org);if(dr&&dr.org)$('#draftTxt').textContent=`${ORG[dr.org][0]}${dr.tipo?' · '+TIPO[dr.tipo][0]:''}`}
 function list(){const rows=cases.map(c=>{const d=c.dl?pd(c.dl):null,n=d?days(d):null;return{c,d,n}}).filter(x=>flt==='all'||(x.n!==null&&x.n>=0)).sort((a,b)=>(a.d||0)-(b.d||0));
  $('#filt i').style.cssText=`width:calc((100% - 6px)/2);transform:translateX(${flt==='all'?100:0}%)`;$$('[data-flt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.flt===flt));
- $('#list').innerHTML=rows.length?`<div class="grp stg">${rows.map(({c,n})=>`<button class="row" data-open="${c.id}"><span class="tile">${sv(I[c.tipo]||I.otra,24)}</span><span class="t"><b>${esc(TIPO[c.tipo]?.[0]||'Multa')}</b><span class="s">${esc(ORG[c.org]?.[0]||'')}${+c.imp?' · '+esc(nf(c.imp))+' €':''}</span></span><span class="badge ${n===null?'g':n<0?'g':n<=2?'b':n<=5?'w':''}">${n===null?'Sin fecha':n<0?'Vencida':n+' d'}</span><svg class="chev" width="8" height="14" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>`).join('')}</div>`:`<div class="emptyart"><h2 style="font-size:24px">${flt==='act'?'Nada en plazo':'Aún no hay multas'}</h2><p>Las multas que prepares aparecerán aquí con sus días restantes.</p><button class="btn pri" data-new="1" style="flex:none;width:100%">Recurrir una multa</button></div>`}
+ $('#list').innerHTML=rows.length?`<div class="grp stg">${rows.map(({c,n})=>`<button class="row" data-open="${c.id}"><span class="tile">${sv(I[c.tipo]||I.otra,24)}</span><span class="t"><b>${esc(TIPO[c.tipo]?.[0]||'Multa')}</b><span class="s">${esc(ORG[c.org]?.[0]||'')}${+c.imp?' · '+esc(nf(c.imp))+' €':''}</span>${(q=>`<span class="vb ${q.v}">${VLAB[q.v]}${q.v!=='id'?` · ${Math.round(q.p*100)} %`:''}</span>`)(quickA(c))}</span><span class="badge ${n===null?'g':n<0?'g':n<=2?'b':n<=5?'w':''}">${n===null?'Sin fecha':n<0?'Vencida':n+' d'}</span><svg class="chev" width="8" height="14" viewBox="0 0 10 16"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>`).join('')}</div>`:`<div class="emptyart"><h2 style="font-size:24px">${flt==='act'?'Nada en plazo':'Aún no hay multas'}</h2><p>Las multas que prepares aparecerán aquí con sus días restantes.</p><button class="btn pri" data-new="1" style="flex:none;width:100%">Recurrir una multa</button></div>`}
 function tab(t){if(!$('#v-'+t).hidden){$('#v-'+t).scrollTo({top:0,behavior:'smooth'});return}buzz();$$('.view').forEach(v=>v.hidden=v.id!=='v-'+t);$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));if(t==='list')list();if(t==='home')home()}
 $$('.view').forEach(v=>v.addEventListener('scroll',()=>v.classList.toggle('sc',v.scrollTop>30),{passive:true}));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)};
@@ -896,9 +961,10 @@ document.addEventListener('click',async e=>{const t=e.target,c=s=>t.closest(s);l
  if(c('[data-vclose]')||t.id==='viewer'){$('#viewer').classList.remove('on');return}
  if(x=c('[data-vdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='¿Seguro?';return}await DB.del(+x.dataset.vdel);$('#viewer').classList.remove('on');await loadDocs(cur);detRender();toast('Documento quitado');return}
  if(x=c('[data-pick]')){const k=x.dataset.pick;S[k]=x.dataset.v;if(k==='imp'||k==='pts')S.grav='';x.parentNode.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===x));const inp=$('#f-'+k);if(inp)inp.value=S[k];live();persist();buzz();if($('#wiz').classList.contains('scan')&&['fase','tipo','org'].includes(k)){const y=$('#wBody').scrollTop;scan('check');$('#wBody').scrollTop=y;return}if(!x.dataset.stay&&ready()&&!adv){adv=1;setTimeout(()=>{adv=0;dir=1;idx++;wRender()},280)}return}
- if(x=c('[data-yn]')){const id=x.dataset.yn,y=x.dataset.v==='1';S.yes=y?[...new Set([...S.yes,id])]:S.yes.filter(v=>v!==id);const b=x.closest('.y');b.classList.toggle('si',y);b.querySelectorAll('[data-yn]').forEach(v=>v.setAttribute('aria-pressed',v===x));persist();return}
+ if(x=c('[data-yn]')){const id=x.dataset.yn,y=x.dataset.v==='1';S.yes=y?[...new Set([...S.yes,id])]:S.yes.filter(v=>v!==id);const b=x.closest('.y');b.classList.toggle('si',y);b.querySelectorAll('[data-yn]').forEach(v=>v.setAttribute('aria-pressed',v===x));persist();liveUpd();return}
  if(x=c('[data-inc]')){S.med=String(Math.max(0,(+S.med||+S.lim||50)+(+x.dataset.inc)));$('#f-med').value=S.med;live();persist();return}
  if(x=c('[data-dt]')){if(x.dataset.dt===dsel)return;buzz();dsel=x.dataset.dt;detRender();$('#dBody').scrollTo({top:0,behavior:still.matches?'auto':'smooth'});return}
+ if(x=c('[data-mej]')){buzz();const g=x.dataset.mej;if(g==='esc'||g==='pre'){dsel=g;detRender();$('#dBody').scrollTo({top:0,behavior:'auto'})}else if(g==='docs'){const d=$('#docsSec');d&&d.scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'})}else if(g==='claude'){const b=$('#bLegal');b&&(b.scrollIntoView({behavior:'auto',block:'center'}),b.click())}else{const i=vis().findIndex(s=>s.k===g);openWiz(i<0?0:i)}return}
  if(x=c('[data-jump]')){openWiz(+x.dataset.jump);return}
  if(x=c('[data-flt]')){flt=x.dataset.flt;list();return}
  if(c('#bNext')){if(!ready()||adv)return;buzz();if(idx>=vis().length-1)finish();else{dir=1;idx++;wRender()}return}
