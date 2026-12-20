@@ -1,11 +1,20 @@
 {
   "version": 1,
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-20",
   "revisado_por": "Vigía de leyes de tráfico (BOE y DGT)",
   "fuentes": [
-    {"nombre": "Ley de Tráfico (RDL 6/2015), versión consolidada", "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722"},
-    {"nombre": "Ley 39/2015 de Procedimiento Administrativo Común", "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"},
-    {"nombre": "Sede electrónica de la DGT · alegaciones y recursos", "enlace": "https://sede.dgt.gob.es/es/multas/presentacion-de-alegacion-o-recurso-a-una-multa/"}
+    {
+      "nombre": "Ley de Tráfico (RDL 6/2015), versión consolidada",
+      "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722"
+    },
+    {
+      "nombre": "Ley 39/2015 de Procedimiento Administrativo Común",
+      "enlace": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565"
+    },
+    {
+      "nombre": "Sede electrónica de la DGT · alegaciones y recursos",
+      "enlace": "https://sede.dgt.gob.es/es/multas/presentacion-de-alegacion-o-recurso-a-una-multa/"
+    }
   ],
   "plazos": {
     "alegaciones_dias": 20,
@@ -25,12 +34,34 @@
     "notificacion": "Arts. 89 a 92 RDL 6/2015"
   },
   "margenes": {
-    "fijo": [5, 0.05],
-    "movil": [7, 0.07],
-    "tramo": [3, 0.03],
-    "nose": [3, 0.03]
+    "fijo": [
+      5,
+      0.05
+    ],
+    "movil": [
+      7,
+      0.07
+    ],
+    "tramo": [
+      3,
+      0.03
+    ],
+    "nose": [
+      3,
+      0.03
+    ]
   },
   "novedades": [
+    {
+      "fecha": "2026-12-20",
+      "titulo": "Zonas de bajas emisiones: tu ayuntamiento debe acreditar que la suya está bien implantada",
+      "resumen": "Desde el 26 de noviembre de 2026, una zona de bajas emisiones no se considera correctamente implantada hasta que el ayuntamiento envía la documentación que exige la norma. Puedes pedir en tus alegaciones que lo acredite, pero la norma no dice que la multa se anule si falta.",
+      "enlace": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-23268",
+      "fuente": "BOE-A-2026-23268",
+      "afecta": [
+        "zbe"
+      ]
+    },
     {
       "fecha": "2026-12-15",
       "titulo": "Radar automático: comprueba que haya dos fotos distintas",
