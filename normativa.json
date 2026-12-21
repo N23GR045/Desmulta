@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-20",
+  "actualizado": "2026-12-21",
   "revisado_por": "Vigía de leyes de tráfico (BOE y DGT)",
   "fuentes": [
     {
@@ -52,6 +52,26 @@
     ]
   },
   "novedades": [
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Málaga anula las multas de su zona de bajas emisiones y devuelve lo pagado",
+      "resumen": "La justicia ha anulado en firme la zona de bajas emisiones de Málaga, y el Ayuntamiento cancela las multas pendientes sin que tengas que recurrir. Si ya pagaste, presenta la solicitud de datos bancarios firmada y un certificado de titularidad de tu cuenta para que te devuelvan el dinero.",
+      "enlace": "https://gestrisam.malaga.eu/gestiones_tramites/multas-infracciones/nota-informativa-sobre-las-denuncias-de-la-zona-de-bajas-emisiones/",
+      "fuente": "Ayuntamiento de Málaga (Gestrisam)",
+      "afecta": [
+        "zbe"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "titulo": "Madrid: anulada la zona de bajas emisiones de la ordenanza de 2021",
+      "resumen": "Si tu multa se basa en la Ordenanza 10/2021 de Madrid y todavía no es firme, puedes alegar que los tribunales anularon esa parte; el Supremo no admitió el recurso del Ayuntamiento. En 2026 se aprobó otra ordenanza, así que comprueba cuál cita tu denuncia.",
+      "enlace": "https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Noticias-Judiciales/El-Tribunal-Superior-de-Justicia-de-Madrid-anula-las-Zonas-de-Bajas-Emisiones",
+      "fuente": "Poder Judicial",
+      "afecta": [
+        "zbe"
+      ]
+    },
     {
       "fecha": "2026-12-20",
       "titulo": "Zonas de bajas emisiones: tu ayuntamiento debe acreditar que la suya está bien implantada",
