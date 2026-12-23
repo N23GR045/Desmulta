@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-22",
+  "actualizado": "2026-12-23",
   "revisado_por": "Vigía de leyes de tráfico (BOE y DGT)",
   "fuentes": [
     {
@@ -52,6 +52,26 @@
     ]
   },
   "novedades": [
+    {
+      "fecha": "2026-12-23",
+      "titulo": "La DGT anula multas antiguas que nunca mandó a cobrar",
+      "resumen": "Las multas de la DGT que quedaron firmes antes del 31 de diciembre de 2021 y nunca pasaron a la Agencia Tributaria para su cobro quedan prescritas y anuladas desde el 22 de diciembre de 2026. Si ahora te reclaman una, mira si está en la lista de la sede electrónica de la DGT y alega la prescripción citando esta resolución.",
+      "enlace": "https://www.boe.es/boe/dias/2026/12/21/pdfs/BOE-A-2026-26754.pdf",
+      "fuente": "BOE-A-2026-26754",
+      "afecta": [
+        "todas"
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "titulo": "Navarra: restricciones a camiones por las obras de los túneles de Belate",
+      "resumen": "Desde el 18 de diciembre de 2026, los camiones de cuatro o más ejes y más de 7.500 kg en tránsito no pueden circular por el desvío de Belate de 6:00 a 22:00, y las bicis tienen prohibida la NA-1210. Si te multan allí, comprueba la fecha, si ibas en tránsito y si encajas en las excepciones de la resolución.",
+      "enlace": "https://www.boe.es/eli/es-nc/res/2026/12/16/6302e",
+      "fuente": "BOE-A-2026-26791",
+      "afecta": [
+        "otra"
+      ]
+    },
     {
       "fecha": "2026-12-21",
       "titulo": "Málaga anula las multas de su zona de bajas emisiones y devuelve lo pagado",
