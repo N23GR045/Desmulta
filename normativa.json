@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-24",
+  "actualizado": "2026-12-25",
   "revisado_por": "Vigía de leyes de tráfico (BOE y DGT)",
   "fuentes": [
     {
@@ -52,6 +52,17 @@
     ]
   },
   "novedades": [
+    {
+      "fecha": "2026-12-25",
+      "titulo": "Tarjeta europea de estacionamiento para personas con discapacidad (desde junio de 2028)",
+      "resumen": "Un real decreto nuevo crea la tarjeta europea de estacionamiento, válida en toda la UE, y deja entrar, circular y aparcar gratis en las zonas de bajas emisiones a quien la tenga. No entra en vigor hasta el 5 de junio de 2028: hasta entonces se siguen aplicando las tarjetas y normas actuales (RD 1056/2014).",
+      "enlace": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-27044",
+      "fuente": "BOE-A-2026-27044",
+      "afecta": [
+        "ora",
+        "zbe"
+      ]
+    },
     {
       "fecha": "2026-12-23",
       "titulo": "La DGT anula multas antiguas que nunca mandó a cobrar",
