@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-28",
+  "actualizado": "2026-12-29",
   "revisado_por": "Vigía de leyes de tráfico (BOE y DGT)",
   "fuentes": [
     {
@@ -52,6 +52,16 @@
     ]
   },
   "novedades": [
+    {
+      "fecha": "2026-12-29",
+      "titulo": "Multas de la DGT: plazos parados por el ciberataque desde el 22 de diciembre",
+      "resumen": "Por un ciberataque, la DGT ha suspendido desde el 22-12-2026 el cómputo de todos los plazos de sus procedimientos (alegaciones, pago con descuento, recursos, identificar al conductor) hasta que anuncie en su sede electrónica que sus servicios vuelven a funcionar. Solo vale para multas de la DGT (Jefaturas de Tráfico): las de ayuntamientos, Cataluña y País Vasco siguen con sus plazos normales, y los plazos vencidos antes del 22-12 no se reabren.",
+      "enlace": "https://www.interior.gob.es/opencms/pdf/servicios-al-ciudadano/Resolucion_ampliacion_plazos_ciberincidente.pdf.pdf",
+      "fuente": "DGT · Resolución del Director General de Tráfico de 22-12-2026 (art. 32.5 Ley 39/2015)",
+      "afecta": [
+        "todas"
+      ]
+    },
     {
       "fecha": "2026-12-25",
       "titulo": "Tarjeta europea de estacionamiento para personas con discapacidad (desde junio de 2028)",
